@@ -416,6 +416,19 @@ actual open class PlatformRenderer {
         }
     }
 
+    /**
+     * Cached elements are reused across recompositions, sometimes for a different composable at
+     * the same position. Attributes the previous modifier applied but the current one does not
+     * must be removed, or they leak into the new element. The applied names are kept on the
+     * element itself so detached elements carry no tracking state elsewhere.
+     */
+    private fun removeStaleModifierAttributes(element: Element, current: Set<String>) {
+        val holder = element.asDynamic()
+        val previous = holder.__summonModifierAttributes as? Array<String>
+        previous?.forEach { name -> if (name !in current) element.removeAttribute(name) }
+        holder.__summonModifierAttributes = current.toTypedArray()
+    }
+
     private fun generateHandlerId(eventType: String): String {
         val id = handlerCounter++
         return "js-$eventType-$id"
@@ -667,9 +680,11 @@ actual open class PlatformRenderer {
     private fun applyModifier(element: Element, modifier: Modifier) {
         // Apply styles using the toStyleString method which converts camelCase properties to kebab-case
         val styleString = modifier.toStyleStringKebabCase()
-        if (js("styleString.length > 0") as Boolean) {
+        val hasStyle = js("styleString.length > 0") as Boolean
+        if (hasStyle) {
             element.setAttribute("style", styleString)
         }
+        removeStaleModifierAttributes(element, if (hasStyle) modifier.attributes.keys + "style" else modifier.attributes.keys)
 
         // Apply other attributes from the modifier
         for ((key, value) in modifier.attributes) {

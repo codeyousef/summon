@@ -44,7 +44,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":summon-core"))
-            implementation(libs.kotlinx.coroutines.core)
+            // Public API (AdaptiveEngine, AdaptiveEnvironment) exposes CoroutineScope.
+            api(libs.kotlinx.coroutines.core)
             api(libs.kotlinx.serialization.json)
             implementation(libs.kotlinx.datetime)
         }
@@ -55,6 +56,8 @@ kotlin {
         jvmTest.dependencies {
             implementation(project(":summon-test"))
             implementation(libs.jsoup)
+            // Compiles the documented provider example against the official SDK.
+            implementation(libs.anthropic.java)
         }
         jsTest.dependencies {
             implementation(npm("happy-dom", "14.10.3"))

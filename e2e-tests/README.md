@@ -135,3 +135,14 @@ npx playwright install --with-deps chromium
 # Run tests
 npm run test:all
 ```
+
+
+## Adaptive demo (0.9.0)
+
+Builds the Invoice Manager fixture and runs `tests/adaptive-demo.spec.ts` in the pinned
+Playwright container (JS and WASM on Chromium, Firefox, and WebKit; no network):
+
+```bash
+(cd fixtures/adaptive && ../../../gradlew jsBrowserDevelopmentWebpack wasmJsBrowserDevelopmentWebpack)
+./run-adaptive-container.sh
+```

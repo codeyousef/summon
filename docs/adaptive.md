@@ -75,7 +75,7 @@ AdaptiveProvider(environment) {
         maxVisible = 3
     )
     RoutineSuggestion()                                // "Save 3-step routine as 1-click button?"
-    AdaptiveCommandBar(slotId = "invoice-toolbar")     // Cmd/Ctrl+K or "+ Custom Action"
+    AdaptiveCommandBar(slotId = "invoice-toolbar")     // Cmd/Ctrl+K or "+ Custom Action"; Enter submits, Escape closes
 }
 ```
 
@@ -163,22 +163,27 @@ Configure the provider with environment variables:
 | `SUMMON_ADAPTIVE_LLM_API_KEY` | Optional credential; stays on the server and is redacted from `toString()` |
 
 Summon ships no provider clients. Implement `LanguageModelBackend` with each provider's official
-SDK. For Claude, using the Anthropic Java SDK (`com.anthropic:anthropic-java`):
+SDK. For Claude, using the Anthropic Java SDK (`com.anthropic:anthropic-java`); this exact code
+is compiled and tested in
+`summon-adaptive/src/jvmTest/kotlin/codes/yousef/summon/adaptive/AnthropicBackendExample.kt`:
 
 ```kotlin
 class AnthropicBackend(private val settings: LanguageModelSettings) : LanguageModelBackend {
-    private val client = AnthropicOkHttpClient.builder().apiKey(requireNotNull(settings.apiKey)).build()
+    private val client: AnthropicClient = AnthropicOkHttpClient.builder()
+        .apiKey(requireNotNull(settings.apiKey) { "SUMMON_ADAPTIVE_LLM_API_KEY is required" })
+        .build()
 
-    override suspend fun isAvailable() = true
+    override suspend fun isAvailable(): Boolean = true
+
+    fun params(prompt: LanguageModelPrompt): MessageCreateParams = MessageCreateParams.builder()
+        .model(settings.model) // e.g. "claude-opus-5-5"
+        .maxTokens(4_096L)
+        .system(prompt.system)
+        .addUserMessage(prompt.user)
+        .build()
 
     override suspend fun complete(prompt: LanguageModelPrompt): String = withContext(Dispatchers.IO) {
-        val params = MessageCreateParams.builder()
-            .model(settings.model)                 // e.g. "claude-opus-5-5"
-            .maxTokens(4_096L)
-            .system(prompt.system)
-            .addUserMessage(prompt.user)
-            .build()
-        val message = client.messages().create(params)
+        val message = client.messages().create(params(prompt))
         message.content().joinToString("") { block -> block.text().map { it.text() }.orElse("") }
     }
 }
@@ -188,6 +193,20 @@ Unparseable or schema-violating answers become a compiler failure, and the chain
 the deterministic compiler. Production backends should also check `message.stopReason()`: if the
 model declined (`refusal`), throw, and the chain moves to the next compiler. Consider enabling the
 API's server-side refusal fallbacks as well.
+
+## End-to-end demo
+
+`e2e-tests/fixtures/adaptive` is the Invoice Manager from the
+[demo script](roadmap/v0.9.0-adaptive-demo-script.md), built for JS and WASM.
+`e2e-tests/tests/adaptive-demo.spec.ts` drives it in real browsers: routine promotion with zero
+compiler calls, pinning, Ctrl+K → type → Enter creating a pinned button with exactly one
+compiler call, unsupported requests, persistence across reloads, the query cache, suspense,
+error boundaries, forms, and a check that the page does no DOM work at rest.
+
+```bash
+cd summon/e2e-tests/fixtures/adaptive && ../../../gradlew jsBrowserDevelopmentWebpack wasmJsBrowserDevelopmentWebpack
+cd ../.. && ./run-adaptive-container.sh   # pinned Playwright image: Chromium, Firefox, WebKit
+```
 
 ## Security notes
 

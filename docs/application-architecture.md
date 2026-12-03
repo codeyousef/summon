@@ -201,21 +201,18 @@ val invoices = rememberQuery(QueryKey("invoices")) { network.execute(HttpRequest
 - `MessageTransport`/`MessageTransportFactory` abstract bidirectional channels.
   `WebSocketTransportFactory` wraps Summon's bounded WebSocket client.
 
-**Default transport.** The roadmap originally proposed a Ktor-based default. 0.9.0 uses Summon's
-existing bounded `HttpClient` instead. It keeps the byte limits, redirect policy, and CSRF
-handling already enforced in 0.8, and avoids shipping a second HTTP stack in browser bundles.
-A Ktor-backed adapter is a few lines:
+**Ktor-based default.** Apps that standardize on Ktor add the opt-in `summon-network-ktor`
+module, whose `ktorNetworkAdapter()` is a `KtorNetworkAdapter` over `HttpClient()` with each
+platform's bundled engine (the JDK client on the JVM, `fetch` in browsers). Pass your own
+configured client to `KtorNetworkAdapter(client)` to reuse its plugins. Failures map to the same
+`HttpError` types as Summon's transport.
 
 ```kotlin
-class KtorNetworkAdapter(private val client: io.ktor.client.HttpClient) : NetworkAdapter {
-    override suspend fun execute(request: HttpRequest): HttpResponse {
-        val response = client.request(request.url) {
-            method = io.ktor.http.HttpMethod.parse(request.method.name)
-            request.headers.forEach { (name, value) -> headers.append(name, value) }
-            request.body?.let { setBody(it) }
-        }
-        return HttpResponse(response.status.value, response.status.description,
-            response.headers.entries().associate { it.key to it.value.joinToString(",") }, response.bodyAsText())
-    }
-}
+implementation("codes.yousef:summon-network-ktor:<version>")
+
+val network = ktorNetworkAdapter().withInterceptors(defaultHeader("Authorization") { token() })
 ```
+
+`summon-core` itself keeps `HttpClientNetworkAdapter`, built on its bounded `HttpClient`, as the
+dependency-free default. That keeps 0.8's byte limits, redirect policy, and CSRF handling, and
+doesn't ship a second HTTP stack to apps that don't want one.

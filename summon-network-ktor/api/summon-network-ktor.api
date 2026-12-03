@@ -1,0 +1,9 @@
+public final class codes/yousef/summon/network/ktor/KtorNetworkAdapter : codes/yousef/summon/network/NetworkAdapter {
+	public fun <init> (Lio/ktor/client/HttpClient;)V
+	public fun execute (Lcodes/yousef/summon/effects/HttpRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/network/ktor/KtorNetworkAdapterKt {
+	public static final fun ktorNetworkAdapter ()Lcodes/yousef/summon/network/NetworkAdapter;
+}
+

@@ -2455,6 +2455,20 @@ actual open class PlatformRenderer actual constructor() {
     /**
      * Apply Modifier styles and attributes to a DOM element.
      */
+    /** Attribute names each element's last modifier applied, keyed by native element id. */
+    private val modifierAttributeNames = mutableMapOf<String, Set<String>>()
+
+    /**
+     * Elements are reused across recompositions, sometimes for a different composable at the
+     * same position, so attributes the previous modifier applied but the current one does not
+     * are removed. Renderer-owned attributes are never touched.
+     */
+    private fun removeStaleModifierAttributes(elementId: String, current: Set<String>) {
+        modifierAttributeNames.put(elementId, current)?.forEach { name ->
+            if (name !in current && name !in RENDERER_OWNED_ATTRIBUTES) wasmRemoveElementAttribute(elementId, name)
+        }
+    }
+
     private fun applyModifierToElement(element: DOMElement, modifier: Modifier) {
         try {
             val elementId = DOMProvider.getNativeElementId(element)
@@ -2474,6 +2488,10 @@ actual open class PlatformRenderer actual constructor() {
             if (styleText.isNotEmpty()) {
                 check(wasmSetElementStyle(elementId, styleText)) { "Cannot apply rendered style" }
             }
+            removeStaleModifierAttributes(
+                elementId,
+                if (styleText.isNotEmpty()) modifier.attributes.keys + "style" else modifier.attributes.keys
+            )
 
             modifier.attributes.forEach { (name, value) ->
                 when (name.lowercase()) {
@@ -2649,6 +2667,7 @@ actual open class PlatformRenderer actual constructor() {
     }
 
     private fun cleanupEventHandlersForElement(elementId: String) {
+        modifierAttributeNames.remove(elementId)
         composingInputs.remove(elementId)
         suppressNextCompositionInput.remove(elementId)
         cleanupResponsiveSubscription(elementId)
@@ -3293,3 +3312,6 @@ actual open class PlatformRenderer actual constructor() {
 private fun setInnerHTML(element: JsAny, html: String) {
     js("element.innerHTML = html")
 }
+
+/** Attributes the WASM renderer manages itself; modifier cleanup must never remove them. */
+private val RENDERER_OWNED_ATTRIBUTES = setOf("class", "data-sid")

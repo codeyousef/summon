@@ -36,7 +36,16 @@ All notable changes to this project will be documented in this file.
   hydration, and an offline compiler chain (browser Prompt API → remote endpoint → deterministic).
   The rate-limited, permission-stripping `MacroCompilerService` lets JVM servers plug in any
   provider through environment variables.
+- **summon-network-ktor module** - `KtorNetworkAdapter` and the Ktor-based default
+  `ktorNetworkAdapter()` (JDK engine on the JVM, `fetch` in browsers), with Summon error mapping.
+- **Adaptive browser verification** - The Invoice Manager demo fixture and a Playwright suite,
+  run in the pinned container across JS/WASM × Chromium, Firefox, and WebKit.
 - `EpochClock`/`ManualEpochClock` and the scoped `ProvideCompositionLocal`.
+
+### Fixed
+
+- JS and WASM renderers remove attributes a previous modifier applied when a cached element is
+  reused for a different composable (stale `data-*`/ARIA attributes leaked across positions).
 
 ### Changed
 

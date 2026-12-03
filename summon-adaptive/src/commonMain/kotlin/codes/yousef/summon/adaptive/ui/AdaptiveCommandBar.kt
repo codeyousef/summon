@@ -6,8 +6,8 @@ import codes.yousef.summon.annotation.Composable
 import codes.yousef.summon.components.display.Text
 import codes.yousef.summon.components.input.Button
 import codes.yousef.summon.components.input.ButtonVariant
-import codes.yousef.summon.components.input.Form
 import codes.yousef.summon.components.input.TextField
+import codes.yousef.summon.components.layout.Column
 import codes.yousef.summon.components.layout.Row
 import codes.yousef.summon.modifier.Modifier
 import codes.yousef.summon.modifier.attribute
@@ -59,7 +59,7 @@ fun rememberCommandBarState(): CommandBarState = remember { CommandBarState() }
 
 /**
  * Single-line, non-conversational command palette for requesting a custom button or workflow.
- * Opens with Cmd/Ctrl+K or the "+ Custom Action" button. A successful request becomes a pinned,
+ * Opens with Cmd/Ctrl+K or the "+ Custom Action" button; Enter submits and Escape closes. A successful request becomes a pinned,
  * deterministic button in [slotId] and the palette closes; an unsupported request shows a short
  * inline notice. There is no chat history and no streamed text.
  *
@@ -79,11 +79,6 @@ fun AdaptiveCommandBar(
 ) {
     val environment = requireAdaptiveEnvironment()
     val compiler = environment.compiler ?: return
-    if (enableShortcut) DisposableEffect(state) { installCommandShortcut(state::open) }
-    if (!state.isOpen) {
-        Button(onClick = state::open, label = "+ Custom Action", variant = ButtonVariant.TERTIARY)
-        return
-    }
     fun submit() {
         val text = state.textState.value.trim()
         if (text.isEmpty() || state.isBusy) return
@@ -109,7 +104,21 @@ fun AdaptiveCommandBar(
             }
         }
     }
-    Form(onSubmit = { submit() }, modifier = Modifier().attribute("role", "search").attribute("data-adaptive-command-bar", slotId)) {
+    // A plain (non-observable) holder: writing observable state here would recompose forever.
+    val latestSubmit = remember { SubmitHandle() }
+    latestSubmit.action = ::submit
+    DisposableEffect(state) {
+        installCommandBarKeys(
+            onOpen = { if (enableShortcut) state.open() },
+            onSubmit = { latestSubmit.action() },
+            onClose = state::close
+        )
+    }
+    if (!state.isOpen) {
+        Button(onClick = state::open, label = "+ Custom Action", variant = ButtonVariant.TERTIARY)
+        return
+    }
+    Column(modifier = Modifier().attribute("role", "search").attribute(COMMAND_BAR_ATTRIBUTE, slotId)) {
         Row {
             TextField(
                 value = state.textState.value,
@@ -125,8 +134,17 @@ fun AdaptiveCommandBar(
     }
 }
 
+/** Latest submit action, read by the keyboard listener installed once per palette. */
+private class SubmitHandle {
+    var action: () -> Unit = {}
+}
+
+/** Attribute marking the open palette; keyboard handling scopes Enter and Escape to it. */
+internal const val COMMAND_BAR_ATTRIBUTE = "data-adaptive-command-bar"
+
 /**
- * Registers a global Cmd/Ctrl+K listener that calls [onTrigger]. Returns the function that
- * removes it. No-op on the JVM.
+ * Registers the palette's keyboard handling: Cmd/Ctrl+K calls [onOpen] anywhere; Enter and
+ * Escape inside an element marked with [COMMAND_BAR_ATTRIBUTE] call [onSubmit] and [onClose].
+ * Returns the function that removes the listener. No-op on the JVM.
  */
-internal expect fun installCommandShortcut(onTrigger: () -> Unit): () -> Unit
+internal expect fun installCommandBarKeys(onOpen: () -> Unit, onSubmit: () -> Unit, onClose: () -> Unit): () -> Unit

@@ -11,6 +11,7 @@ include(":summon-aether")
 include(":summon-devtools")
 include(":summon-test")
 include(":summon-adaptive")
+include(":summon-network-ktor")
 
 // Diagnostics suite
 include(":diagnostics")
