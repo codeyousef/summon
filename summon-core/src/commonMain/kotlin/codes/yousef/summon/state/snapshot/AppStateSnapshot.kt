@@ -38,6 +38,7 @@ data class AppStateSnapshot(
     /** Returns a snapshot containing only the entries [slice] includes. */
     fun slice(slice: SnapshotSlice): AppStateSnapshot = copy(entries = entries.filterKeys(slice::includes))
 
+    /** Codec and version constants for [AppStateSnapshot]. */
     companion object {
         /** The snapshot format this version reads and writes. */
         const val CURRENT_SCHEMA_VERSION: Int = 1
@@ -62,6 +63,7 @@ fun interface SnapshotSlice {
     /** True if [key] is part of the slice. */
     fun includes(key: String): Boolean
 
+    /** Built-in slices. */
     companion object {
         /** Every key. */
         val All: SnapshotSlice = SnapshotSlice { true }

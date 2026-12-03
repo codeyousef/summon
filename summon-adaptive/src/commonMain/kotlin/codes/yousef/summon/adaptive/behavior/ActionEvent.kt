@@ -63,6 +63,7 @@ class BehaviorLog(val capacity: Int = DEFAULT_CAPACITY) {
         events.takeLast(capacity).forEach(::append)
     }
 
+    /** Defaults for [BehaviorLog]. */
     companion object {
         /** Default retention. */
         const val DEFAULT_CAPACITY: Int = 2_000

@@ -17,10 +17,18 @@ sealed interface RunResult {
     data object Completed : RunResult
 
     /** Validation failed; nothing ran. */
-    data class Rejected(val violations: List<MacroViolation>) : RunResult
+    data class Rejected(
+        /** Why it was rejected. */
+        val violations: List<MacroViolation>
+    ) : RunResult
 
     /** Step [step] threw [error]; later steps did not run. */
-    data class Failed(val step: Int, val error: Throwable) : RunResult
+    data class Failed(
+        /** Zero-based index of the failing step. */
+        val step: Int,
+        /** What the step threw. */
+        val error: Throwable
+    ) : RunResult
 }
 
 /**

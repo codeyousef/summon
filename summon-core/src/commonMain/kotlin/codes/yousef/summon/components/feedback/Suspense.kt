@@ -87,6 +87,7 @@ class SuspenseResource<T> internal constructor(
         })
     }
 
+    /** Factories for [SuspenseResource]. */
     companion object {
         /** A resource that is already resolved, e.g. data prefetched during SSR. */
         fun <T> ready(value: T): SuspenseResource<T> = SuspenseResource(null, null, Outcome.Ready(value))

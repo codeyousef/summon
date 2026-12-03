@@ -10,7 +10,11 @@ import kotlinx.serialization.json.Json
  * Invalidation matches by prefix: invalidating `QueryKey("invoices")` also invalidates
  * `QueryKey("invoices", "overdue")`.
  */
-class QueryKey(val parts: List<String>) {
+class QueryKey(
+    /** The key's parts, outermost first. */
+    val parts: List<String>
+) {
+    /** Creates a key from [parts]. */
     constructor(vararg parts: String) : this(parts.toList())
 
     init {
@@ -24,10 +28,14 @@ class QueryKey(val parts: List<String>) {
     /** Stable, unambiguous text form used for hydration payloads. */
     fun encode(): String = Json.encodeToString(partsSerializer, parts)
 
+    /** Keys are equal when their parts are equal. */
     override fun equals(other: Any?): Boolean = other is QueryKey && other.parts == parts
+    /** Hash of [parts]. */
     override fun hashCode(): Int = parts.hashCode()
+    /** Diagnostic form. */
     override fun toString(): String = "QueryKey(${parts.joinToString()})"
 
+    /** Parsing helpers for [QueryKey]. */
     companion object {
         private val partsSerializer = ListSerializer(String.serializer())
 

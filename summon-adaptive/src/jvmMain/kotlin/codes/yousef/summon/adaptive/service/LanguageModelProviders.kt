@@ -16,9 +16,11 @@ data class LanguageModelSettings(
     val endpoint: String? = null,
     val apiKey: String? = null
 ) {
+    /** Diagnostic form with the API key redacted. */
     override fun toString(): String =
         "LanguageModelSettings(provider=$provider, model=$model, endpoint=$endpoint, apiKey=${if (apiKey == null) "null" else "***"})"
 
+    /** Environment variable names and parsing. */
     companion object {
         /** Environment variable naming the provider. */
         const val PROVIDER_VARIABLE: String = "SUMMON_ADAPTIVE_LLM_PROVIDER"

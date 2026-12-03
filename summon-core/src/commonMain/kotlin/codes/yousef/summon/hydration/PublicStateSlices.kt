@@ -34,6 +34,7 @@ class PublicStateSlices private constructor(private val slices: Map<String, Json
     fun toPublicHydrationState(): PublicHydrationState =
         PublicHydrationState(Json.encodeToString(JsonObject.serializer(), JsonObject(slices.entries.sortedBy { it.key }.associate { it.key to it.value })))
 
+    /** Factories for [PublicStateSlices]. */
     companion object {
         /** An empty slice set. */
         val Empty: PublicStateSlices = PublicStateSlices(emptyMap())

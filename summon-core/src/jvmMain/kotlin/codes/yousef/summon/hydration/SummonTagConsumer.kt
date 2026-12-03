@@ -49,7 +49,6 @@ class SummonTagConsumer<T>(private val downstream: TagConsumer<T>) : TagConsumer
         childCounters.removeLast()
     }
 
-    /** Forwards an [attribute] update with its nullable [value] for [tag]. */
     /**
      * Creates a consumer that continues this consumer's identifier sequence while writing to
      * [target]. Used to render speculative output that may be discarded.
@@ -75,6 +74,7 @@ class SummonTagConsumer<T>(private val downstream: TagConsumer<T>) : TagConsumer
         }
     }
 
+    /** Forwards an [attribute] update with its nullable [value] for [tag]. */
     override fun onTagAttributeChange(tag: Tag, attribute: String, value: String?) {
         try {
             downstream.onTagAttributeChange(tag, attribute, value)

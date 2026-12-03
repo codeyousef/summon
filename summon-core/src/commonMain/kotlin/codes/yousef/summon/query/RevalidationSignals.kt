@@ -9,6 +9,7 @@ fun interface RevalidationSignals {
      */
     fun subscribe(onFocus: () -> Unit, onReconnect: () -> Unit): () -> Unit
 
+    /** Built-in signal sources. */
     companion object {
         /** Emits nothing; used on the server and in tests. */
         val None: RevalidationSignals = RevalidationSignals { _, _ -> {} }

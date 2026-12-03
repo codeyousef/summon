@@ -30,6 +30,7 @@ data class SsrRequest(
  * @property name Diagnostic name.
  */
 class RequestAttributeKey<T : Any>(val name: String) {
+    /** Diagnostic form. */
     override fun toString(): String = "RequestAttributeKey($name)"
 }
 

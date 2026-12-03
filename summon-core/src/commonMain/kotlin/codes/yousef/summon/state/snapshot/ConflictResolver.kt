@@ -26,7 +26,10 @@ sealed interface ConflictResolution {
     data object TakeRemote : ConflictResolution
 
     /** Store a merged value (recorded as a new local write). */
-    data class Merged(val value: JsonElement) : ConflictResolution
+    data class Merged(
+        /** The merged value to store. */
+        val value: JsonElement
+    ) : ConflictResolution
 }
 
 /** Decides how divergent state is merged. */
@@ -34,6 +37,7 @@ fun interface ConflictResolver {
     /** Resolves one [conflict]. */
     fun resolve(conflict: SnapshotConflict): ConflictResolution
 
+    /** Built-in resolvers. */
     companion object {
         /** Always keep the local value. */
         val PreferLocal: ConflictResolver = ConflictResolver { ConflictResolution.KeepLocal }

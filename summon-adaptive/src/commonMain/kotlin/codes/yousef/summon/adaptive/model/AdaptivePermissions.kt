@@ -18,6 +18,7 @@ class AdaptivePermissions(val granted: Set<String>) {
     /** The subset of [descriptors] the user may run. */
     fun permitted(descriptors: List<ActionDescriptor>): List<ActionDescriptor> = descriptors.filter(::allows)
 
+    /** Common permission sets. */
     companion object {
         /** A user with no permissions (still allowed actions that require none). */
         val None: AdaptivePermissions = AdaptivePermissions(emptySet())

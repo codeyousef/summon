@@ -59,32 +59,62 @@ sealed interface MacroViolation {
     val message: String
 
     /** The macro format is not supported. */
-    data class UnsupportedVersion(val version: Int) : MacroViolation {
+    data class UnsupportedVersion(
+        /** The macro's schema version. */
+        val version: Int
+    ) : MacroViolation {
         override val message: String get() = "Unsupported macro schema version $version"
     }
 
     /** The macro has no steps, or more than allowed. */
-    data class InvalidStepCount(val count: Int, val max: Int) : MacroViolation {
+    data class InvalidStepCount(
+        /** Steps in the macro. */
+        val count: Int,
+        /** Allowed maximum. */
+        val max: Int
+    ) : MacroViolation {
         override val message: String get() = "A macro needs 1 to $max steps, found $count"
     }
 
     /** The label is blank or too long. */
-    data class InvalidLabel(val label: String) : MacroViolation {
+    data class InvalidLabel(
+        /** The rejected label. */
+        val label: String
+    ) : MacroViolation {
         override val message: String get() = "Macro label must be 1 to $MAX_LABEL_LENGTH characters"
     }
 
     /** A step references an action that is not registered. */
-    data class UnknownAction(val step: Int, val actionId: String) : MacroViolation {
+    data class UnknownAction(
+        /** Zero-based step index. */
+        val step: Int,
+        /** The unknown action id. */
+        val actionId: String
+    ) : MacroViolation {
         override val message: String get() = "Step ${step + 1} uses unknown action '$actionId'"
     }
 
     /** The user lacks permissions for a step. */
-    data class Forbidden(val step: Int, val actionId: String, val missing: Set<String>) : MacroViolation {
+    data class Forbidden(
+        /** Zero-based step index. */
+        val step: Int,
+        /** The step's action. */
+        val actionId: String,
+        /** Permissions the user lacks. */
+        val missing: Set<String>
+    ) : MacroViolation {
         override val message: String get() = "Step ${step + 1} ('$actionId') requires $missing"
     }
 
     /** A step's parameters do not match the action's schema. */
-    data class InvalidParameters(val step: Int, val actionId: String, val problems: List<String>) : MacroViolation {
+    data class InvalidParameters(
+        /** Zero-based step index. */
+        val step: Int,
+        /** The step's action. */
+        val actionId: String,
+        /** Each parameter problem. */
+        val problems: List<String>
+    ) : MacroViolation {
         override val message: String get() = "Step ${step + 1} ('$actionId'): ${problems.joinToString("; ")}"
     }
 }

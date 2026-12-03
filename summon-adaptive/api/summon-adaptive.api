@@ -1,0 +1,1393 @@
+public final class codes/yousef/summon/adaptive/behavior/ActionEvent {
+	public static final field Companion Lcodes/yousef/summon/adaptive/behavior/ActionEvent$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;JJJLjava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;JJJLjava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()J
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;JJJLjava/util/Map;)Lcodes/yousef/summon/adaptive/behavior/ActionEvent;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/behavior/ActionEvent;Ljava/lang/String;Ljava/lang/String;JJJLjava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/behavior/ActionEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContextHash ()J
+	public final fun getItemId ()Ljava/lang/String;
+	public final fun getParams ()Ljava/util/Map;
+	public final fun getRouteHash ()J
+	public final fun getSlotId ()Ljava/lang/String;
+	public final fun getTimestampMillis ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/behavior/ActionEvent$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/behavior/ActionEvent$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/behavior/ActionEvent;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/behavior/ActionEvent;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/ActionEvent$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/AdaptiveContext {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;)Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getContextHash ()J
+	public final fun getRoute ()Ljava/lang/String;
+	public final fun getRouteHash ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class codes/yousef/summon/adaptive/behavior/AdaptivePersistence {
+	public abstract fun load (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun save (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/AdaptivePreferences {
+	public static final field Companion Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;Ljava/util/Map;Ljava/util/List;Ljava/util/Set;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/Map;Ljava/util/List;Ljava/util/Set;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;Ljava/util/Map;Ljava/util/List;Ljava/util/Set;Ljava/util/Map;)Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;Ljava/util/Set;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDismissedRoutines ()Ljava/util/Set;
+	public final fun getFirstSeenMillis ()Ljava/util/Map;
+	public final fun getHidden ()Ljava/util/Map;
+	public final fun getMacros ()Ljava/util/List;
+	public final fun getPinned ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/behavior/AdaptivePreferences$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/AdaptivePreferences$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/AdaptiveScope {
+	public static final field MAX_ID_LENGTH I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStorageKey ()Ljava/lang/String;
+	public final fun getTenantId ()Ljava/lang/String;
+	public final fun getUserId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/BehaviorLog {
+	public static final field Companion Lcodes/yousef/summon/adaptive/behavior/BehaviorLog$Companion;
+	public static final field DEFAULT_CAPACITY I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun append (Lcodes/yousef/summon/adaptive/behavior/ActionEvent;)V
+	public final fun events ()Ljava/util/List;
+	public final fun getCapacity ()I
+	public final fun getSize ()I
+	public final fun replaceWith (Ljava/util/List;)V
+}
+
+public final class codes/yousef/summon/adaptive/behavior/BehaviorLog$Companion {
+}
+
+public final class codes/yousef/summon/adaptive/behavior/BrowserAdaptivePersistence : codes/yousef/summon/adaptive/behavior/AdaptivePersistence {
+	public static final field DATABASE_NAME Ljava/lang/String;
+	public static final field LOCAL_STORAGE_PREFIX Ljava/lang/String;
+	public static final field MAX_RECORD_BYTES I
+	public static final field STORE_NAME Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun load (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun save (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/InMemoryAdaptivePersistence : codes/yousef/summon/adaptive/behavior/AdaptivePersistence {
+	public fun <init> ()V
+	public fun load (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun save (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/PersistedAdaptiveState {
+	public static final field Companion Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState$Companion;
+	public fun <init> ()V
+	public fun <init> (ILjava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;)V
+	public synthetic fun <init> (ILjava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;
+	public final fun copy (ILjava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;)Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;ILjava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvents ()Ljava/util/List;
+	public final fun getPreferences ()Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/behavior/PersistedAdaptiveState$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/behavior/PersistedAdaptiveState$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/BrowserLanguageModelJvmKt {
+	public static final fun browserLanguageModelBackend ()Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/BrowserLanguageModelKt {
+	public static final fun defaultMacroCompilers (Lcodes/yousef/summon/adaptive/compiler/MacroCompiler;)Ljava/util/List;
+	public static synthetic fun defaultMacroCompilers$default (Lcodes/yousef/summon/adaptive/compiler/MacroCompiler;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public abstract interface class codes/yousef/summon/adaptive/compiler/CompileOutcome {
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileOutcome$Compiled : codes/yousef/summon/adaptive/compiler/CompileOutcome {
+	public fun <init> (Lcodes/yousef/summon/adaptive/model/MacroSpec;Ljava/lang/String;)V
+	public final fun component1 ()Lcodes/yousef/summon/adaptive/model/MacroSpec;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lcodes/yousef/summon/adaptive/model/MacroSpec;Ljava/lang/String;)Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Compiled;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Compiled;Lcodes/yousef/summon/adaptive/model/MacroSpec;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Compiled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompiler ()Ljava/lang/String;
+	public final fun getMacro ()Lcodes/yousef/summon/adaptive/model/MacroSpec;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileOutcome$Failed : codes/yousef/summon/adaptive/compiler/CompileOutcome {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Failed;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Failed;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReasons ()Ljava/util/List;
+	public final fun getViolations ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileOutcome$Unsupported : codes/yousef/summon/adaptive/compiler/CompileOutcome {
+	public fun <init> (Ljava/lang/String;Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;
+	public final fun copy (Ljava/lang/String;Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;)Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Unsupported;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Unsupported;Ljava/lang/String;Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompileOutcome$Unsupported;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvent ()Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;
+	public final fun getUserMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class codes/yousef/summon/adaptive/compiler/CompileRequest {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/CompileRequest$Companion;
+	public static final field MAX_REQUEST_LENGTH I
+	public abstract fun getSlotId ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileRequest$Companion {
+	public static final field MAX_REQUEST_LENGTH I
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine : codes/yousef/summon/adaptive/compiler/CompileRequest {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine$Companion;
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;)Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getSlotId ()Ljava/lang/String;
+	public final fun getSteps ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileRequest$FromText : codes/yousef/summon/adaptive/compiler/CompileRequest {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromText$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromText;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromText;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromText;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getSlotId ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/compiler/CompileRequest$FromText$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromText$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromText;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromText;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileRequest$FromText$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class codes/yousef/summon/adaptive/compiler/CompileResult {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/CompileResult$Companion;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileResult$Compiled : codes/yousef/summon/adaptive/compiler/CompileResult {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/CompileResult$Compiled$Companion;
+	public fun <init> (Lcodes/yousef/summon/adaptive/compiler/MacroDraft;)V
+	public final fun component1 ()Lcodes/yousef/summon/adaptive/compiler/MacroDraft;
+	public final fun copy (Lcodes/yousef/summon/adaptive/compiler/MacroDraft;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Compiled;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompileResult$Compiled;Lcodes/yousef/summon/adaptive/compiler/MacroDraft;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Compiled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDraft ()Lcodes/yousef/summon/adaptive/compiler/MacroDraft;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/compiler/CompileResult$Compiled$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/CompileResult$Compiled$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Compiled;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/compiler/CompileResult$Compiled;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileResult$Compiled$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileResult$Failed : codes/yousef/summon/adaptive/compiler/CompileResult {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/CompileResult$Failed$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Failed;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompileResult$Failed;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/compiler/CompileResult$Failed$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/CompileResult$Failed$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Failed;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/compiler/CompileResult$Failed;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileResult$Failed$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileResult$Unsupported : codes/yousef/summon/adaptive/compiler/CompileResult {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/CompileResult$Unsupported$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Unsupported;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompileResult$Unsupported;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Unsupported;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMissingCapability ()Ljava/lang/String;
+	public final fun getUserMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/compiler/CompileResult$Unsupported$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/CompileResult$Unsupported$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/compiler/CompileResult$Unsupported;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/compiler/CompileResult$Unsupported;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompileResult$Unsupported$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompilerChain {
+	public fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;Lcodes/yousef/summon/adaptive/model/MacroValidator;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lcodes/yousef/summon/core/time/EpochClock;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;Lcodes/yousef/summon/adaptive/model/MacroValidator;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lcodes/yousef/summon/core/time/EpochClock;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun compile (Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompilerWire {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/CompilerWire;
+	public final fun decodeRequest (Ljava/lang/String;)Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest;
+	public final fun decodeResult (Ljava/lang/String;)Lcodes/yousef/summon/adaptive/compiler/CompileResult;
+	public final fun encodeRequest (Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest;)Ljava/lang/String;
+	public final fun encodeResult (Lcodes/yousef/summon/adaptive/compiler/CompileResult;)Ljava/lang/String;
+	public final fun getJson ()Lkotlinx/serialization/json/Json;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompilerWireRequest {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest$Companion;
+	public fun <init> (Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Ljava/util/List;)V
+	public final fun component1 ()Lcodes/yousef/summon/adaptive/compiler/CompileRequest;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Ljava/util/List;)Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest;Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Ljava/util/List;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogIds ()Ljava/util/List;
+	public final fun getRequest ()Lcodes/yousef/summon/adaptive/compiler/CompileRequest;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/compiler/CompilerWireRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/CompilerWireRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/DeterministicCompiler : codes/yousef/summon/adaptive/compiler/MacroCompiler {
+	public fun <init> ()V
+	public fun compile (Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getName ()Ljava/lang/String;
+	public fun isAvailable (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/FeatureRequestEvent {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMissingCapability ()Ljava/lang/String;
+	public final fun getSlotId ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTimestampMillis ()J
+	public final fun getUserMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/compiler/FeatureRequestEvent$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/compiler/FeatureRequestEvent;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/FeatureRequestEvent$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/FixedWindowRateLimiter {
+	public fun <init> ()V
+	public fun <init> (IJLcodes/yousef/summon/core/time/EpochClock;)V
+	public synthetic fun <init> (IJLcodes/yousef/summon/core/time/EpochClock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun remaining (Ljava/lang/String;)I
+	public final fun tryAcquire (Ljava/lang/String;)Z
+}
+
+public abstract interface class codes/yousef/summon/adaptive/compiler/LanguageModelBackend {
+	public abstract fun complete (Lcodes/yousef/summon/adaptive/compiler/LanguageModelPrompt;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun isAvailable (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/LanguageModelCompiler : codes/yousef/summon/adaptive/compiler/MacroCompiler {
+	public fun <init> (Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;Ljava/lang/String;I)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compile (Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getName ()Ljava/lang/String;
+	public fun isAvailable (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/LanguageModelPrompt {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Lcodes/yousef/summon/adaptive/compiler/LanguageModelPrompt;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/LanguageModelPrompt;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/LanguageModelPrompt;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponseSchema ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getSystem ()Ljava/lang/String;
+	public final fun getUser ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class codes/yousef/summon/adaptive/compiler/MacroCompiler {
+	public abstract fun compile (Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun isAvailable (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/MacroDraft {
+	public static final field Companion Lcodes/yousef/summon/adaptive/compiler/MacroDraft$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcodes/yousef/summon/adaptive/compiler/MacroDraft;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/compiler/MacroDraft;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/MacroDraft;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSteps ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/compiler/MacroDraft$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/MacroDraft$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/compiler/MacroDraft;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/compiler/MacroDraft;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/MacroDraft$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/MacroPrompt {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/compiler/MacroPrompt;
+	public final fun build (Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Ljava/util/List;I)Lcodes/yousef/summon/adaptive/compiler/LanguageModelPrompt;
+	public final fun getResponseSchema ()Lkotlinx/serialization/json/JsonObject;
+	public final fun parse (Ljava/lang/String;)Lcodes/yousef/summon/adaptive/compiler/CompileResult;
+}
+
+public final class codes/yousef/summon/adaptive/compiler/RemoteMacroCompiler : codes/yousef/summon/adaptive/compiler/MacroCompiler {
+	public fun <init> (Lcodes/yousef/summon/network/NetworkAdapter;Ljava/lang/String;)V
+	public fun compile (Lcodes/yousef/summon/adaptive/compiler/CompileRequest;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getName ()Ljava/lang/String;
+	public fun isAvailable (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/engine/AdaptiveEngine {
+	public fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lcodes/yousef/summon/adaptive/behavior/AdaptivePersistence;Lcodes/yousef/summon/core/time/EpochClock;Lkotlinx/coroutines/CoroutineScope;Lcodes/yousef/summon/adaptive/engine/ContextualScorer;Lcodes/yousef/summon/adaptive/engine/StabilityGuard;Lcodes/yousef/summon/adaptive/engine/RoutineDetector;IIJ)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lcodes/yousef/summon/adaptive/behavior/AdaptivePersistence;Lcodes/yousef/summon/core/time/EpochClock;Lkotlinx/coroutines/CoroutineScope;Lcodes/yousef/summon/adaptive/engine/ContextualScorer;Lcodes/yousef/summon/adaptive/engine/StabilityGuard;Lcodes/yousef/summon/adaptive/engine/RoutineDetector;IIJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun dismissRoutine (Ljava/util/List;)V
+	public final fun execute (Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun execute$default (Lcodes/yousef/summon/adaptive/engine/AdaptiveEngine;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getRegistry ()Lcodes/yousef/summon/adaptive/model/ActionRegistry;
+	public final fun getRevision ()Lcodes/yousef/summon/state/State;
+	public final fun getScope ()Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;
+	public final fun getValidator ()Lcodes/yousef/summon/adaptive/model/MacroValidator;
+	public final fun hide (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun hydrate (Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;)V
+	public final fun hydrationState (Ljava/util/List;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;)Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;
+	public final fun isPinned (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun label (Ljava/lang/String;)Ljava/lang/String;
+	public final fun layout (Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;ILcodes/yousef/summon/adaptive/model/AdaptivePermissions;)Lcodes/yousef/summon/adaptive/engine/SlotLayout;
+	public final fun macros (Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun macros$default (Lcodes/yousef/summon/adaptive/engine/AdaptiveEngine;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun navigate ()V
+	public final fun pin (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun removeMacro (Ljava/lang/String;)V
+	public final fun reorderPins (Ljava/lang/String;Ljava/util/List;)V
+	public final fun restore (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun routineCandidates ()Ljava/util/List;
+	public final fun routineRequest (Lcodes/yousef/summon/adaptive/engine/RoutineCandidate;)Lcodes/yousef/summon/adaptive/compiler/CompileRequest$FromRoutine;
+	public final fun saveMacro (Lcodes/yousef/summon/adaptive/model/MacroSpec;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;)Ljava/util/List;
+	public final fun snapshot ()Lcodes/yousef/summon/adaptive/behavior/PersistedAdaptiveState;
+	public final fun unhide (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun unpin (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class codes/yousef/summon/adaptive/engine/ContextualScorer {
+	public fun <init> ()V
+	public fun <init> (Lcodes/yousef/summon/adaptive/engine/ScoringConfig;Lkotlinx/datetime/TimeZone;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/engine/ScoringConfig;Lkotlinx/datetime/TimeZone;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun score (Ljava/util/Collection;Ljava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;JLjava/util/Map;)Ljava/util/Map;
+}
+
+public final class codes/yousef/summon/adaptive/engine/MacroRunner {
+	public fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;Lcodes/yousef/summon/adaptive/model/MacroValidator;)V
+	public final fun run (Lcodes/yousef/summon/adaptive/model/MacroSpec;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun runAction (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/engine/RoutineCandidate {
+	public fun <init> (Ljava/util/List;ILjava/lang/String;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;ILjava/lang/String;)Lcodes/yousef/summon/adaptive/engine/RoutineCandidate;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/engine/RoutineCandidate;Ljava/util/List;ILjava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/engine/RoutineCandidate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOccurrences ()I
+	public final fun getSlotId ()Ljava/lang/String;
+	public final fun getSteps ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/engine/RoutineConfig {
+	public fun <init> ()V
+	public fun <init> (IIIJ)V
+	public synthetic fun <init> (IIIJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()J
+	public final fun copy (IIIJ)Lcodes/yousef/summon/adaptive/engine/RoutineConfig;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/engine/RoutineConfig;IIIJILjava/lang/Object;)Lcodes/yousef/summon/adaptive/engine/RoutineConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxGapMillis ()J
+	public final fun getMaxLength ()I
+	public final fun getMinLength ()I
+	public final fun getMinRepetitions ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/engine/RoutineDetector {
+	public fun <init> ()V
+	public fun <init> (Lcodes/yousef/summon/adaptive/engine/RoutineConfig;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/engine/RoutineConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun detect (Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static synthetic fun detect$default (Lcodes/yousef/summon/adaptive/engine/RoutineDetector;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public abstract interface class codes/yousef/summon/adaptive/engine/RunResult {
+}
+
+public final class codes/yousef/summon/adaptive/engine/RunResult$Completed : codes/yousef/summon/adaptive/engine/RunResult {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/engine/RunResult$Completed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/engine/RunResult$Failed : codes/yousef/summon/adaptive/engine/RunResult {
+	public fun <init> (ILjava/lang/Throwable;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/Throwable;
+	public final fun copy (ILjava/lang/Throwable;)Lcodes/yousef/summon/adaptive/engine/RunResult$Failed;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/engine/RunResult$Failed;ILjava/lang/Throwable;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/engine/RunResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/Throwable;
+	public final fun getStep ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/engine/RunResult$Rejected : codes/yousef/summon/adaptive/engine/RunResult {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcodes/yousef/summon/adaptive/engine/RunResult$Rejected;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/engine/RunResult$Rejected;Ljava/util/List;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/engine/RunResult$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getViolations ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/engine/ScoringConfig {
+	public fun <init> ()V
+	public fun <init> (JDDDIDJ)V
+	public synthetic fun <init> (JDDDIDJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()I
+	public final fun component6 ()D
+	public final fun component7 ()J
+	public final fun copy (JDDDIDJ)Lcodes/yousef/summon/adaptive/engine/ScoringConfig;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/engine/ScoringConfig;JDDDIDJILjava/lang/Object;)Lcodes/yousef/summon/adaptive/engine/ScoringConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContextMatchWeight ()D
+	public final fun getExplorationBonus ()D
+	public final fun getExplorationWindowMillis ()J
+	public final fun getHalfLifeMillis ()J
+	public final fun getRouteMatchWeight ()D
+	public final fun getTimeOfDayWeight ()D
+	public final fun getTimeOfDayWindowHours ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/engine/SlotLayout {
+	public static final field Companion Lcodes/yousef/summon/adaptive/engine/SlotLayout$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lcodes/yousef/summon/adaptive/engine/SlotLayout;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/engine/SlotLayout;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/engine/SlotLayout;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOverflow ()Ljava/util/List;
+	public final fun getVisible ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/engine/SlotLayout$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/engine/SlotLayout$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/engine/SlotLayout;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/engine/SlotLayout;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/engine/SlotLayout$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/engine/SlotRequest {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;
+	public final fun component4 ()I
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;I)Lcodes/yousef/summon/adaptive/engine/SlotRequest;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/engine/SlotRequest;Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;IILjava/lang/Object;)Lcodes/yousef/summon/adaptive/engine/SlotRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCandidates ()Ljava/util/List;
+	public final fun getContext ()Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;
+	public final fun getMaxVisible ()I
+	public final fun getSlotId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/engine/StabilityConfig {
+	public fun <init> ()V
+	public fun <init> (JD)V
+	public synthetic fun <init> (JDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()D
+	public final fun copy (JD)Lcodes/yousef/summon/adaptive/engine/StabilityConfig;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/engine/StabilityConfig;JDILjava/lang/Object;)Lcodes/yousef/summon/adaptive/engine/StabilityConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCooldownMillis ()J
+	public final fun getPromotionMargin ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/engine/StabilityGuard {
+	public fun <init> ()V
+	public fun <init> (Lcodes/yousef/summon/adaptive/engine/StabilityConfig;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/engine/StabilityConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun arrange (Ljava/lang/String;Ljava/util/Map;ILjava/util/List;Ljava/util/Set;JJ)Lcodes/yousef/summon/adaptive/engine/SlotLayout;
+	public final fun reset ()V
+	public final fun seed (Ljava/lang/String;Lcodes/yousef/summon/adaptive/engine/SlotLayout;JJ)V
+}
+
+public final class codes/yousef/summon/adaptive/hydration/AdaptiveDocumentHydrationKt {
+	public static final fun hydrateFromDocument (Lcodes/yousef/summon/adaptive/engine/AdaptiveEngine;)Z
+}
+
+public final class codes/yousef/summon/adaptive/hydration/AdaptiveHydrationState {
+	public static final field Companion Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState$Companion;
+	public fun <init> (Ljava/util/Map;Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;
+	public final fun copy (Ljava/util/Map;Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;)Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;Ljava/util/Map;Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLayouts ()Ljava/util/Map;
+	public final fun getPreferences ()Lcodes/yousef/summon/adaptive/behavior/AdaptivePreferences;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/hydration/AdaptiveHydrationState$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/hydration/AdaptiveHydrationState$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/hydration/AdaptiveHydrationStateKt {
+	public static final field ADAPTIVE_STATE_SLICE Ljava/lang/String;
+	public static final fun adaptive (Lcodes/yousef/summon/hydration/PublicStateSlices;)Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;
+	public static final fun withAdaptive (Lcodes/yousef/summon/hydration/PublicStateSlices;Lcodes/yousef/summon/adaptive/hydration/AdaptiveHydrationState;)Lcodes/yousef/summon/hydration/PublicStateSlices;
+}
+
+public final class codes/yousef/summon/adaptive/model/ActionDescriptor {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/ActionDescriptor$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()Ljava/util/Set;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;)Lcodes/yousef/summon/adaptive/model/ActionDescriptor;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/ActionDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/ActionDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getParameters ()Ljava/util/List;
+	public final fun getRequiredPermissions ()Ljava/util/Set;
+	public final fun getTags ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/model/ActionDescriptor$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/ActionDescriptor$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/model/ActionDescriptor;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/model/ActionDescriptor;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ActionDescriptor$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ActionInvocation {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V
+	public final fun boolean (Ljava/lang/String;)Ljava/lang/Boolean;
+	public final fun double (Ljava/lang/String;)Ljava/lang/Double;
+	public final fun getActionId ()Ljava/lang/String;
+	public final fun getParams ()Ljava/util/Map;
+	public final fun getSlotId ()Ljava/lang/String;
+	public final fun long (Ljava/lang/String;)Ljava/lang/Long;
+	public final fun string (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/ActionModelKt {
+	public static final fun adaptiveAction (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Lkotlin/jvm/functions/Function2;)Lcodes/yousef/summon/adaptive/model/AdaptiveAction;
+	public static synthetic fun adaptiveAction$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/AdaptiveAction;
+}
+
+public final class codes/yousef/summon/adaptive/model/ActionRegistry {
+	public fun <init> ()V
+	public final fun contains (Ljava/lang/String;)Z
+	public final fun get (Ljava/lang/String;)Lcodes/yousef/summon/adaptive/model/AdaptiveAction;
+	public final fun getDescriptors ()Ljava/util/List;
+	public final fun register (Lcodes/yousef/summon/adaptive/model/AdaptiveAction;)V
+	public final fun registerAll ([Lcodes/yousef/summon/adaptive/model/AdaptiveAction;)V
+}
+
+public final class codes/yousef/summon/adaptive/model/AdaptiveAction {
+	public fun <init> (Lcodes/yousef/summon/adaptive/model/ActionDescriptor;Lkotlin/jvm/functions/Function2;)V
+	public final fun getDescriptor ()Lcodes/yousef/summon/adaptive/model/ActionDescriptor;
+	public final fun getHandler ()Lkotlin/jvm/functions/Function2;
+	public final fun getId ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/AdaptivePermissions {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/AdaptivePermissions$Companion;
+	public fun <init> (Ljava/util/Set;)V
+	public final fun allows (Lcodes/yousef/summon/adaptive/model/ActionDescriptor;)Z
+	public final fun getGranted ()Ljava/util/Set;
+	public final fun missingFor (Lcodes/yousef/summon/adaptive/model/ActionDescriptor;)Ljava/util/Set;
+	public final fun permitted (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class codes/yousef/summon/adaptive/model/AdaptivePermissions$Companion {
+	public final fun getNone ()Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;
+	public final fun of (Lcodes/yousef/summon/security/Principal;)Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroSource : java/lang/Enum {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/MacroSource$Companion;
+	public static final field REQUEST Lcodes/yousef/summon/adaptive/model/MacroSource;
+	public static final field ROUTINE Lcodes/yousef/summon/adaptive/model/MacroSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodes/yousef/summon/adaptive/model/MacroSource;
+	public static fun values ()[Lcodes/yousef/summon/adaptive/model/MacroSource;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroSource$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroSpec {
+	public static final field CURRENT_SCHEMA_VERSION I
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/MacroSpec$Companion;
+	public static final field MACRO_ITEM_PREFIX Ljava/lang/String;
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/model/MacroSource;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/model/MacroSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Lcodes/yousef/summon/adaptive/model/MacroSource;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/model/MacroSource;)Lcodes/yousef/summon/adaptive/model/MacroSpec;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/MacroSpec;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/model/MacroSource;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/MacroSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getItemId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSchemaVersion ()I
+	public final fun getSlotId ()Ljava/lang/String;
+	public final fun getSource ()Lcodes/yousef/summon/adaptive/model/MacroSource;
+	public final fun getSteps ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/model/MacroSpec$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/MacroSpec$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/model/MacroSpec;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/model/MacroSpec;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroSpec$Companion {
+	public final fun isMacroItem (Ljava/lang/String;)Z
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroStep {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/MacroStep$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;)Lcodes/yousef/summon/adaptive/model/MacroStep;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/MacroStep;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/MacroStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActionId ()Ljava/lang/String;
+	public final fun getParams ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/model/MacroStep$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/MacroStep$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/model/MacroStep;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/model/MacroStep;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroStep$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroValidator {
+	public fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;I)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxSteps ()I
+	public final fun isValid (Lcodes/yousef/summon/adaptive/model/MacroSpec;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;)Z
+	public final fun violations (Lcodes/yousef/summon/adaptive/model/MacroSpec;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;)Ljava/util/List;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroValidatorKt {
+	public static final field MAX_LABEL_LENGTH I
+}
+
+public abstract interface class codes/yousef/summon/adaptive/model/MacroViolation {
+	public abstract fun getMessage ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroViolation$Forbidden : codes/yousef/summon/adaptive/model/MacroViolation {
+	public fun <init> (ILjava/lang/String;Ljava/util/Set;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun copy (ILjava/lang/String;Ljava/util/Set;)Lcodes/yousef/summon/adaptive/model/MacroViolation$Forbidden;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/MacroViolation$Forbidden;ILjava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/MacroViolation$Forbidden;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActionId ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getMissing ()Ljava/util/Set;
+	public final fun getStep ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroViolation$InvalidLabel : codes/yousef/summon/adaptive/model/MacroViolation {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidLabel;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidLabel;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidLabel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroViolation$InvalidParameters : codes/yousef/summon/adaptive/model/MacroViolation {
+	public fun <init> (ILjava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (ILjava/lang/String;Ljava/util/List;)Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidParameters;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidParameters;ILjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidParameters;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActionId ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getProblems ()Ljava/util/List;
+	public final fun getStep ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroViolation$InvalidStepCount : codes/yousef/summon/adaptive/model/MacroViolation {
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidStepCount;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidStepCount;IIILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/MacroViolation$InvalidStepCount;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getMax ()I
+	public fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroViolation$UnknownAction : codes/yousef/summon/adaptive/model/MacroViolation {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lcodes/yousef/summon/adaptive/model/MacroViolation$UnknownAction;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/MacroViolation$UnknownAction;ILjava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/MacroViolation$UnknownAction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActionId ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getStep ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/MacroViolation$UnsupportedVersion : codes/yousef/summon/adaptive/model/MacroViolation {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcodes/yousef/summon/adaptive/model/MacroViolation$UnsupportedVersion;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/MacroViolation$UnsupportedVersion;IILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/MacroViolation$UnsupportedVersion;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamSpec {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/ParamSpec$Companion;
+	public fun <init> (Ljava/lang/String;Lcodes/yousef/summon/adaptive/model/ParamType;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcodes/yousef/summon/adaptive/model/ParamType;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcodes/yousef/summon/adaptive/model/ParamType;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lcodes/yousef/summon/adaptive/model/ParamType;ZLjava/lang/String;)Lcodes/yousef/summon/adaptive/model/ParamSpec;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/ParamSpec;Ljava/lang/String;Lcodes/yousef/summon/adaptive/model/ParamType;ZLjava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/ParamSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getType ()Lcodes/yousef/summon/adaptive/model/ParamType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/model/ParamSpec$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/ParamSpec$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/model/ParamSpec;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/model/ParamSpec;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamSpec$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class codes/yousef/summon/adaptive/model/ParamType {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/ParamType$Companion;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Choice : codes/yousef/summon/adaptive/model/ParamType {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/ParamType$Choice$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcodes/yousef/summon/adaptive/model/ParamType$Choice;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/ParamType$Choice;Ljava/util/List;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/ParamType$Choice;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOptions ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/model/ParamType$Choice$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/ParamType$Choice$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/model/ParamType$Choice;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/model/ParamType$Choice;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Choice$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Decimal : codes/yousef/summon/adaptive/model/ParamType {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/ParamType$Decimal$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Double;Ljava/lang/Double;)V
+	public synthetic fun <init> (Ljava/lang/Double;Ljava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Double;
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun copy (Ljava/lang/Double;Ljava/lang/Double;)Lcodes/yousef/summon/adaptive/model/ParamType$Decimal;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/ParamType$Decimal;Ljava/lang/Double;Ljava/lang/Double;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/ParamType$Decimal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMax ()Ljava/lang/Double;
+	public final fun getMin ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/model/ParamType$Decimal$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/ParamType$Decimal$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/model/ParamType$Decimal;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/model/ParamType$Decimal;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Decimal$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Flag : codes/yousef/summon/adaptive/model/ParamType {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/ParamType$Flag;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Integer : codes/yousef/summon/adaptive/model/ParamType {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/ParamType$Integer$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Long;Ljava/lang/Long;)Lcodes/yousef/summon/adaptive/model/ParamType$Integer;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/ParamType$Integer;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/ParamType$Integer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMax ()Ljava/lang/Long;
+	public final fun getMin ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/model/ParamType$Integer$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/ParamType$Integer$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/model/ParamType$Integer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/model/ParamType$Integer;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Integer$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Text : codes/yousef/summon/adaptive/model/ParamType {
+	public static final field Companion Lcodes/yousef/summon/adaptive/model/ParamType$Text$Companion;
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcodes/yousef/summon/adaptive/model/ParamType$Text;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/model/ParamType$Text;IILjava/lang/Object;)Lcodes/yousef/summon/adaptive/model/ParamType$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxLength ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/adaptive/model/ParamType$Text$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/ParamType$Text$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/adaptive/model/ParamType$Text;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/adaptive/model/ParamType$Text;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParamType$Text$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/adaptive/model/ParameterValidator {
+	public static final field INSTANCE Lcodes/yousef/summon/adaptive/model/ParameterValidator;
+	public final fun violations (Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
+}
+
+public final class codes/yousef/summon/adaptive/service/CompilerHttpResponse {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lcodes/yousef/summon/adaptive/service/CompilerHttpResponse;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/service/CompilerHttpResponse;ILjava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/service/CompilerHttpResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/service/CompilerPrincipal {
+	public fun <init> (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;)V
+	public final fun component1 ()Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;
+	public final fun component2 ()Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;
+	public final fun copy (Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;)Lcodes/yousef/summon/adaptive/service/CompilerPrincipal;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/service/CompilerPrincipal;Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/service/CompilerPrincipal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPermissions ()Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;
+	public final fun getScope ()Lcodes/yousef/summon/adaptive/behavior/AdaptiveScope;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/service/LanguageModelProviders {
+	public fun <init> ()V
+	public final fun create (Lcodes/yousef/summon/adaptive/service/LanguageModelSettings;)Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;
+	public final fun fromEnvironment (Ljava/util/Map;)Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;
+	public static synthetic fun fromEnvironment$default (Lcodes/yousef/summon/adaptive/service/LanguageModelProviders;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;
+	public final fun register (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcodes/yousef/summon/adaptive/service/LanguageModelProviders;
+}
+
+public final class codes/yousef/summon/adaptive/service/LanguageModelSettings {
+	public static final field API_KEY_VARIABLE Ljava/lang/String;
+	public static final field Companion Lcodes/yousef/summon/adaptive/service/LanguageModelSettings$Companion;
+	public static final field ENDPOINT_VARIABLE Ljava/lang/String;
+	public static final field MODEL_VARIABLE Ljava/lang/String;
+	public static final field PROVIDER_VARIABLE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/adaptive/service/LanguageModelSettings;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/service/LanguageModelSettings;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/service/LanguageModelSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiKey ()Ljava/lang/String;
+	public final fun getEndpoint ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getProvider ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/service/LanguageModelSettings$Companion {
+	public final fun fromEnvironment (Ljava/util/Map;)Lcodes/yousef/summon/adaptive/service/LanguageModelSettings;
+	public static synthetic fun fromEnvironment$default (Lcodes/yousef/summon/adaptive/service/LanguageModelSettings$Companion;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/service/LanguageModelSettings;
+}
+
+public final class codes/yousef/summon/adaptive/service/MacroCompilerService {
+	public fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;Lcodes/yousef/summon/adaptive/compiler/FixedWindowRateLimiter;ILkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/model/ActionRegistry;Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;Lcodes/yousef/summon/adaptive/compiler/FixedWindowRateLimiter;ILkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun compile (Lcodes/yousef/summon/adaptive/service/CompilerPrincipal;Lcodes/yousef/summon/adaptive/compiler/CompilerWireRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun handle (Lcodes/yousef/summon/adaptive/service/CompilerPrincipal;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/adaptive/ui/AdaptiveCommandBarKt {
+	public static final fun AdaptiveCommandBar (Ljava/lang/String;Lcodes/yousef/summon/adaptive/ui/CommandBarState;Ljava/lang/String;ZLcodes/yousef/summon/modifier/Modifier;)V
+	public static synthetic fun AdaptiveCommandBar$default (Ljava/lang/String;Lcodes/yousef/summon/adaptive/ui/CommandBarState;Ljava/lang/String;ZLcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
+	public static final fun rememberCommandBarState ()Lcodes/yousef/summon/adaptive/ui/CommandBarState;
+}
+
+public final class codes/yousef/summon/adaptive/ui/AdaptiveEnvironment {
+	public fun <init> (Lcodes/yousef/summon/adaptive/engine/AdaptiveEngine;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;Lcodes/yousef/summon/adaptive/compiler/CompilerChain;Lkotlinx/coroutines/CoroutineScope;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/adaptive/engine/AdaptiveEngine;Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;Lcodes/yousef/summon/adaptive/compiler/CompilerChain;Lkotlinx/coroutines/CoroutineScope;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCompiler ()Lcodes/yousef/summon/adaptive/compiler/CompilerChain;
+	public final fun getEngine ()Lcodes/yousef/summon/adaptive/engine/AdaptiveEngine;
+	public final fun getPermissions ()Lcodes/yousef/summon/adaptive/model/AdaptivePermissions;
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+}
+
+public final class codes/yousef/summon/adaptive/ui/AdaptiveItem {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Lkotlin/jvm/functions/Function0;
+	public final fun component6 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Lcodes/yousef/summon/adaptive/ui/AdaptiveItem;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/adaptive/ui/AdaptiveItem;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lcodes/yousef/summon/adaptive/ui/AdaptiveItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public final fun getOnTogglePin ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public final fun isMacro ()Z
+	public final fun isPinned ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/adaptive/ui/AdaptiveProviderKt {
+	public static final fun AdaptiveProvider (Lcodes/yousef/summon/adaptive/ui/AdaptiveEnvironment;Lkotlin/jvm/functions/Function0;)V
+	public static final fun getLocalAdaptiveEnvironment ()Lcodes/yousef/summon/runtime/CompositionLocalProvider;
+}
+
+public final class codes/yousef/summon/adaptive/ui/AdaptiveSlotKt {
+	public static final fun AdaptiveActionBar (Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;ILcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun AdaptiveActionBar$default (Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;ILcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static final fun AdaptiveSlot (Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/adaptive/behavior/AdaptiveContext;ILkotlin/jvm/functions/Function2;)V
+	public static final fun DefaultAdaptiveItem (Lcodes/yousef/summon/adaptive/ui/AdaptiveItem;)V
+	public static final fun DefaultAdaptiveOverflow (Ljava/util/List;)V
+}
+
+public final class codes/yousef/summon/adaptive/ui/CommandBarState {
+	public fun <init> ()V
+	public final fun close ()V
+	public final fun getNotice ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public final fun isBusy ()Z
+	public final fun isOpen ()Z
+	public final fun open ()V
+	public final fun setText (Ljava/lang/String;)V
+}
+
+public final class codes/yousef/summon/adaptive/ui/RoutineSuggestionKt {
+	public static final fun RoutineSuggestion (Lcodes/yousef/summon/modifier/Modifier;)V
+	public static synthetic fun RoutineSuggestion$default (Lcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
+}
+

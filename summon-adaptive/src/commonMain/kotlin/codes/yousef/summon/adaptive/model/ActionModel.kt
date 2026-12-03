@@ -13,17 +13,30 @@ sealed interface ParamType {
     /** Free text up to [maxLength] characters. */
     @Serializable
     @SerialName("text")
-    data class Text(val maxLength: Int = 200) : ParamType
+    data class Text(
+        /** Longest accepted value. */
+        val maxLength: Int = 200
+    ) : ParamType
 
     /** Whole number within the optional bounds. */
     @Serializable
     @SerialName("integer")
-    data class Integer(val min: Long? = null, val max: Long? = null) : ParamType
+    data class Integer(
+        /** Smallest accepted value, if bounded. */
+        val min: Long? = null,
+        /** Largest accepted value, if bounded. */
+        val max: Long? = null
+    ) : ParamType
 
     /** Decimal number within the optional bounds. */
     @Serializable
     @SerialName("decimal")
-    data class Decimal(val min: Double? = null, val max: Double? = null) : ParamType
+    data class Decimal(
+        /** Smallest accepted value, if bounded. */
+        val min: Double? = null,
+        /** Largest accepted value, if bounded. */
+        val max: Double? = null
+    ) : ParamType
 
     /** True or false. */
     @Serializable
@@ -33,7 +46,10 @@ sealed interface ParamType {
     /** One of [options]. */
     @Serializable
     @SerialName("choice")
-    data class Choice(val options: List<String>) : ParamType
+    data class Choice(
+        /** Accepted values. */
+        val options: List<String>
+    ) : ParamType
 }
 
 /**

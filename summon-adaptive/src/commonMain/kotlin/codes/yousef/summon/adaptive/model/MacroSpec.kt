@@ -48,6 +48,7 @@ data class MacroSpec(
     /** Id this macro uses as an item in adaptive slots and behavior events. */
     val itemId: String get() = MACRO_ITEM_PREFIX + id
 
+    /** Format constants and item-id helpers. */
     companion object {
         /** The macro format this version reads and writes. */
         const val CURRENT_SCHEMA_VERSION: Int = 1

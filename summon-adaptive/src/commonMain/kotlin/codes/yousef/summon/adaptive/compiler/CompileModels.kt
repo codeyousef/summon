@@ -15,17 +15,26 @@ sealed interface CompileRequest {
     /** Save a detected routine; steps carry the parameters last used. */
     @Serializable
     @SerialName("routine")
-    data class FromRoutine(val steps: List<MacroStep>, override val slotId: String) : CompileRequest
+    data class FromRoutine(
+        /** Recorded steps, kept verbatim. */
+        val steps: List<MacroStep>,
+        override val slotId: String
+    ) : CompileRequest
 
     /** A single-line natural-language request from the command bar. */
     @Serializable
     @SerialName("text")
-    data class FromText(val text: String, override val slotId: String) : CompileRequest {
+    data class FromText(
+        /** The user's request. */
+        val text: String,
+        override val slotId: String
+    ) : CompileRequest {
         init {
             require(text.isNotBlank() && text.length <= MAX_REQUEST_LENGTH) { "Requests must be 1 to $MAX_REQUEST_LENGTH characters" }
         }
     }
 
+    /** Request limits. */
     companion object {
         /** Longest accepted request text. */
         const val MAX_REQUEST_LENGTH: Int = 280
@@ -47,17 +56,28 @@ sealed interface CompileResult {
     /** The request maps onto registered actions. */
     @Serializable
     @SerialName("compiled")
-    data class Compiled(val draft: MacroDraft) : CompileResult
+    data class Compiled(
+        /** The proposed macro. */
+        val draft: MacroDraft
+    ) : CompileResult
 
     /** The request needs something the catalog does not offer. */
     @Serializable
     @SerialName("unsupported")
-    data class Unsupported(val userMessage: String, val missingCapability: String? = null) : CompileResult
+    data class Unsupported(
+        /** Reason shown to the user. */
+        val userMessage: String,
+        /** Missing integration, when identifiable. */
+        val missingCapability: String? = null
+    ) : CompileResult
 
     /** This compiler could not produce an answer; the chain tries the next one. */
     @Serializable
     @SerialName("failed")
-    data class Failed(val reason: String) : CompileResult
+    data class Failed(
+        /** Diagnostic reason. */
+        val reason: String
+    ) : CompileResult
 }
 
 /**
@@ -81,11 +101,26 @@ data class FeatureRequestEvent(
 /** Final outcome of a [CompilerChain] run. */
 sealed interface CompileOutcome {
     /** A validated macro, ready to save. */
-    data class Compiled(val macro: MacroSpec, val compiler: String) : CompileOutcome
+    data class Compiled(
+        /** The validated macro. */
+        val macro: MacroSpec,
+        /** Name of the compiler that produced it. */
+        val compiler: String
+    ) : CompileOutcome
 
     /** Outside the catalog; [event] was emitted for the backlog. */
-    data class Unsupported(val userMessage: String, val event: FeatureRequestEvent) : CompileOutcome
+    data class Unsupported(
+        /** Reason shown to the user. */
+        val userMessage: String,
+        /** The emitted backlog event. */
+        val event: FeatureRequestEvent
+    ) : CompileOutcome
 
     /** No compiler produced a valid macro. */
-    data class Failed(val reasons: List<String>, val violations: List<MacroViolation> = emptyList()) : CompileOutcome
+    data class Failed(
+        /** Why each compiler failed. */
+        val reasons: List<String>,
+        /** Violations of the last rejected draft. */
+        val violations: List<MacroViolation> = emptyList()
+    ) : CompileOutcome
 }

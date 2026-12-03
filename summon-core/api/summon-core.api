@@ -2055,6 +2055,17 @@ public final class codes/yousef/summon/components/feedback/ContextMenuKt {
 	public static synthetic fun ContextMenuArea$default (Lkotlin/jvm/functions/Function0;Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 }
 
+public final class codes/yousef/summon/components/feedback/ErrorBoundaryKt {
+	public static final fun ErrorBoundary (Lcodes/yousef/summon/components/feedback/ErrorBoundaryState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;)V
+	public static synthetic fun ErrorBoundary$default (Lcodes/yousef/summon/components/feedback/ErrorBoundaryState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+	public static final fun rememberErrorBoundaryState ()Lcodes/yousef/summon/components/feedback/ErrorBoundaryState;
+}
+
+public final class codes/yousef/summon/components/feedback/ErrorBoundaryState {
+	public final fun getError ()Ljava/lang/Throwable;
+	public final fun reset ()V
+}
+
 public final class codes/yousef/summon/components/feedback/IndeterminateProgressKt {
 	public static final fun IndeterminateProgress (Lcodes/yousef/summon/components/feedback/ProgressType;Lcodes/yousef/summon/modifier/Modifier;)V
 	public static synthetic fun IndeterminateProgress$default (Lcodes/yousef/summon/components/feedback/ProgressType;Lcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
@@ -2262,6 +2273,23 @@ public final class codes/yousef/summon/components/feedback/SnackbarVerticalPosit
 	public static fun values ()[Lcodes/yousef/summon/components/feedback/SnackbarVerticalPosition;
 }
 
+public final class codes/yousef/summon/components/feedback/SuspenseKt {
+	public static final fun Suspense (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
+	public static final fun rememberSuspenseResource ([Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Lcodes/yousef/summon/components/feedback/SuspenseResource;
+}
+
+public final class codes/yousef/summon/components/feedback/SuspenseResource {
+	public static final field Companion Lcodes/yousef/summon/components/feedback/SuspenseResource$Companion;
+	public final fun isSettled ()Z
+	public final fun read ()Ljava/lang/Object;
+	public final fun refresh ()V
+}
+
+public final class codes/yousef/summon/components/feedback/SuspenseResource$Companion {
+	public final fun load (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)Lcodes/yousef/summon/components/feedback/SuspenseResource;
+	public final fun ready (Ljava/lang/Object;)Lcodes/yousef/summon/components/feedback/SuspenseResource;
+}
+
 public final class codes/yousef/summon/components/feedback/ToastAction {
 	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -2396,6 +2424,35 @@ public final class codes/yousef/summon/components/forms/FormComponentsKt {
 	public static synthetic fun Form$default (Ljava/lang/String;Lcodes/yousef/summon/components/forms/FormMethod;Lcodes/yousef/summon/components/forms/FormEncType;Ljava/util/List;Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 }
 
+public final class codes/yousef/summon/components/forms/FormController {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun field (Ljava/lang/String;)Lcodes/yousef/summon/components/forms/FormFieldState;
+	public final fun getErrors ()Ljava/util/Map;
+	public final fun getSubmission ()Lcodes/yousef/summon/components/forms/FormSubmission;
+	public final fun getValues ()Ljava/util/Map;
+	public final fun isDirty ()Z
+	public final fun isDirty (Ljava/lang/String;)Z
+	public final fun isTouched (Ljava/lang/String;)Z
+	public final fun isValid ()Z
+	public final fun markTouched (Ljava/lang/String;)V
+	public final fun register (Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/components/forms/AsyncValidator;)V
+	public static synthetic fun register$default (Lcodes/yousef/summon/components/forms/FormController;Ljava/lang/String;Ljava/util/List;Lcodes/yousef/summon/components/forms/AsyncValidator;ILjava/lang/Object;)V
+	public final fun reset (Ljava/util/Map;)V
+	public static synthetic fun reset$default (Lcodes/yousef/summon/components/forms/FormController;Ljava/util/Map;ILjava/lang/Object;)V
+	public final fun setValue (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun submit (Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun validateField (Ljava/lang/String;)Ljava/lang/String;
+	public final fun validateFieldAsync (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun value (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/components/forms/FormControllerKt {
+	public static final fun rememberFormController (Ljava/util/Map;)Lcodes/yousef/summon/components/forms/FormController;
+	public static synthetic fun rememberFormController$default (Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/components/forms/FormController;
+}
+
 public final class codes/yousef/summon/components/forms/FormDefaults {
 	public static final field INSTANCE Lcodes/yousef/summon/components/forms/FormDefaults;
 	public final fun buttonModifier (Lcodes/yousef/summon/components/forms/FormButtonVariant;)Lcodes/yousef/summon/modifier/Modifier;
@@ -2434,6 +2491,29 @@ public final class codes/yousef/summon/components/forms/FormFieldMetadata {
 	public final fun getDescribedById ()Ljava/lang/String;
 	public final fun getErrorMessageId ()Ljava/lang/String;
 	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/components/forms/FormFieldState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Lkotlin/jvm/functions/Function1;
+	public final fun component7 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)Lcodes/yousef/summon/components/forms/FormFieldState;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/components/forms/FormFieldState;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lcodes/yousef/summon/components/forms/FormFieldState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOnBlur ()Lkotlin/jvm/functions/Function0;
+	public final fun getOnValueChange ()Lkotlin/jvm/functions/Function1;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isDirty ()Z
+	public final fun isTouched ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -2507,6 +2587,23 @@ public final class codes/yousef/summon/components/forms/FormSelectOption {
 	public final fun getLabel ()Ljava/lang/String;
 	public final fun getValue ()Ljava/lang/String;
 	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/components/forms/FormSubmission {
+	public fun <init> ()V
+	public fun <init> (ZILjava/lang/Throwable;)V
+	public synthetic fun <init> (ZILjava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/Throwable;
+	public final fun copy (ZILjava/lang/Throwable;)Lcodes/yousef/summon/components/forms/FormSubmission;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/components/forms/FormSubmission;ZILjava/lang/Throwable;ILjava/lang/Object;)Lcodes/yousef/summon/components/forms/FormSubmission;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/Throwable;
+	public final fun getSubmitCount ()I
+	public fun hashCode ()I
+	public final fun isSubmitting ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -4992,6 +5089,23 @@ public final class codes/yousef/summon/core/style/RGBA {
 	public final fun invoke (IIII)Lcodes/yousef/summon/core/style/Color;
 }
 
+public abstract interface class codes/yousef/summon/core/time/EpochClock {
+	public static final field System Lcodes/yousef/summon/core/time/EpochClock$System;
+	public abstract fun nowMillis ()J
+}
+
+public final class codes/yousef/summon/core/time/EpochClock$System : codes/yousef/summon/core/time/EpochClock {
+	public fun nowMillis ()J
+}
+
+public final class codes/yousef/summon/core/time/ManualEpochClock : codes/yousef/summon/core/time/EpochClock {
+	public fun <init> ()V
+	public fun <init> (J)V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun advanceBy (J)V
+	public fun nowMillis ()J
+}
+
 public final class codes/yousef/summon/css/CssInjector {
 	public static final field INSTANCE Lcodes/yousef/summon/css/CssInjector;
 	public final fun clear ()V
@@ -6677,6 +6791,25 @@ public final class codes/yousef/summon/hydration/HydrationTaskKt {
 	public static synthetic fun hydrationTask$default (Ljava/lang/String;Lcodes/yousef/summon/hydration/HydrationPriority;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lcodes/yousef/summon/hydration/HydrationTask;
 }
 
+public final class codes/yousef/summon/hydration/PublicStateSlices {
+	public static final field Companion Lcodes/yousef/summon/hydration/PublicStateSlices$Companion;
+	public synthetic fun <init> (Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun get (Ljava/lang/String;)Lkotlinx/serialization/json/JsonElement;
+	public final fun getNames ()Ljava/util/Set;
+	public final fun toPublicHydrationState ()Lcodes/yousef/summon/security/PublicHydrationState;
+	public final fun with (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)Lcodes/yousef/summon/hydration/PublicStateSlices;
+}
+
+public final class codes/yousef/summon/hydration/PublicStateSlices$Companion {
+	public final fun from (Lcodes/yousef/summon/security/PublicHydrationState;)Lcodes/yousef/summon/hydration/PublicStateSlices;
+	public final fun fromDocument ()Lcodes/yousef/summon/hydration/PublicStateSlices;
+	public final fun getEmpty ()Lcodes/yousef/summon/hydration/PublicStateSlices;
+}
+
+public final class codes/yousef/summon/hydration/PublicStateSlicesKt {
+	public static final fun readHydratedPublicState ()Lcodes/yousef/summon/security/PublicHydrationState;
+}
+
 public final class codes/yousef/summon/hydration/ServerStateEncoder {
 	public static final field INSTANCE Lcodes/yousef/summon/hydration/ServerStateEncoder;
 	public final fun getJson ()Lkotlinx/serialization/json/Json;
@@ -6694,7 +6827,9 @@ public final class codes/yousef/summon/hydration/SimpleHydrationTask : codes/you
 
 public final class codes/yousef/summon/hydration/SummonTagConsumer : kotlinx/html/TagConsumer {
 	public fun <init> (Lkotlinx/html/TagConsumer;)V
+	public final fun adoptCountersFrom (Lcodes/yousef/summon/hydration/SummonTagConsumer;)V
 	public fun finalize ()Ljava/lang/Object;
+	public final fun fork (Lkotlinx/html/TagConsumer;)Lcodes/yousef/summon/hydration/SummonTagConsumer;
 	public fun onTagAttributeChange (Lkotlinx/html/Tag;Ljava/lang/String;Ljava/lang/String;)V
 	public fun onTagComment (Ljava/lang/CharSequence;)V
 	public fun onTagContent (Ljava/lang/CharSequence;)V
@@ -6907,6 +7042,13 @@ public final class codes/yousef/summon/integration/ktor/KtorIntegrationTestKt {
 	public static final fun configureKtorIntegrationTest (Lio/ktor/server/application/Application;)V
 	public static final fun main ()V
 	public static synthetic fun main ([Ljava/lang/String;)V
+}
+
+public final class codes/yousef/summon/integration/ktor/KtorMiddlewareKt {
+	public static final fun respondSsr (Lio/ktor/server/application/ApplicationCall;Lcodes/yousef/summon/ssr/middleware/SsrResponse;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun respondSummonPipeline (Lio/ktor/server/application/ApplicationCall;Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun respondSummonPipeline$default (Lio/ktor/server/application/ApplicationCall;Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun toSsrRequest (Lio/ktor/server/application/ApplicationCall;)Lcodes/yousef/summon/ssr/middleware/SsrRequest;
 }
 
 public final class codes/yousef/summon/integration/ktor/KtorRenderer {
@@ -9344,6 +9486,47 @@ public final class codes/yousef/summon/modifier/WordBreak : java/lang/Enum {
 	public static fun values ()[Lcodes/yousef/summon/modifier/WordBreak;
 }
 
+public final class codes/yousef/summon/network/HttpClientNetworkAdapter : codes/yousef/summon/network/NetworkAdapter {
+	public fun <init> ()V
+	public fun <init> (Lcodes/yousef/summon/effects/HttpClient;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/effects/HttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun execute (Lcodes/yousef/summon/effects/HttpRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class codes/yousef/summon/network/MessageTransport : java/lang/AutoCloseable {
+	public abstract fun getIncoming ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun send (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class codes/yousef/summon/network/MessageTransportFactory {
+	public abstract fun open (Ljava/lang/String;)Lcodes/yousef/summon/network/MessageTransport;
+}
+
+public abstract interface class codes/yousef/summon/network/NetworkAdapter {
+	public abstract fun execute (Lcodes/yousef/summon/effects/HttpRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/network/NetworkAdapterKt {
+	public static final fun defaultHeader (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Lcodes/yousef/summon/network/NetworkInterceptor;
+	public static final fun withInterceptors (Lcodes/yousef/summon/network/NetworkAdapter;Ljava/util/List;)Lcodes/yousef/summon/network/NetworkAdapter;
+	public static final fun withInterceptors (Lcodes/yousef/summon/network/NetworkAdapter;[Lcodes/yousef/summon/network/NetworkInterceptor;)Lcodes/yousef/summon/network/NetworkAdapter;
+}
+
+public final class codes/yousef/summon/network/NetworkComposablesKt {
+	public static final fun NetworkAdapterProvider (Lcodes/yousef/summon/network/NetworkAdapter;Lkotlin/jvm/functions/Function0;)V
+	public static final fun getLocalNetworkAdapter ()Lcodes/yousef/summon/runtime/CompositionLocalProvider;
+}
+
+public abstract interface class codes/yousef/summon/network/NetworkInterceptor {
+	public abstract fun intercept (Lcodes/yousef/summon/effects/HttpRequest;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/network/WebSocketTransportFactory : codes/yousef/summon/network/MessageTransportFactory {
+	public fun <init> (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun open (Ljava/lang/String;)Lcodes/yousef/summon/network/MessageTransport;
+}
+
 public final class codes/yousef/summon/platform/JvmPlatformRendererBridgeKt {
 	public static final fun compose (Lkotlin/jvm/functions/Function0;)V
 	public static final fun initializeJvmPlatformRenderer ()V
@@ -9376,6 +9559,168 @@ public final class codes/yousef/summon/platform/RenderToString {
 
 public final class codes/yousef/summon/platform/RenderToStringKt {
 	public static final fun renderToString (Lkotlin/jvm/functions/Function0;)Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/query/Mutation {
+	public final fun getState ()Lcodes/yousef/summon/state/State;
+	public final fun mutate (Ljava/lang/Object;)Lkotlinx/coroutines/Job;
+	public final fun mutateAsync (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun reset ()V
+}
+
+public final class codes/yousef/summon/query/MutationState {
+	public fun <init> ()V
+	public fun <init> (Lcodes/yousef/summon/query/MutationStatus;Ljava/lang/Object;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/query/MutationStatus;Ljava/lang/Object;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcodes/yousef/summon/query/MutationStatus;
+	public final fun component2 ()Ljava/lang/Object;
+	public final fun component3 ()Ljava/lang/Throwable;
+	public final fun copy (Lcodes/yousef/summon/query/MutationStatus;Ljava/lang/Object;Ljava/lang/Throwable;)Lcodes/yousef/summon/query/MutationState;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/query/MutationState;Lcodes/yousef/summon/query/MutationStatus;Ljava/lang/Object;Ljava/lang/Throwable;ILjava/lang/Object;)Lcodes/yousef/summon/query/MutationState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/Throwable;
+	public final fun getResult ()Ljava/lang/Object;
+	public final fun getStatus ()Lcodes/yousef/summon/query/MutationStatus;
+	public fun hashCode ()I
+	public final fun isPending ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/query/MutationStatus : java/lang/Enum {
+	public static final field ERROR Lcodes/yousef/summon/query/MutationStatus;
+	public static final field IDLE Lcodes/yousef/summon/query/MutationStatus;
+	public static final field PENDING Lcodes/yousef/summon/query/MutationStatus;
+	public static final field SUCCESS Lcodes/yousef/summon/query/MutationStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodes/yousef/summon/query/MutationStatus;
+	public static fun values ()[Lcodes/yousef/summon/query/MutationStatus;
+}
+
+public final class codes/yousef/summon/query/QueryClient : java/lang/AutoCloseable {
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/coroutines/CoroutineScope;Lcodes/yousef/summon/core/time/EpochClock;Lcodes/yousef/summon/query/QueryOptions;Lcodes/yousef/summon/query/RevalidationSignals;)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineScope;Lcodes/yousef/summon/core/time/EpochClock;Lcodes/yousef/summon/query/QueryOptions;Lcodes/yousef/summon/query/RevalidationSignals;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public final fun fetchQuery (Lcodes/yousef/summon/query/QueryKey;Lcodes/yousef/summon/query/QueryOptions;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun fetchQuery$default (Lcodes/yousef/summon/query/QueryClient;Lcodes/yousef/summon/query/QueryKey;Lcodes/yousef/summon/query/QueryOptions;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getDefaultOptions ()Lcodes/yousef/summon/query/QueryOptions;
+	public final fun getQueryData (Lcodes/yousef/summon/query/QueryKey;)Ljava/lang/Object;
+	public final fun getQueryState (Lcodes/yousef/summon/query/QueryKey;)Lcodes/yousef/summon/query/QueryState;
+	public final fun invalidateQueries (Lcodes/yousef/summon/query/QueryKey;)V
+	public final fun mutation (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lcodes/yousef/summon/query/Mutation;
+	public static synthetic fun mutation$default (Lcodes/yousef/summon/query/QueryClient;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lcodes/yousef/summon/query/Mutation;
+	public final fun removeQueries (Lcodes/yousef/summon/query/QueryKey;)V
+	public final fun setQueryData (Lcodes/yousef/summon/query/QueryKey;Ljava/lang/Object;)V
+	public final fun watch (Lcodes/yousef/summon/query/QueryKey;Lcodes/yousef/summon/query/QueryOptions;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;)Lcodes/yousef/summon/query/QueryObserver;
+	public static synthetic fun watch$default (Lcodes/yousef/summon/query/QueryClient;Lcodes/yousef/summon/query/QueryKey;Lcodes/yousef/summon/query/QueryOptions;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcodes/yousef/summon/query/QueryObserver;
+}
+
+public final class codes/yousef/summon/query/QueryComposablesKt {
+	public static final fun QueryClientProvider (Lcodes/yousef/summon/query/QueryClient;Lkotlin/jvm/functions/Function0;)V
+	public static final fun getLocalQueryClient ()Lcodes/yousef/summon/runtime/CompositionLocalProvider;
+	public static final fun rememberMutation (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lcodes/yousef/summon/query/Mutation;
+	public static synthetic fun rememberMutation$default (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lcodes/yousef/summon/query/Mutation;
+	public static final fun rememberQuery (Lcodes/yousef/summon/query/QueryKey;Lcodes/yousef/summon/query/QueryOptions;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;)Lcodes/yousef/summon/state/State;
+	public static synthetic fun rememberQuery$default (Lcodes/yousef/summon/query/QueryKey;Lcodes/yousef/summon/query/QueryOptions;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcodes/yousef/summon/state/State;
+}
+
+public final class codes/yousef/summon/query/QueryHydrationKt {
+	public static final field QUERY_STATE_SLICE Ljava/lang/String;
+	public static final fun dehydrate (Lcodes/yousef/summon/query/QueryClient;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun hydrate (Lcodes/yousef/summon/query/QueryClient;Lkotlinx/serialization/json/JsonElement;)V
+	public static final fun hydrateQueries (Lcodes/yousef/summon/hydration/PublicStateSlices;Lcodes/yousef/summon/query/QueryClient;)V
+	public static final fun withQueries (Lcodes/yousef/summon/hydration/PublicStateSlices;Lcodes/yousef/summon/query/QueryClient;)Lcodes/yousef/summon/hydration/PublicStateSlices;
+}
+
+public final class codes/yousef/summon/query/QueryKey {
+	public static final field Companion Lcodes/yousef/summon/query/QueryKey$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public fun <init> ([Ljava/lang/String;)V
+	public final fun encode ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getParts ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun startsWith (Lcodes/yousef/summon/query/QueryKey;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/query/QueryKey$Companion {
+	public final fun decode (Ljava/lang/String;)Lcodes/yousef/summon/query/QueryKey;
+}
+
+public final class codes/yousef/summon/query/QueryObserver : java/lang/AutoCloseable {
+	public fun close ()V
+	public final fun getState ()Lcodes/yousef/summon/state/State;
+	public final fun refetch ()V
+}
+
+public final class codes/yousef/summon/query/QueryOptions {
+	public fun <init> ()V
+	public fun <init> (JJLjava/lang/Long;ZZ)V
+	public synthetic fun <init> (JJLjava/lang/Long;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun copy (JJLjava/lang/Long;ZZ)Lcodes/yousef/summon/query/QueryOptions;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/query/QueryOptions;JJLjava/lang/Long;ZZILjava/lang/Object;)Lcodes/yousef/summon/query/QueryOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGcTimeMillis ()J
+	public final fun getRefetchIntervalMillis ()Ljava/lang/Long;
+	public final fun getRefetchOnReconnect ()Z
+	public final fun getRefetchOnWindowFocus ()Z
+	public final fun getStaleTimeMillis ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/query/QueryState {
+	public fun <init> ()V
+	public fun <init> (Lcodes/yousef/summon/query/QueryStatus;Ljava/lang/Object;Ljava/lang/Throwable;Ljava/lang/Long;ZZ)V
+	public synthetic fun <init> (Lcodes/yousef/summon/query/QueryStatus;Ljava/lang/Object;Ljava/lang/Throwable;Ljava/lang/Long;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcodes/yousef/summon/query/QueryStatus;
+	public final fun component2 ()Ljava/lang/Object;
+	public final fun component3 ()Ljava/lang/Throwable;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun copy (Lcodes/yousef/summon/query/QueryStatus;Ljava/lang/Object;Ljava/lang/Throwable;Ljava/lang/Long;ZZ)Lcodes/yousef/summon/query/QueryState;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/query/QueryState;Lcodes/yousef/summon/query/QueryStatus;Ljava/lang/Object;Ljava/lang/Throwable;Ljava/lang/Long;ZZILjava/lang/Object;)Lcodes/yousef/summon/query/QueryState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/lang/Object;
+	public final fun getError ()Ljava/lang/Throwable;
+	public final fun getStatus ()Lcodes/yousef/summon/query/QueryStatus;
+	public final fun getUpdatedAtMillis ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public final fun isError ()Z
+	public final fun isFetching ()Z
+	public final fun isInvalidated ()Z
+	public final fun isLoading ()Z
+	public final fun isSuccess ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/query/QueryStatus : java/lang/Enum {
+	public static final field ERROR Lcodes/yousef/summon/query/QueryStatus;
+	public static final field PENDING Lcodes/yousef/summon/query/QueryStatus;
+	public static final field SUCCESS Lcodes/yousef/summon/query/QueryStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodes/yousef/summon/query/QueryStatus;
+	public static fun values ()[Lcodes/yousef/summon/query/QueryStatus;
+}
+
+public abstract interface class codes/yousef/summon/query/RevalidationSignals {
+	public static final field Companion Lcodes/yousef/summon/query/RevalidationSignals$Companion;
+	public abstract fun subscribe (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+}
+
+public final class codes/yousef/summon/query/RevalidationSignals$Companion {
+	public final fun getNone ()Lcodes/yousef/summon/query/RevalidationSignals;
+}
+
+public final class codes/yousef/summon/query/RevalidationSignalsJvmKt {
+	public static final fun platformRevalidationSignals ()Lcodes/yousef/summon/query/RevalidationSignals;
 }
 
 public final class codes/yousef/summon/routing/ActionDispatcher {
@@ -10408,6 +10753,10 @@ public final class codes/yousef/summon/runtime/RenderingContextElement : kotlinx
 }
 
 public final class codes/yousef/summon/runtime/RenderingContextElement$Key : kotlin/coroutines/CoroutineContext$Key {
+}
+
+public final class codes/yousef/summon/runtime/RuntimeContextStoreKt {
+	public static final fun ProvideCompositionLocal (Lcodes/yousef/summon/runtime/CompositionLocalProvider;Ljava/lang/Object;Lkotlin/jvm/functions/Function0;)V
 }
 
 public final class codes/yousef/summon/runtime/SelectOption {
@@ -11692,6 +12041,138 @@ public final class codes/yousef/summon/ssr/TwitterCardMetadata {
 	public final fun getTitle ()Ljava/lang/String;
 }
 
+public final class codes/yousef/summon/ssr/middleware/RequestAttributeKey {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getName ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/ssr/middleware/RequestContext {
+	public fun <init> ()V
+	public final fun contains (Lcodes/yousef/summon/ssr/middleware/RequestAttributeKey;)Z
+	public final fun get (Lcodes/yousef/summon/ssr/middleware/RequestAttributeKey;)Ljava/lang/Object;
+	public final fun set (Lcodes/yousef/summon/ssr/middleware/RequestAttributeKey;Ljava/lang/Object;)V
+}
+
+public final class codes/yousef/summon/ssr/middleware/RequestContextComposablesKt {
+	public static final fun ProvideRequestContext (Lcodes/yousef/summon/ssr/middleware/RequestContext;Lkotlin/jvm/functions/Function0;)V
+	public static final fun getLocalRequestContext ()Lcodes/yousef/summon/runtime/CompositionLocalProvider;
+	public static final fun requestAttribute (Lcodes/yousef/summon/ssr/middleware/RequestAttributeKey;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/ssr/middleware/ResponseCookie {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZZLcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZZLcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Lcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZZLcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;)Lcodes/yousef/summon/ssr/middleware/ResponseCookie;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/ssr/middleware/ResponseCookie;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZZLcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;ILjava/lang/Object;)Lcodes/yousef/summon/ssr/middleware/ResponseCookie;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDomain ()Ljava/lang/String;
+	public final fun getHttpOnly ()Z
+	public final fun getMaxAgeSeconds ()Ljava/lang/Long;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSameSite ()Lcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;
+	public final fun getSecure ()Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toHeaderValue ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/ssr/middleware/ResponseCookie$SameSite : java/lang/Enum {
+	public static final field Lax Lcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;
+	public static final field None Lcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;
+	public static final field Strict Lcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;
+	public static fun values ()[Lcodes/yousef/summon/ssr/middleware/ResponseCookie$SameSite;
+}
+
+public final class codes/yousef/summon/ssr/middleware/ResponseHeaders {
+	public fun <init> ()V
+	public final fun append (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun get (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getAll ()Ljava/util/List;
+	public final fun remove (Ljava/lang/String;)V
+	public final fun set (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun setCookie (Lcodes/yousef/summon/ssr/middleware/ResponseCookie;)V
+}
+
+public final class codes/yousef/summon/ssr/middleware/SsrCall {
+	public final fun getContext ()Lcodes/yousef/summon/ssr/middleware/RequestContext;
+	public final fun getHeaders ()Lcodes/yousef/summon/ssr/middleware/ResponseHeaders;
+	public final fun getRequest ()Lcodes/yousef/summon/ssr/middleware/SsrRequest;
+	public final fun getStatus ()I
+	public final fun redirect (Ljava/lang/String;I)Lcodes/yousef/summon/ssr/middleware/SsrResponse;
+	public static synthetic fun redirect$default (Lcodes/yousef/summon/ssr/middleware/SsrCall;Ljava/lang/String;IILjava/lang/Object;)Lcodes/yousef/summon/ssr/middleware/SsrResponse;
+	public final fun respond (ILjava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/ssr/middleware/SsrResponse;
+	public static synthetic fun respond$default (Lcodes/yousef/summon/ssr/middleware/SsrCall;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/ssr/middleware/SsrResponse;
+	public final fun setStatus (I)V
+}
+
+public abstract interface class codes/yousef/summon/ssr/middleware/SsrMiddleware {
+	public abstract fun intercept (Lcodes/yousef/summon/ssr/middleware/SsrCall;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/ssr/middleware/SsrMiddlewareKt {
+	public static final fun provideAttribute (Lcodes/yousef/summon/ssr/middleware/RequestAttributeKey;Lkotlin/jvm/functions/Function2;)Lcodes/yousef/summon/ssr/middleware/SsrMiddleware;
+	public static final fun redirectWhen (Ljava/lang/String;ILkotlin/jvm/functions/Function1;)Lcodes/yousef/summon/ssr/middleware/SsrMiddleware;
+	public static synthetic fun redirectWhen$default (Ljava/lang/String;ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcodes/yousef/summon/ssr/middleware/SsrMiddleware;
+	public static final fun responseHeader (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/ssr/middleware/SsrMiddleware;
+}
+
+public final class codes/yousef/summon/ssr/middleware/SsrPipeline {
+	public fun <init> (Ljava/util/List;)V
+	public fun <init> ([Lcodes/yousef/summon/ssr/middleware/SsrMiddleware;)V
+	public final fun handle (Lcodes/yousef/summon/ssr/middleware/SsrRequest;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/ssr/middleware/SsrRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;)Lcodes/yousef/summon/ssr/middleware/SsrRequest;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/ssr/middleware/SsrRequest;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/ssr/middleware/SsrRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCookies ()Ljava/util/Map;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getQueryParameters ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun header (Ljava/lang/String;)Ljava/lang/String;
+	public final fun queryParameter (Ljava/lang/String;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/ssr/middleware/SsrResponse {
+	public fun <init> (ILjava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/util/List;Ljava/lang/String;)Lcodes/yousef/summon/ssr/middleware/SsrResponse;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/ssr/middleware/SsrResponse;ILjava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/ssr/middleware/SsrResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getHeaders ()Ljava/util/List;
+	public final fun getLocation ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class codes/yousef/summon/state/FlowBinding {
 	public abstract fun dispose ()V
 	public abstract fun getState ()Lcodes/yousef/summon/state/State;
@@ -11816,6 +12297,174 @@ public final class codes/yousef/summon/state/ViewModelFactory {
 	public final fun clear (Ljava/lang/String;)V
 	public final fun clearAll ()V
 	public final fun getOrCreate (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Lcodes/yousef/summon/state/ViewModel;
+}
+
+public final class codes/yousef/summon/state/snapshot/AppStateSnapshot {
+	public static final field CURRENT_SCHEMA_VERSION I
+	public static final field Companion Lcodes/yousef/summon/state/snapshot/AppStateSnapshot$Companion;
+	public fun <init> (ILjava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (ILjava/lang/String;Ljava/util/Map;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;ILjava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+	public final fun encode ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntries ()Ljava/util/Map;
+	public final fun getInstanceId ()Ljava/lang/String;
+	public final fun getSchemaVersion ()I
+	public fun hashCode ()I
+	public final fun slice (Lcodes/yousef/summon/state/snapshot/SnapshotSlice;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/state/snapshot/AppStateSnapshot$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/state/snapshot/AppStateSnapshot$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/state/snapshot/AppStateSnapshot$Companion {
+	public final fun decode (Ljava/lang/String;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+	public final fun fromJson (Lkotlinx/serialization/json/JsonElement;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class codes/yousef/summon/state/snapshot/ConflictResolution {
+}
+
+public final class codes/yousef/summon/state/snapshot/ConflictResolution$KeepLocal : codes/yousef/summon/state/snapshot/ConflictResolution {
+	public static final field INSTANCE Lcodes/yousef/summon/state/snapshot/ConflictResolution$KeepLocal;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/state/snapshot/ConflictResolution$Merged : codes/yousef/summon/state/snapshot/ConflictResolution {
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;)Lcodes/yousef/summon/state/snapshot/ConflictResolution$Merged;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/state/snapshot/ConflictResolution$Merged;Lkotlinx/serialization/json/JsonElement;ILjava/lang/Object;)Lcodes/yousef/summon/state/snapshot/ConflictResolution$Merged;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/state/snapshot/ConflictResolution$TakeRemote : codes/yousef/summon/state/snapshot/ConflictResolution {
+	public static final field INSTANCE Lcodes/yousef/summon/state/snapshot/ConflictResolution$TakeRemote;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class codes/yousef/summon/state/snapshot/ConflictResolver {
+	public static final field Companion Lcodes/yousef/summon/state/snapshot/ConflictResolver$Companion;
+	public abstract fun resolve (Lcodes/yousef/summon/state/snapshot/SnapshotConflict;)Lcodes/yousef/summon/state/snapshot/ConflictResolution;
+}
+
+public final class codes/yousef/summon/state/snapshot/ConflictResolver$Companion {
+	public final fun getLastWriterWins ()Lcodes/yousef/summon/state/snapshot/ConflictResolver;
+	public final fun getPreferLocal ()Lcodes/yousef/summon/state/snapshot/ConflictResolver;
+	public final fun getPreferRemote ()Lcodes/yousef/summon/state/snapshot/ConflictResolver;
+}
+
+public final class codes/yousef/summon/state/snapshot/SnapshotApplyReport {
+	public fun <init> (Ljava/util/Set;Ljava/util/List;Ljava/util/Set;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;Ljava/util/List;Ljava/util/Set;)Lcodes/yousef/summon/state/snapshot/SnapshotApplyReport;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/state/snapshot/SnapshotApplyReport;Ljava/util/Set;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lcodes/yousef/summon/state/snapshot/SnapshotApplyReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApplied ()Ljava/util/Set;
+	public final fun getConflicts ()Ljava/util/List;
+	public final fun getFailed ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/state/snapshot/SnapshotConflict {
+	public fun <init> (Ljava/lang/String;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public final fun component3 ()Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public final fun component4 ()Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public final fun copy (Ljava/lang/String;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;)Lcodes/yousef/summon/state/snapshot/SnapshotConflict;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/state/snapshot/SnapshotConflict;Ljava/lang/String;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;ILjava/lang/Object;)Lcodes/yousef/summon/state/snapshot/SnapshotConflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBase ()Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getLocal ()Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public final fun getRemote ()Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/state/snapshot/SnapshotEntry {
+	public static final field Companion Lcodes/yousef/summon/state/snapshot/SnapshotEntry$Companion;
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;JLjava/lang/String;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;JLjava/lang/String;)Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/state/snapshot/SnapshotEntry;Lkotlinx/serialization/json/JsonElement;JLjava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRevision ()J
+	public final fun getUpdatedBy ()Ljava/lang/String;
+	public final fun getValue ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/state/snapshot/SnapshotEntry$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/state/snapshot/SnapshotEntry$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/state/snapshot/SnapshotEntry;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/state/snapshot/SnapshotEntry;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/state/snapshot/SnapshotEntry$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class codes/yousef/summon/state/snapshot/SnapshotSlice {
+	public static final field Companion Lcodes/yousef/summon/state/snapshot/SnapshotSlice$Companion;
+	public abstract fun includes (Ljava/lang/String;)Z
+}
+
+public final class codes/yousef/summon/state/snapshot/SnapshotSlice$Companion {
+	public final fun getAll ()Lcodes/yousef/summon/state/snapshot/SnapshotSlice;
+	public final fun keys ([Ljava/lang/String;)Lcodes/yousef/summon/state/snapshot/SnapshotSlice;
+	public final fun prefix (Ljava/lang/String;)Lcodes/yousef/summon/state/snapshot/SnapshotSlice;
+}
+
+public final class codes/yousef/summon/state/snapshot/StateSnapshotRegistry {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getInstanceId ()Ljava/lang/String;
+	public final fun merge (Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;Lcodes/yousef/summon/state/snapshot/SnapshotSlice;Lcodes/yousef/summon/state/snapshot/ConflictResolver;)Lcodes/yousef/summon/state/snapshot/SnapshotApplyReport;
+	public static synthetic fun merge$default (Lcodes/yousef/summon/state/snapshot/StateSnapshotRegistry;Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;Lcodes/yousef/summon/state/snapshot/SnapshotSlice;Lcodes/yousef/summon/state/snapshot/ConflictResolver;ILjava/lang/Object;)Lcodes/yousef/summon/state/snapshot/SnapshotApplyReport;
+	public final fun register (Ljava/lang/String;Lcodes/yousef/summon/state/MutableState;Lkotlinx/serialization/KSerializer;)Lkotlin/jvm/functions/Function0;
+	public final fun restore (Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;Lcodes/yousef/summon/state/snapshot/SnapshotSlice;)Lcodes/yousef/summon/state/snapshot/SnapshotApplyReport;
+	public static synthetic fun restore$default (Lcodes/yousef/summon/state/snapshot/StateSnapshotRegistry;Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;Lcodes/yousef/summon/state/snapshot/SnapshotSlice;ILjava/lang/Object;)Lcodes/yousef/summon/state/snapshot/SnapshotApplyReport;
+	public final fun snapshot (Lcodes/yousef/summon/state/snapshot/SnapshotSlice;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+	public static synthetic fun snapshot$default (Lcodes/yousef/summon/state/snapshot/StateSnapshotRegistry;Lcodes/yousef/summon/state/snapshot/SnapshotSlice;ILjava/lang/Object;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+}
+
+public final class codes/yousef/summon/state/snapshot/StateSnapshotRegistryKt {
+	public static final field STATE_SNAPSHOT_SLICE Ljava/lang/String;
+	public static final fun snapshot (Lcodes/yousef/summon/hydration/PublicStateSlices;)Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;
+	public static final fun withSnapshot (Lcodes/yousef/summon/hydration/PublicStateSlices;Lcodes/yousef/summon/state/snapshot/AppStateSnapshot;)Lcodes/yousef/summon/hydration/PublicStateSlices;
 }
 
 public final class codes/yousef/summon/theme/ColorHelpers {
