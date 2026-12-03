@@ -20,12 +20,17 @@ private object PromptApiBackend : LanguageModelBackend {
 }
 
 private fun promptApiAvailability(): Promise<JsString> = js(
-    "(globalThis.LanguageModel ? globalThis.LanguageModel.availability() : Promise.resolve('unavailable'))"
+    "(globalThis.LanguageModel ? globalThis.LanguageModel.availability({ expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] }) : Promise.resolve('unavailable'))"
 )
 
 private fun promptApiComplete(system: String, user: String, schema: String): Promise<JsString> = js(
     """(async () => {
-        const session = await globalThis.LanguageModel.create({ initialPrompts: [{ role: 'system', content: system }] });
+        const languages = [{ type: 'text', languages: ['en'] }];
+        const session = await globalThis.LanguageModel.create({
+            initialPrompts: [{ role: 'system', content: system }],
+            expectedInputs: languages,
+            expectedOutputs: languages
+        });
         try {
             return await session.prompt(user, { responseConstraint: JSON.parse(schema) });
         } finally {

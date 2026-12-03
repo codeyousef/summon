@@ -116,8 +116,13 @@ the cooldown passes or the user navigates, so first paint matches the HTML exact
 
 `defaultMacroCompilers(remote)` returns, in order:
 
-1. **Browser built-in AI**: the Prompt API (`LanguageModel`) with a JSON Schema `responseConstraint`.
-   It is used only when `availability()` reports `available`.
+1. **Browser built-in AI**: the Prompt API (`LanguageModel`) with a JSON Schema `responseConstraint`
+   and English declared via `expectedInputs`/`expectedOutputs`. It is used only when
+   `availability()` reports `available`. Verified with Chrome 154 and its on-device model: in
+   the demo, "Remind overdue invoices over $500" compiled on-device for both JS and WASM with zero
+   requests to the compile endpoint, and the resulting buttons ran the reminder action. Chrome
+   needs 20 GB of free disk space to install the model; otherwise `availability()` stays
+   `unavailable`, and the chain falls through to the next compiler.
 2. **Remote endpoint** (optional): your `MacroCompilerService`.
 3. **Deterministic**: always available. It saves routines verbatim with a generated label and
    matches text requests exactly against action labels, ids, and tags. Anything else is reported

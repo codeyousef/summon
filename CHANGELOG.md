@@ -44,6 +44,8 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- The browser Prompt API compiler declares English input and output (`expectedInputs` /
+  `expectedOutputs`), as Chrome requires for output quality and safety attestation.
 - JS and WASM renderers remove attributes a previous modifier applied when a cached element is
   reused for a different composable (stale `data-*`/ARIA attributes leaked across positions).
 
