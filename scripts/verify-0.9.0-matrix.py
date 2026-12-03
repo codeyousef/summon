@@ -68,10 +68,22 @@ def e2e_passed(runs):
     return any(status == "passed" for _, status in runs) and all(status in ("passed", "skipped") for _, status in runs)
 
 
+def evidence_cells(text):
+    """The Evidence column (last cell) of every matrix table row, skipping headers and separators."""
+    cells = []
+    for line in text.splitlines():
+        if not line.startswith("|") or set(line) <= set("|-: "):
+            continue
+        last = [cell.strip() for cell in line.strip().strip("|").split("|")][-1]
+        if last != "Evidence":
+            cells.append(last)
+    return cells
+
+
 def main():
-    text = MATRIX.read_text()
-    unit_refs = sorted(set(re.findall(r"`([A-Z][A-Za-z0-9]+\.[a-z][A-Za-z0-9]+)`", text)))
-    e2e_refs = sorted(set(re.findall(r"`e2e: ([^`]+)`", text)))
+    evidence = "\n".join(evidence_cells(MATRIX.read_text()))
+    unit_refs = sorted(set(re.findall(r"`([A-Z][A-Za-z0-9]+\.[a-z][A-Za-z0-9]+)`", evidence)))
+    e2e_refs = sorted(set(re.findall(r"`e2e: ([^`]+)`", evidence)))
     units = unit_results()
     e2e = e2e_results()
     problems = []
