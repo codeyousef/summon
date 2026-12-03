@@ -21,8 +21,8 @@ import kotlin.io.encoding.ExperimentalEncodingApi
  */
 data class AdaptiveScope(val tenantId: String, val userId: String) {
     init {
-        require(tenantId.length in 1..MAX_ID_LENGTH && userId.length in 1..MAX_ID_LENGTH) {
-            "Tenant and user ids must be 1 to $MAX_ID_LENGTH characters"
+        require(tenantId.encodeToByteArray().size in 1..MAX_ID_BYTES && userId.encodeToByteArray().size in 1..MAX_ID_BYTES) {
+            "Tenant and user ids must be 1 to $MAX_ID_BYTES UTF-8 bytes"
         }
     }
 
@@ -36,7 +36,7 @@ data class AdaptiveScope(val tenantId: String, val userId: String) {
 
     private companion object {
         /** Keeps [storageKey] within the 128-character opaque-key limit. */
-        const val MAX_ID_LENGTH = 45
+        const val MAX_ID_BYTES = 45
     }
 }
 

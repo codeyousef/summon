@@ -51,6 +51,27 @@ class StabilityGuardTest {
     }
 
     @Test
+    fun overflowChurnDoesNotExtendTheCooldown() {
+        arrange(mapOf("a" to 10.0, "b" to 9.0, "c" to 1.0, "d" to 0.5), now = 0)
+        // Overflow order flips every few seconds as clicks come in; visible items are unchanged.
+        var now = 0L
+        repeat(10) { round ->
+            now += 4_000
+            arrange(mapOf("a" to 10.0, "b" to 9.0, "c" to if (round % 2 == 0) 1.0 else 0.2, "d" to 0.5), now)
+        }
+        val promoted = arrange(mapOf("a" to 10.0, "b" to 9.0, "c" to 50.0, "d" to 0.5), now + 1_000)
+        assertEquals(listOf("c", "a"), promoted.visible, "40 s after the last visible change, a clear winner is promoted")
+    }
+
+    @Test
+    fun aNavigationIsConsumedOnce() {
+        arrange(mapOf("a" to 10.0, "b" to 9.0, "c" to 1.0), now = 0)
+        arrange(mapOf("a" to 10.0, "b" to 9.0, "c" to 1.0), now = 1_000, nav = 1)
+        val later = arrange(mapOf("a" to 10.0, "b" to 9.0, "c" to 50.0), now = 2_000, nav = 1)
+        assertEquals(listOf("a", "b"), later.visible, "after the navigation's arrangement, the cooldown applies again")
+    }
+
+    @Test
     fun pinnedItemsLeadInUserOrderAndNeverMove() {
         val pins = listOf("c", "a")
         var now = 0L

@@ -127,6 +127,16 @@ class CompilerChainTest {
     }
 
     @Test
+    fun aModelDecliningARoutineStillSavesItDeterministically() = runTest {
+        val events = mutableListOf<FeatureRequestEvent>()
+        val routine = CompileRequest.FromRoutine(listOf(MacroStep("filter.overdue"), MacroStep("print")), "toolbar")
+        val declines = ScriptedModel { """{"status":"unsupported","reason":"no"}""" }
+        val outcome = chain(declines, events = events).compile(routine, manager)
+        assertIs<CompileOutcome.Compiled>(outcome)
+        assertTrue(events.isEmpty(), "declined routines are not feature requests")
+    }
+
+    @Test
     fun failsWhenNoCompilerProducesAValidMacro() = runTest {
         val routine = CompileRequest.FromRoutine(listOf(MacroStep("remind.overdue")), "toolbar")
         val outcome = chain().compile(routine, manager)

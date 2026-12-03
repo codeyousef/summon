@@ -131,6 +131,30 @@ class StateSnapshotRegistryTest {
     }
 
     @Test
+    fun writesMadeByListenersDuringAMergeAreVersioned() {
+        val a = Instance("a")
+        val b = Instance("b")
+        b.registry.restore(a.registry.snapshot())
+        val base = a.registry.snapshot()
+        b.filter.addListener { b.draft.value = "derived from $it" }
+        a.filter.value = "overdue"
+        b.registry.merge(a.registry.snapshot(), base)
+        val draft = b.registry.snapshot().entries.getValue("editor.draft")
+        assertEquals("b", draft.updatedBy, "the derived write is a local write")
+        assertTrue(draft.revision > 0)
+    }
+
+    @Test
+    fun outOfRangeRevisionsAreRejected() {
+        val target = Instance("t")
+        val hostile = AppStateSnapshot(instanceId = "x", entries = mapOf("ui.filter" to SnapshotEntry(JsonPrimitive("pwned"), Long.MAX_VALUE, "x")))
+        assertEquals(setOf("ui.filter"), target.registry.merge(hostile).failed)
+        assertEquals("all", target.filter.value)
+        target.filter.value = "still works"
+        assertTrue(target.registry.snapshot().entries.getValue("ui.filter").revision in 1..10)
+    }
+
+    @Test
     fun unregisteredStatesStopBeingTracked() {
         val registry = StateSnapshotRegistry("a")
         val value = mutableStateOf(1)

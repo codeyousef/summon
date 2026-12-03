@@ -82,8 +82,13 @@ class CompilerChain(
                     reasons += "${compiler.name}: ${violations.joinToString("; ") { it.message }}"
                 }
                 is CompileResult.Unsupported -> {
+                    if (request is CompileRequest.FromRoutine) {
+                        // A routine only needs a label; let the next compiler (ultimately deterministic) name it.
+                        reasons += "${compiler.name}: declined the routine"
+                        continue
+                    }
                     val event = FeatureRequestEvent(
-                        text = (request as? CompileRequest.FromText)?.text.orEmpty(),
+                        text = (request as CompileRequest.FromText).text,
                         slotId = request.slotId,
                         userMessage = result.userMessage,
                         missingCapability = result.missingCapability,

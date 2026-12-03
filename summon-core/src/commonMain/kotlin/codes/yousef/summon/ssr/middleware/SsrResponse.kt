@@ -29,6 +29,8 @@ data class ResponseCookie(
         require(name.isNotEmpty() && name.all { it.isCookieTokenChar() }) { "Invalid cookie name" }
         require(value.all { it.isCookieValueChar() }) { "Invalid cookie value" }
         require(sameSite != SameSite.None || secure) { "SameSite=None cookies must be Secure" }
+        require(path.startsWith("/") && path.all { it.isCookieValueChar() }) { "Invalid cookie path" }
+        require(domain == null || (domain.isNotEmpty() && domain.all { it.isCookieValueChar() })) { "Invalid cookie domain" }
     }
 
     /** The `Set-Cookie` header value. */

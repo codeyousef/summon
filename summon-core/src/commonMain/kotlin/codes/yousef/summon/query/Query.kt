@@ -4,6 +4,7 @@ import codes.yousef.summon.state.MutableState
 import codes.yousef.summon.state.mutableStateOf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -29,6 +30,8 @@ internal class Query<T>(
 ) {
     val state: MutableState<QueryState<T>> = mutableStateOf(initial)
     private var inFlight: Deferred<T>? = null
+    /** Bumped by writes and invalidations; a fetch started before a bump must not overwrite them. */
+    private var generation = 0L
     private var observerCount = 0
     private var pollJob: Job? = null
     private var evictionJob: Job? = null
@@ -57,6 +60,7 @@ internal class Query<T>(
     }
 
     fun setData(data: T) {
+        generation += 1
         state.value = state.value.copy(
             status = QueryStatus.SUCCESS,
             data = data,
@@ -67,6 +71,7 @@ internal class Query<T>(
     }
 
     fun invalidate() {
+        generation += 1
         state.value = state.value.copy(isInvalidated = true)
     }
 
@@ -115,9 +120,18 @@ internal class Query<T>(
     private fun startFetch(): Deferred<T> {
         val load = checkNotNull(fetcher) { "No fetcher registered for $key" }
         state.value = state.value.copy(isFetching = true)
-        val request = scope.async {
+        val startedAt = generation
+        lateinit var request: Deferred<T>
+        request = scope.async(start = CoroutineStart.LAZY) {
             try {
                 val data = load()
+                if (generation != startedAt) {
+                    // Superseded by a write or invalidation: keep the newer state, refetch if still wanted.
+                    state.value = state.value.copy(isFetching = false)
+                    if (inFlight === request) inFlight = null
+                    if (isObserved && state.value.isInvalidated) refresh()
+                    return@async data
+                }
                 state.value = state.value.copy(
                     status = QueryStatus.SUCCESS,
                     data = data,
@@ -139,10 +153,11 @@ internal class Query<T>(
                 )
                 throw error
             } finally {
-                inFlight = null
+                if (inFlight === request) inFlight = null
             }
         }
         inFlight = request
+        request.start()
         return request
     }
 }

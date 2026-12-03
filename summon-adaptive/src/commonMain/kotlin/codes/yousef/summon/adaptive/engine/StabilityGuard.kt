@@ -78,9 +78,10 @@ class StabilityGuard(private val config: StabilityConfig = StabilityConfig()) {
         val visible = shownPins + adaptive
         val overflow = pins.drop(maxVisible) + candidates.filter { it !in adaptive } + ranked.filter { it in hidden }
         val layout = SlotLayout(visible, overflow)
-        if (previous == null || previous.layout != layout) {
-            memory[slotId] = SlotMemory(layout, nowMillis, navigationEpoch)
-        }
+        // Only visible changes restart the cooldown; overflow order follows scores freely.
+        // A navigation is consumed once: later arrangements in the same epoch respect the cooldown.
+        val changedAt = if (previous == null || previous.layout.visible != visible) nowMillis else previous.changedAtMillis
+        memory[slotId] = SlotMemory(layout, changedAt, navigationEpoch)
         return layout
     }
 

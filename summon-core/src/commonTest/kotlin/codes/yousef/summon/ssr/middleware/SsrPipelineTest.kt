@@ -68,6 +68,8 @@ class SsrPipelineTest {
         assertFailsWith<IllegalArgumentException> { headers["Bad Name"] = "v" }
         assertFailsWith<IllegalArgumentException> { ResponseCookie("id", "a;b") }
         assertFailsWith<IllegalArgumentException> { ResponseCookie("id", "v", secure = false, sameSite = ResponseCookie.SameSite.None) }
+        assertFailsWith<IllegalArgumentException> { ResponseCookie("id", "v", path = "/; Domain=evil.test") }
+        assertFailsWith<IllegalArgumentException> { ResponseCookie("id", "v", domain = "a.test; Secure") }
     }
 
     @Test

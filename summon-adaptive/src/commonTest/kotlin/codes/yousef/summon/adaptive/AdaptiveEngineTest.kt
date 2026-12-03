@@ -123,6 +123,19 @@ class AdaptiveEngineTest {
     }
 
     @Test
+    fun macrosRemovedBeforeRestoreStayRemoved() = runTest {
+        val persistence = InMemoryAdaptivePersistence()
+        val first = engine(persistence)
+        first.saveMacro(remindMacro, manager)
+        advanceUntilIdle()
+        val second = engine(persistence)
+        second.hydrate(first.hydrationState(emptyList(), manager))
+        second.removeMacro(remindMacro.id)
+        second.restore()
+        assertTrue(second.macros().isEmpty())
+    }
+
+    @Test
     fun hydratedClientReproducesTheServerLayout() = runTest {
         val server = engine()
         server.saveMacro(remindMacro, manager)

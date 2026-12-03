@@ -68,6 +68,7 @@ class AdaptiveEngine(
     private var navigationEpoch = 0L
     private val revisionState: MutableState<Long> = mutableStateOf(0L)
     private var pendingSave: Job? = null
+    private val removedMacroIds = mutableSetOf<String>()
 
     /** Changes whenever layouts may change; composables read it to recompose. */
     val revision: State<Long> get() = revisionState
@@ -80,7 +81,7 @@ class AdaptiveEngine(
         preferences = preferences.copy(
             pinned = local.pinned + preferences.pinned,
             hidden = local.hidden + preferences.hidden,
-            macros = (preferences.macros + local.macros).distinctBy { it.id },
+            macros = (preferences.macros + local.macros).distinctBy { it.id }.filter { it.id !in removedMacroIds },
             dismissedRoutines = local.dismissedRoutines + preferences.dismissedRoutines,
             firstSeenMillis = local.firstSeenMillis + preferences.firstSeenMillis
         )
@@ -164,6 +165,7 @@ class AdaptiveEngine(
     fun saveMacro(macro: MacroSpec, permissions: AdaptivePermissions): List<MacroViolation> {
         val violations = validator.violations(macro, permissions)
         if (violations.isNotEmpty()) return violations
+        removedMacroIds -= macro.id
         preferences = preferences.copy(macros = preferences.macros.filter { it.id != macro.id } + macro)
         changed()
         return emptyList()
@@ -172,6 +174,7 @@ class AdaptiveEngine(
     /** Deletes the macro [macroId] and any pin of it. */
     fun removeMacro(macroId: String) {
         val itemId = MacroSpec.MACRO_ITEM_PREFIX + macroId
+        removedMacroIds += macroId
         preferences = preferences.copy(
             macros = preferences.macros.filter { it.id != macroId },
             pinned = preferences.pinned.mapValues { (_, items) -> items - itemId }

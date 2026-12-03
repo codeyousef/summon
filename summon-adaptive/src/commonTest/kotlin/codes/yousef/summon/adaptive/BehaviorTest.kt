@@ -35,6 +35,8 @@ class BehaviorTest {
         assertEquals(keys.size, keys.toSet().size)
         assertTrue(keys.all { key -> key.length <= 128 && key.all { it.isLetterOrDigit() || it in "._-" } })
         assertTrue(AdaptiveScope("t".repeat(45), "u".repeat(45)).storageKey.length <= 128)
+        assertTrue(AdaptiveScope("株".repeat(15), "u").storageKey.length <= 128)
+        kotlin.test.assertFailsWith<IllegalArgumentException> { AdaptiveScope("株".repeat(16), "u") }
     }
 
     @Test

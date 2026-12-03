@@ -96,7 +96,7 @@ public final class codes/yousef/summon/adaptive/behavior/AdaptivePreferences$Com
 }
 
 public final class codes/yousef/summon/adaptive/behavior/AdaptiveScope {
-	public static final field MAX_ID_LENGTH I
+	public static final field MAX_ID_BYTES I
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;

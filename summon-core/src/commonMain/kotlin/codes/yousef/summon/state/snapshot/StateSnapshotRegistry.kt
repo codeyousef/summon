@@ -11,7 +11,8 @@ import kotlinx.serialization.json.JsonElement
  *
  * @property applied Keys whose local value changed.
  * @property conflicts Conflicts encountered and how each was resolved.
- * @property failed Keys whose incoming value could not be decoded (left unchanged).
+ * @property failed Keys whose incoming value could not be decoded or carried an out-of-range
+ *   revision (left unchanged).
  */
 data class SnapshotApplyReport(
     val applied: Set<String>,
@@ -35,6 +36,7 @@ class StateSnapshotRegistry(val instanceId: String) {
     ) {
         var revision: Long = 0
         var updatedBy: String = instanceId
+        var applying = false
         val listener: (T) -> Unit = { if (!applying) recordLocalWrite(this) }
 
         fun entry(): SnapshotEntry = SnapshotEntry(json.encodeToJsonElement(serializer, state.value), revision, updatedBy)
@@ -47,7 +49,6 @@ class StateSnapshotRegistry(val instanceId: String) {
     private val json = Json { ignoreUnknownKeys = true }
     private val registrations = mutableMapOf<String, Registration<*>>()
     private var lamport = 0L
-    private var applying = false
 
     init {
         require(instanceId.isNotBlank()) { "instanceId cannot be blank" }
@@ -111,6 +112,10 @@ class StateSnapshotRegistry(val instanceId: String) {
         incoming.entries.forEach { (key, remote) ->
             if (!slice.includes(key)) return@forEach
             val registration = registrations[key] ?: return@forEach
+            if (remote.revision !in 0..MAX_REVISION) {
+                failed += key
+                return@forEach
+            }
             lamport = maxOf(lamport, remote.revision)
             val local = registration.entry()
             if (local.sameVersionAs(remote) && local.value == remote.value) return@forEach
@@ -158,11 +163,11 @@ class StateSnapshotRegistry(val instanceId: String) {
     }
 
     private fun writeQuietly(registration: Registration<*>, value: JsonElement) {
-        applying = true
+        registration.applying = true
         try {
             registration.write(value)
         } finally {
-            applying = false
+            registration.applying = false
         }
     }
 
@@ -172,6 +177,9 @@ class StateSnapshotRegistry(val instanceId: String) {
         registration.updatedBy = instanceId
     }
 }
+
+/** Largest accepted revision; leaves headroom so a hostile peer cannot overflow the Lamport clock. */
+private const val MAX_REVISION: Long = Long.MAX_VALUE / 2
 
 /** True when both entries record the same write (same Lamport revision by the same instance). */
 private fun SnapshotEntry.sameVersionAs(other: SnapshotEntry): Boolean =

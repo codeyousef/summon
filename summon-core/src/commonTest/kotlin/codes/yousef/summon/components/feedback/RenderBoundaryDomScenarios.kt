@@ -4,6 +4,7 @@ import codes.yousef.summon.annotation.Composable
 import codes.yousef.summon.components.display.Text
 import codes.yousef.summon.mountComposableRoot
 import codes.yousef.summon.runtime.ImmediateScheduler
+import codes.yousef.summon.runtime.remember
 import codes.yousef.summon.state.mutableStateOf
 import kotlin.test.assertEquals
 
@@ -44,6 +45,27 @@ internal object RenderBoundaryDomScenarios {
             fail.value = false
             reset()
             assertEquals("recovered", rootText())
+        } finally {
+            mounted.dispose()
+        }
+    }
+
+    fun contentAndFallbackStateNeverShareSlots(rootId: String, rootText: () -> String) {
+        val tick = mutableStateOf(0)
+        val mounted = mountComposableRoot(rootId, ImmediateScheduler()) {
+            ErrorBoundary(fallback = { _, _ ->
+                val expanded = remember { mutableStateOf(false) }
+                Text("fallback ${tick.value} ${expanded.value}")
+            }) {
+                val count = remember { mutableStateOf(41) }
+                Text("count ${count.value}")
+                throw IllegalStateException("failed after remembering state")
+            }
+        }
+        try {
+            assertEquals("fallback 0 false", rootText())
+            tick.value = 1
+            assertEquals("fallback 1 false", rootText(), "recomposing the fallback must not read the content's slots")
         } finally {
             mounted.dispose()
         }

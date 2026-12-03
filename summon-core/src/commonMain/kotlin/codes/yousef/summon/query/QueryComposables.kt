@@ -36,7 +36,7 @@ fun <T> rememberQuery(
 ): State<QueryState<T>> {
     val client = requireQueryClient()
     val observer = remember(client, key) {
-        client.watch(key, options ?: client.defaultOptions, serializer, fetcher)
+        client.watch(key, options, serializer, fetcher)
     }
     DisposableEffect(observer) { { observer.close() } }
     return observer.state

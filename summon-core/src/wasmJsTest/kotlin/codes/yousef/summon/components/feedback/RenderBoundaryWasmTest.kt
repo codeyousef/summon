@@ -33,6 +33,10 @@ class RenderBoundaryWasmTest {
         RenderBoundaryDomScenarios.resetRecomposesIntoRecoveredContent(rootId, ::rootText)
 
     @Test
+    fun contentAndFallbackStateNeverShareSlots() =
+        RenderBoundaryDomScenarios.contentAndFallbackStateNeverShareSlots(rootId, ::rootText)
+
+    @Test
     fun suspenseShowsContentOnceResourceIsReady() =
         RenderBoundaryDomScenarios.suspenseShowsContentOnceResourceIsReady(rootId, ::rootText)
 }

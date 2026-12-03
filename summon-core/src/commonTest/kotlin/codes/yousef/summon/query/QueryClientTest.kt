@@ -292,6 +292,62 @@ class QueryClientTest {
     }
 
     @Test
+    fun synchronouslyCompletingFetchesDoNotStickInFlight() = runTest {
+        val client = QueryClient(scope = CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined), clock = EpochClock { testScheduler.currentTime }, signals = RevalidationSignals.None)
+        var calls = 0
+        val observer = client.watch(key) { ++calls }
+        observer.refetch()
+        observer.refetch()
+        assertEquals(3, calls)
+        assertEquals(3, observer.state.value.data)
+        observer.close()
+    }
+
+    @Test
+    fun invalidationDuringAFetchTriggersAFreshFetch() = runTest {
+        val client = client(QueryOptions(staleTimeMillis = 60_000))
+        val gate = CompletableDeferred<Unit>()
+        var calls = 0
+        val observer = client.watch(key) { calls++; if (calls == 1) gate.await(); "v$calls" }
+        runCurrent()
+        client.invalidateQueries(key)
+        gate.complete(Unit)
+        advanceUntilIdle()
+        assertEquals(2, calls, "the pre-invalidation response is not accepted as fresh")
+        assertEquals("v2", observer.state.value.data)
+        assertFalse(observer.state.value.isInvalidated)
+        observer.close()
+    }
+
+    @Test
+    fun optimisticWriteDuringAFetchIsNotOverwritten() = runTest {
+        val client = client(QueryOptions(staleTimeMillis = 60_000))
+        val gate = CompletableDeferred<Unit>()
+        val observer = client.watch(key) { gate.await(); "server" }
+        runCurrent()
+        client.setQueryData(key, "optimistic")
+        gate.complete(Unit)
+        advanceUntilIdle()
+        assertEquals("optimistic", observer.state.value.data)
+        observer.close()
+    }
+
+    @Test
+    fun setQueryDataKeepsTheQueryOptions() = runTest {
+        val signals = FakeSignals()
+        val client = client(signals = signals)
+        var calls = 0
+        val observer = client.watch(key, QueryOptions(staleTimeMillis = 60_000)) { ++calls }
+        advanceUntilIdle()
+        client.setQueryData(key, 99)
+        signals.focus()
+        advanceUntilIdle()
+        assertEquals(1, calls, "fresh data with a 60 s stale time is not refetched on focus")
+        assertEquals(99, observer.state.value.data)
+        observer.close()
+    }
+
+    @Test
     fun queryKeysMatchByPrefixAndRoundTrip() {
         assertTrue(QueryKey("a", "b").startsWith(QueryKey("a")))
         assertFalse(QueryKey("a").startsWith(QueryKey("a", "b")))
