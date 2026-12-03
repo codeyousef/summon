@@ -531,7 +531,10 @@ tasks.register("publishToCentralPortalManually") {
         dependsOn(
             ":summon-aether:publishToMavenLocal",
             ":summon-devtools:publishToMavenLocal",
-            ":summon-test:publishToMavenLocal"
+            ":summon-test:publishToMavenLocal",
+            ":summon-adaptive:publishToMavenLocal",
+            ":summon-network-ktor:publishToMavenLocal",
+            ":summon-passkeys:publishToMavenLocal"
         )
     } else {
         dependsOn("publishToMavenLocal", "javadocJar")
@@ -571,7 +574,19 @@ tasks.register("publishToCentralPortalManually") {
                 "summon-test" to "kotlinMultiplatform",
                 "summon-test-jvm" to "jvm",
                 "summon-test-js" to "js",
-                "summon-test-wasm-js" to "wasmJs"
+                "summon-test-wasm-js" to "wasmJs",
+                "summon-adaptive" to "kotlinMultiplatform",
+                "summon-adaptive-jvm" to "jvm",
+                "summon-adaptive-js" to "js",
+                "summon-adaptive-wasm-js" to "wasmJs",
+                "summon-network-ktor" to "kotlinMultiplatform",
+                "summon-network-ktor-jvm" to "jvm",
+                "summon-network-ktor-js" to "js",
+                "summon-network-ktor-wasm-js" to "wasmJs",
+                "summon-passkeys" to "kotlinMultiplatform",
+                "summon-passkeys-jvm" to "jvm",
+                "summon-passkeys-js" to "js",
+                "summon-passkeys-wasm-js" to "wasmJs"
             )
         } else {
             mapOf(

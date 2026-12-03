@@ -322,7 +322,7 @@ kotlin {
 }
 
 dependencies {
-    implementation("codes.yousef:summon-wasm-js:0.8.0")
+    implementation("codes.yousef:summon-wasm-js:0.9.0")
 }
 ```
 

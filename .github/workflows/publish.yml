@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       additional_modules_only:
-        description: "Publish only missing summon-aether, summon-devtools, and summon-test artifacts"
+        description: "Publish only the additional libraries (summon-aether, summon-devtools, summon-test, summon-adaptive, summon-network-ktor, summon-passkeys)"
         required: false
         type: boolean
         default: false
