@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MATRIX = ROOT / "docs/roadmap/v0.9.0-verification.md"
-MODULES = ["summon-core", "summon-adaptive", "summon-network-ktor", "summon-passkeys"]
+MODULES = ["summon-core", "summon-adaptive", "summon-network-ktor", "summon-passkeys", "summon-aether"]
 # Pinned-container run (stub backend, all browsers) and local run against the JVM backend
 # (SUMMON_ADAPTIVE_BACKEND=jvm; required for passkeys). See e2e-tests/README.md.
 E2E_RESULTS = [

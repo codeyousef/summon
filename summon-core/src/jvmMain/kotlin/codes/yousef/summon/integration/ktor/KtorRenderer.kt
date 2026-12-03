@@ -6,6 +6,7 @@ import codes.yousef.summon.runtime.PlatformRenderer
 import codes.yousef.summon.runtime.RenderingContextElement
 import codes.yousef.summon.runtime.clearPlatformRenderer
 import codes.yousef.summon.runtime.setPlatformRenderer
+import codes.yousef.summon.security.PublicHydrationState
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.html.*
@@ -188,10 +189,22 @@ class KtorRenderer {
             lang: String = "en",
             dir: String = "ltr",
             content: @Composable () -> Unit
+        ) = respondSummonHydrated(null, status, lang, dir, content)
+
+        /**
+         * Renders a hydrated page and embeds [publicState] (e.g. `PublicStateSlices` for query,
+         * snapshot, or adaptive hydration) for the client to read on startup.
+         */
+        suspend fun ApplicationCall.respondSummonHydrated(
+            publicState: PublicHydrationState?,
+            status: HttpStatusCode = HttpStatusCode.OK,
+            lang: String = "en",
+            dir: String = "ltr",
+            content: @Composable () -> Unit
         ) {
             val renderer = PlatformRenderer()
             val document = withContext(RenderingContextElement(renderer)) {
-                renderer.renderPrivateShell(lang = lang, dir = dir, composable = content)
+                renderer.renderPrivateShell(publicState, lang, dir, content)
             }
             response.headers.append(
                 "Content-Security-Policy",
@@ -225,6 +238,15 @@ class KtorRenderer {
             dir: String = "ltr",
             content: @Composable () -> Unit
         ) = respondSummonHydrated(status, lang, dir, content)
+
+        /** [respondSummonHydrated] with audited [publicState] embedded for hydration. */
+        suspend fun ApplicationCall.respondSummonPage(
+            publicState: PublicHydrationState?,
+            status: HttpStatusCode = HttpStatusCode.OK,
+            lang: String = "en",
+            dir: String = "ltr",
+            content: @Composable () -> Unit
+        ) = respondSummonHydrated(publicState, status, lang, dir, content)
 
         /**
          * Serves Summon hydration assets (JS, WASM) directly from the library JAR.

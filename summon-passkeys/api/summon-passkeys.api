@@ -56,6 +56,11 @@ public final class codes/yousef/summon/passkeys/InMemoryPasskeyCredentialStore :
 	public fun usernameFor (Ljava/lang/String;)Ljava/lang/String;
 }
 
+public final class codes/yousef/summon/passkeys/KtorPasskeyRoutesKt {
+	public static final fun passkeyRoutes (Lio/ktor/server/routing/Route;Lcodes/yousef/summon/passkeys/PasskeyEndpoints;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun passkeyRoutes$default (Lio/ktor/server/routing/Route;Lcodes/yousef/summon/passkeys/PasskeyEndpoints;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+}
+
 public final class codes/yousef/summon/passkeys/PasskeyAuthenticationProvider : codes/yousef/summon/security/AuthenticationProvider {
 	public fun <init> (Lcodes/yousef/summon/passkeys/PasskeyRelyingParty;)V
 	public fun authenticate (Lcodes/yousef/summon/security/Credentials;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

@@ -47,10 +47,17 @@ All notable changes to this project will be documented in this file.
   `ktorNetworkAdapter()` (JDK engine on the JVM, `fetch` in browsers), with Summon error mapping.
 - **Adaptive browser verification** - The Invoice Manager demo fixture and a Playwright suite,
   run in the pinned container across JS/WASM × Chromium, Firefox, and WebKit.
+- **Backend integrations** - Every hydrated render helper (Ktor, Spring MVC, WebFlux, Quarkus,
+  Aether) accepts `PublicHydrationState`, so query, snapshot, and adaptive state reach the
+  client. SSR middleware adapters exist for all five, delegating to `SsrPipeline.renderHydratedPage`.
+  Ktor route helpers `passkeyRoutes` and `macroCompilerRoute` are available.
 - `EpochClock`/`ManualEpochClock` and the scoped `ProvideCompositionLocal`.
 
 ### Fixed
 
+- Streaming renderers (Ktor `respondStreamingSummon`/`createHtmlFlow`, Spring `renderStream`,
+  WebFlux `renderStream`) composed content outside the renderer, so components failed. They now
+  render through the new `JvmPlatformRenderer.renderBodyFragment`.
 - The browser Prompt API compiler declares English input and output (`expectedInputs` /
   `expectedOutputs`), as Chrome requires for output quality and safety attestation.
 - JS and WASM renderers remove attributes a previous modifier applied when a cached element is

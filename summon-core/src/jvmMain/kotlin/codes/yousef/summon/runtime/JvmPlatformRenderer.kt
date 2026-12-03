@@ -263,15 +263,18 @@ actual open class PlatformRenderer {
 
         val headEnd = document.indexOf("</head>")
         if (headEnd < 0) return document
+        return document.substring(0, headEnd) + conditionalStyleElement() + document.substring(headEnd)
+    }
 
-        val styleElement = buildString {
+    private fun conditionalStyleElement(): String {
+        if (conditionalStyleRules.isEmpty()) return ""
+        return buildString {
             append("<style")
             append(styleNonceAttribute())
             append(" data-summon-conditional-styles=\"true\">\n")
             append(conditionalStyleRules.joinToString("\n"))
             append("\n</style>")
         }
-        return document.substring(0, headEnd) + styleElement + document.substring(headEnd)
     }
 
     // Apply Modifier - handles both styles and attributes
@@ -652,6 +655,25 @@ actual open class PlatformRenderer {
             }
         }
             ?: error("renderComposable called without an active FlowContent builder. Ensure it's within renderComposableRoot or a parent Composable.")
+    }
+
+    /**
+     * Renders [composable] as an HTML body fragment, without a document shell, head, or hydration
+     * metadata. Use it for streaming responses that write their own document around the content.
+     * Conditional styles are emitted inline before the content; head elements requested by the
+     * content are not included because the head has already been sent.
+     */
+    open fun renderBodyFragment(composable: @Composable () -> Unit): String {
+        beginConditionalStyleRender()
+        CallbackRegistry.beginRender()
+        try {
+            val body = renderComposableContent(composable)
+            return conditionalStyleElement() + body
+        } finally {
+            CallbackRegistry.abandonRenderContext()
+            endConditionalStyleRender()
+            clearPendingHeadElements()
+        }
     }
 
     /** Renders composable content as a complete root. */

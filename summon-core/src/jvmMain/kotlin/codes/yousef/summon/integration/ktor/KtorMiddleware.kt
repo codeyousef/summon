@@ -1,10 +1,8 @@
 package codes.yousef.summon.integration.ktor
 
 import codes.yousef.summon.annotation.Composable
-import codes.yousef.summon.runtime.PlatformRenderer
-import codes.yousef.summon.runtime.RenderingContextElement
 import codes.yousef.summon.security.PublicHydrationState
-import codes.yousef.summon.ssr.middleware.ProvideRequestContext
+import codes.yousef.summon.ssr.middleware.renderHydratedPage
 import codes.yousef.summon.ssr.middleware.SsrPipeline
 import codes.yousef.summon.ssr.middleware.SsrRequest
 import codes.yousef.summon.ssr.middleware.SsrResponse
@@ -18,7 +16,6 @@ import io.ktor.server.request.path
 import io.ktor.server.response.header
 import io.ktor.server.response.respondText
 import io.ktor.util.toMap
-import kotlinx.coroutines.withContext
 
 /** Converts a Ktor call into the framework-neutral [SsrRequest]. */
 fun ApplicationCall.toSsrRequest(): SsrRequest = SsrRequest(
@@ -55,15 +52,5 @@ suspend fun ApplicationCall.respondSummonPipeline(
     dir: String = "ltr",
     content: @Composable () -> Unit
 ) {
-    val response = pipeline.handle(toSsrRequest()) { call ->
-        val renderer = PlatformRenderer()
-        val document = withContext(RenderingContextElement(renderer)) {
-            renderer.renderPrivateShell(publicState, lang, dir) {
-                ProvideRequestContext(call.context, content)
-            }
-        }
-        call.headers["Content-Security-Policy"] = document.contentSecurityPolicy
-        document.html
-    }
-    respondSsr(response)
+    respondSsr(pipeline.renderHydratedPage(toSsrRequest(), publicState, lang, dir, content))
 }

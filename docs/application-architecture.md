@@ -26,6 +26,11 @@ val publicState = PublicStateSlices.Empty
     .toPublicHydrationState()
 
 renderer.renderPrivateShell(publicState) { App() }
+// or through an integration:
+//   Ktor:    call.respondSummonHydrated(publicState) { App() }
+//   Spring:  SpringBootRenderer().renderHydrated(publicState) { App() }   (WebFluxRenderer the same)
+//   Quarkus: QuarkusRenderer(ctx.response()).renderHydrated(publicState) { App() }
+//   Aether:  exchange.respondSummonHydrated(publicState) { App() }
 
 // Client, before the first composition:
 val slices = PublicStateSlices.fromDocument()
@@ -127,8 +132,19 @@ val user = requestAttribute(currentUser)
   to short-circuit.
 - Headers and cookies are validated (no CR/LF, RFC 6265 token rules, `SameSite=None` requires `Secure`).
 - `call.status` changes the rendered page's status (for example 404).
-- For other frameworks, call `pipeline.handle(request) { call -> html }` and write the returned
-  `SsrResponse`.
+- Every integration has an adapter that renders a hydrated page with the middleware's context and
+  optional public state:
+
+  | Framework | Call |
+  |---|---|
+  | Ktor | `call.respondSummonPipeline(pipeline) { App() }` |
+  | Spring MVC | `request.renderSummonPipeline(pipeline) { App() }` (returns `ResponseEntity`) |
+  | Spring WebFlux | `serverRequest.renderSummonPipeline(pipeline) { App() }` |
+  | Quarkus (Vert.x) | `routingContext.respondSummonPipeline(pipeline) { App() }` |
+  | Aether | `exchange.respondSummonPipeline(pipeline) { App() }` |
+
+  All of them delegate to `SsrPipeline.renderHydratedPage`; for anything else, convert the request
+  to `SsrRequest` and write the returned `SsrResponse`.
 
 ## Suspense and error boundaries
 

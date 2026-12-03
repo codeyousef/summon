@@ -49,9 +49,7 @@ object KtorStreamingSupport {
         emit(header)
 
         val htmlContent = withContext(RenderingContextElement(renderer)) {
-            createHTML().div {
-                content()
-            }
+            renderer.renderBodyFragment(content)
         }
 
         for (chunk in htmlContent.chunked(chunkSize)) {

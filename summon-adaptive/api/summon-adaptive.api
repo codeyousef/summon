@@ -1283,6 +1283,11 @@ public final class codes/yousef/summon/adaptive/service/CompilerPrincipal {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class codes/yousef/summon/adaptive/service/KtorMacroCompilerRouteKt {
+	public static final fun macroCompilerRoute (Lio/ktor/server/routing/Route;Lcodes/yousef/summon/adaptive/service/MacroCompilerService;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun macroCompilerRoute$default (Lio/ktor/server/routing/Route;Lcodes/yousef/summon/adaptive/service/MacroCompilerService;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
 public final class codes/yousef/summon/adaptive/service/LanguageModelProviders {
 	public fun <init> ()V
 	public final fun create (Lcodes/yousef/summon/adaptive/service/LanguageModelSettings;)Lcodes/yousef/summon/adaptive/compiler/LanguageModelBackend;

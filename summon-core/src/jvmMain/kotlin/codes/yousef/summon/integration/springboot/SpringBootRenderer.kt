@@ -1,5 +1,7 @@
 package codes.yousef.summon.integration.springboot
 
+import codes.yousef.summon.security.CspDocument
+import codes.yousef.summon.security.PublicHydrationState
 import codes.yousef.summon.annotation.Composable
 import codes.yousef.summon.runtime.CallbackRegistry
 import codes.yousef.summon.runtime.PlatformRenderer
@@ -125,14 +127,18 @@ class SpringBootRenderer {
     fun renderHydrated(
         status: HttpStatus = HttpStatus.OK,
         content: @Composable () -> Unit
+    ): ResponseEntity<String> = renderHydrated(null, status, content)
+
+    /**
+     * Renders a hydrated page with audited [publicState] (e.g. `PublicStateSlices` for query,
+     * snapshot, or adaptive hydration) embedded for the client.
+     */
+    fun renderHydrated(
+        publicState: PublicHydrationState?,
+        status: HttpStatus = HttpStatus.OK,
+        content: @Composable () -> Unit
     ): ResponseEntity<String> {
-        val renderer = PlatformRenderer()
-        setPlatformRenderer(renderer)
-        val document = try {
-            renderer.renderPrivateShell(composable = content)
-        } finally {
-            clearPlatformRenderer()
-        }
+        val document = privateShell(publicState, content)
         return ResponseEntity.status(status)
             .header("Content-Security-Policy", document.contentSecurityPolicy)
             .contentType(MediaType.TEXT_HTML)
@@ -146,18 +152,30 @@ class SpringBootRenderer {
         response: HttpServletResponse,
         status: HttpStatus = HttpStatus.OK,
         content: @Composable () -> Unit
+    ) = renderHydratedToResponse(response, null, status, content)
+
+    /** [renderHydratedToResponse] with audited [publicState] embedded for hydration. */
+    fun renderHydratedToResponse(
+        response: HttpServletResponse,
+        publicState: PublicHydrationState?,
+        status: HttpStatus = HttpStatus.OK,
+        content: @Composable () -> Unit
     ) {
-        val renderer = PlatformRenderer()
-        setPlatformRenderer(renderer)
-        val document = try {
-            renderer.renderPrivateShell(composable = content)
-        } finally {
-            clearPlatformRenderer()
-        }
+        val document = privateShell(publicState, content)
         response.status = status.value()
         response.contentType = MediaType.TEXT_HTML_VALUE
         response.setHeader("Content-Security-Policy", document.contentSecurityPolicy)
         response.writer.use { it.write(document.html) }
+    }
+
+    private fun privateShell(publicState: PublicHydrationState?, content: @Composable () -> Unit): CspDocument {
+        val renderer = PlatformRenderer()
+        setPlatformRenderer(renderer)
+        return try {
+            renderer.renderPrivateShell(publicState, composable = content)
+        } finally {
+            clearPlatformRenderer()
+        }
     }
 
     /**
@@ -186,11 +204,7 @@ class SpringBootRenderer {
             writer.write("<title>Summon Streaming App</title></head><body>")
             writer.flush()
 
-            val html = buildString {
-                appendHTML().apply {
-                    content()
-                }
-            }
+            val html = renderer.renderBodyFragment(content)
 
             writer.write(html)
             writer.write("</body></html>")

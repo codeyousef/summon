@@ -6,22 +6,20 @@ import codes.yousef.summon.adaptive.compiler.LanguageModelPrompt
 import codes.yousef.summon.adaptive.model.AdaptivePermissions
 import codes.yousef.summon.adaptive.service.CompilerPrincipal
 import codes.yousef.summon.adaptive.service.MacroCompilerService
+import codes.yousef.summon.adaptive.service.macroCompilerRoute
+import codes.yousef.summon.passkeys.passkeyRoutes
 import codes.yousef.summon.passkeys.PasskeyConfig
 import codes.yousef.summon.passkeys.PasskeyEndpoints
-import codes.yousef.summon.passkeys.PasskeyHttpResponse
 import codes.yousef.summon.passkeys.PasskeyRelyingParty
 import codes.yousef.summon.passkeys.PasskeyUser
-import io.ktor.server.application.ApplicationCall
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.call
 import io.ktor.server.cio.CIO
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.http.content.staticFiles
-import io.ktor.server.request.receiveText
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
-import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
 import kotlinx.coroutines.delay
 import java.io.File
@@ -56,25 +54,13 @@ fun main(args: Array<String>) {
                 delay(400)
                 call.respondText("\"3 invoices over 10 days\"", ContentType.Application.Json)
             }
-            post("/api/adaptive/compile") {
-                val response = service.handle(principal, call.receiveText())
-                call.respondText(response.body, ContentType.Application.Json, HttpStatusCode.fromValue(response.status))
-            }
-            post("/api/passkeys/register/options") { call.respondPasskey(passkeys.registrationOptions(dana)) }
-            post("/api/passkeys/register/verify") { call.respondPasskey(passkeys.verifyRegistration(dana, call.receiveText())) }
-            post("/api/passkeys/login/options") { call.respondPasskey(passkeys.loginOptions(call.receiveText())) }
-            post("/api/passkeys/login/verify") {
-                val response = passkeys.verifyLogin(call.receiveText())
-                response.signedIn?.let { println("passkey sign-in: ${it.username}") } // a real app starts its session here
-                call.respondPasskey(response)
-            }
+            macroCompilerRoute(service) { principal }
+            // A real app resolves the account from its session and starts a session on sign-in.
+            passkeyRoutes(passkeys, currentUser = { dana }, onSignedIn = { println("passkey sign-in: ${it.username}") })
             staticFiles("/", staticDir) { default("index.html") }
         }
     }.start(wait = true)
 }
-
-private suspend fun ApplicationCall.respondPasskey(response: PasskeyHttpResponse) =
-    respondText(response.body, ContentType.Application.Json, HttpStatusCode.fromValue(response.status))
 
 /**
  * Deterministic stand-in for a provider model. It answers the real prompt built by the service

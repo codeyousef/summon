@@ -53,7 +53,13 @@ kotlin {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
         }
+        jvmMain.dependencies {
+            // Optional Ktor route helper; apps on other frameworks never load it.
+            compileOnly(libs.ktor.server.core)
+        }
         jvmTest.dependencies {
+            implementation(libs.ktor.server.core)
+            implementation(libs.ktor.server.test.host)
             implementation(project(":summon-test"))
             implementation(libs.jsoup)
             // Compiles the documented provider example against the official SDK.

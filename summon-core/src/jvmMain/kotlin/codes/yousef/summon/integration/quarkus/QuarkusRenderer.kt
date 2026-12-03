@@ -5,6 +5,7 @@ import codes.yousef.summon.runtime.CallbackRegistry
 import codes.yousef.summon.runtime.PlatformRenderer
 import codes.yousef.summon.runtime.clearPlatformRenderer
 import codes.yousef.summon.runtime.setPlatformRenderer
+import codes.yousef.summon.security.PublicHydrationState
 import io.vertx.core.http.HttpServerResponse
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -67,10 +68,16 @@ class QuarkusRenderer(private val response: HttpServerResponse) {
      * @param statusCode HTTP status code to use for the response
      * @param content Composable content to render
      */
-    fun renderHydrated(statusCode: Int = 200, content: @Composable () -> Unit) {
+    fun renderHydrated(statusCode: Int = 200, content: @Composable () -> Unit) = renderHydrated(null, statusCode, content)
+
+    /**
+     * Renders a hydrated page with audited [publicState] (e.g. `PublicStateSlices` for query,
+     * snapshot, or adaptive hydration) embedded for the client.
+     */
+    fun renderHydrated(publicState: PublicHydrationState?, statusCode: Int = 200, content: @Composable () -> Unit) {
         setPlatformRenderer(renderer)
         val document = try {
-            renderer.renderPrivateShell(composable = content)
+            renderer.renderPrivateShell(publicState, composable = content)
         } finally {
             clearPlatformRenderer()
         }

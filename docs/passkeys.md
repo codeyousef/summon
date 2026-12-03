@@ -23,14 +23,26 @@ val relyingParty = PasskeyRelyingParty(
 )
 val passkeys = PasskeyEndpoints(relyingParty)
 
-// Ktor
-post("/api/passkeys/register/options") { call.respondJson(passkeys.registrationOptions(call.currentUser())) }
-post("/api/passkeys/register/verify") { call.respondJson(passkeys.verifyRegistration(call.currentUser(), call.receiveText())) }
-post("/api/passkeys/login/options") { call.respondJson(passkeys.loginOptions(call.receiveText())) }
-post("/api/passkeys/login/verify") {
-    val response = passkeys.verifyLogin(call.receiveText())
-    response.signedIn?.let { call.startSession(it.toPrincipal()) }
-    call.respondJson(response)
+// Ktor: mounts POST /api/passkeys/{register,login}/{options,verify}
+routing {
+    passkeyRoutes(
+        passkeys,
+        currentUser = { sessions.get<UserSession>()?.toPasskeyUser() },   // null → 401 for registration
+        onSignedIn = { signedIn -> sessions.set(UserSession(signedIn.username)) }
+    )
+}
+```
+
+For Spring, Quarkus, or Aether, call `PasskeyEndpoints` from your own handlers. Each method takes
+the request body and returns a status and a JSON body:
+
+```kotlin
+// Spring MVC (a WebFlux handler is the same)
+@PostMapping("/api/passkeys/login/verify")
+fun verifyLogin(@RequestBody body: String, session: HttpSession): ResponseEntity<String> {
+    val response = passkeys.verifyLogin(body)
+    response.signedIn?.let { session.setAttribute("user", it.username) }
+    return ResponseEntity.status(response.status).contentType(MediaType.APPLICATION_JSON).body(response.body)
 }
 ```
 

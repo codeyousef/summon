@@ -151,11 +151,15 @@ val service = MacroCompilerService(
 )
 
 // Ktor
-post("/api/adaptive/compile") {
-    val principal = CompilerPrincipal(AdaptiveScope(call.tenantId(), call.userId()), call.adaptivePermissions())
-    val response = service.handle(principal, call.receiveText())
-    call.respondText(response.body, ContentType.Application.Json, HttpStatusCode.fromValue(response.status))
+routing {
+    macroCompilerRoute(service) {
+        // null → 401; resolve the caller from your session
+        sessions.get<UserSession>()?.let { CompilerPrincipal(AdaptiveScope(it.tenantId, it.userId), it.adaptivePermissions()) }
+    }
 }
+
+// Spring / Quarkus / Aether: call the service from your handler
+// val response = service.handle(principal, requestBody)  → write response.status and response.body
 ```
 
 Configure the provider with environment variables:

@@ -53,6 +53,12 @@ kotlin {
         }
         jvmMain.dependencies {
             api(libs.yubico.webauthn.server.core)
+            // Optional Ktor route helpers; apps on other frameworks never load them.
+            compileOnly(libs.ktor.server.core)
+        }
+        jvmTest.dependencies {
+            implementation(libs.ktor.server.core)
+            implementation(libs.ktor.server.test.host)
         }
         jsTest.dependencies {
             implementation(npm("happy-dom", "14.10.3"))

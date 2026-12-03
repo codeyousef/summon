@@ -1,5 +1,6 @@
 package codes.yousef.summon.integration.springboot
 
+import codes.yousef.summon.security.PublicHydrationState
 import codes.yousef.summon.annotation.Composable
 import codes.yousef.summon.runtime.PlatformRenderer
 import codes.yousef.summon.runtime.clearPlatformRenderer
@@ -73,6 +74,7 @@ class WebFluxRenderer {
             val renderer = PlatformRenderer()
             setPlatformRenderer(renderer)
             try {
+                val body = renderer.renderBodyFragment(content)
                 createHTML().html {
                     head {
                         meta(charset = "UTF-8")
@@ -80,7 +82,7 @@ class WebFluxRenderer {
                         title("Summon WebFlux Stream")
                     }
                     body {
-                        content()
+                        unsafe { +body }
                     }
                 }
             } finally {
@@ -92,12 +94,15 @@ class WebFluxRenderer {
     /**
      * Renders a strict-CSP hydrated response with its per-document style nonce.
      */
-    fun renderHydrated(content: @Composable () -> Unit): Mono<ResponseEntity<String>> {
+    fun renderHydrated(content: @Composable () -> Unit): Mono<ResponseEntity<String>> = renderHydrated(null, content)
+
+    /** [renderHydrated] with audited [publicState] embedded for hydration. */
+    fun renderHydrated(publicState: PublicHydrationState?, content: @Composable () -> Unit): Mono<ResponseEntity<String>> {
         return Mono.fromCallable {
             val renderer = PlatformRenderer()
             setPlatformRenderer(renderer)
             try {
-                val document = renderer.renderPrivateShell(composable = content)
+                val document = renderer.renderPrivateShell(publicState, composable = content)
                 ResponseEntity.ok()
                     .header("Content-Security-Policy", document.contentSecurityPolicy)
                     .contentType(MediaType.TEXT_HTML)

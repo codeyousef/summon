@@ -7062,9 +7062,13 @@ public final class codes/yousef/summon/integration/ktor/KtorRenderer {
 public final class codes/yousef/summon/integration/ktor/KtorRenderer$Companion {
 	public final fun respondSummon (Lio/ktor/server/application/ApplicationCall;Ljava/lang/String;Lio/ktor/http/HttpStatusCode;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun respondSummon$default (Lcodes/yousef/summon/integration/ktor/KtorRenderer$Companion;Lio/ktor/server/application/ApplicationCall;Ljava/lang/String;Lio/ktor/http/HttpStatusCode;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun respondSummonHydrated (Lio/ktor/server/application/ApplicationCall;Lcodes/yousef/summon/security/PublicHydrationState;Lio/ktor/http/HttpStatusCode;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun respondSummonHydrated (Lio/ktor/server/application/ApplicationCall;Lio/ktor/http/HttpStatusCode;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun respondSummonHydrated$default (Lcodes/yousef/summon/integration/ktor/KtorRenderer$Companion;Lio/ktor/server/application/ApplicationCall;Lcodes/yousef/summon/security/PublicHydrationState;Lio/ktor/http/HttpStatusCode;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun respondSummonHydrated$default (Lcodes/yousef/summon/integration/ktor/KtorRenderer$Companion;Lio/ktor/server/application/ApplicationCall;Lio/ktor/http/HttpStatusCode;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun respondSummonPage (Lio/ktor/server/application/ApplicationCall;Lcodes/yousef/summon/security/PublicHydrationState;Lio/ktor/http/HttpStatusCode;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun respondSummonPage (Lio/ktor/server/application/ApplicationCall;Lio/ktor/http/HttpStatusCode;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun respondSummonPage$default (Lcodes/yousef/summon/integration/ktor/KtorRenderer$Companion;Lio/ktor/server/application/ApplicationCall;Lcodes/yousef/summon/security/PublicHydrationState;Lio/ktor/http/HttpStatusCode;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun respondSummonPage$default (Lcodes/yousef/summon/integration/ktor/KtorRenderer$Companion;Lio/ktor/server/application/ApplicationCall;Lio/ktor/http/HttpStatusCode;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun summon (Lio/ktor/server/routing/Route;Ljava/lang/String;Lio/ktor/http/HttpMethod;Ljava/lang/String;Lio/ktor/http/HttpStatusCode;Lkotlin/jvm/functions/Function0;)V
 	public static synthetic fun summon$default (Lcodes/yousef/summon/integration/ktor/KtorRenderer$Companion;Lio/ktor/server/routing/Route;Ljava/lang/String;Lio/ktor/http/HttpMethod;Ljava/lang/String;Lio/ktor/http/HttpStatusCode;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
@@ -7176,13 +7180,22 @@ public final class codes/yousef/summon/integration/quarkus/QuarkusExtension$Summ
 	public final fun renderTemplate-aaqfpMg (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 }
 
+public final class codes/yousef/summon/integration/quarkus/QuarkusMiddlewareKt {
+	public static final fun respondSsr (Lio/vertx/ext/web/RoutingContext;Lcodes/yousef/summon/ssr/middleware/SsrResponse;)V
+	public static final fun respondSummonPipeline (Lio/vertx/ext/web/RoutingContext;Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun respondSummonPipeline$default (Lio/vertx/ext/web/RoutingContext;Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun toSsrRequest (Lio/vertx/ext/web/RoutingContext;)Lcodes/yousef/summon/ssr/middleware/SsrRequest;
+}
+
 public final class codes/yousef/summon/integration/quarkus/QuarkusRenderer {
 	public static final field Companion Lcodes/yousef/summon/integration/quarkus/QuarkusRenderer$Companion;
 	public fun <init> (Lio/vertx/core/http/HttpServerResponse;)V
 	public final fun render (Ljava/lang/String;ILkotlin/jvm/functions/Function0;)V
 	public static synthetic fun render$default (Lcodes/yousef/summon/integration/quarkus/QuarkusRenderer;Ljava/lang/String;ILkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 	public final fun renderHydrated (ILkotlin/jvm/functions/Function0;)V
+	public final fun renderHydrated (Lcodes/yousef/summon/security/PublicHydrationState;ILkotlin/jvm/functions/Function0;)V
 	public static synthetic fun renderHydrated$default (Lcodes/yousef/summon/integration/quarkus/QuarkusRenderer;ILkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+	public static synthetic fun renderHydrated$default (Lcodes/yousef/summon/integration/quarkus/QuarkusRenderer;Lcodes/yousef/summon/security/PublicHydrationState;ILkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 }
 
 public final class codes/yousef/summon/integration/quarkus/QuarkusRenderer$Companion {
@@ -7474,9 +7487,13 @@ public final class codes/yousef/summon/integration/springboot/SpringBootRenderer
 	public final fun render (Ljava/lang/String;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;)Lorg/springframework/http/ResponseEntity;
 	public static synthetic fun render$default (Lcodes/yousef/summon/integration/springboot/SpringBootRenderer;Ljava/lang/String;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lorg/springframework/http/ResponseEntity;
 	public final fun renderHtml (Ljakarta/servlet/http/HttpServletResponse;Lkotlin/jvm/functions/Function0;)V
+	public final fun renderHydrated (Lcodes/yousef/summon/security/PublicHydrationState;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;)Lorg/springframework/http/ResponseEntity;
 	public final fun renderHydrated (Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;)Lorg/springframework/http/ResponseEntity;
+	public static synthetic fun renderHydrated$default (Lcodes/yousef/summon/integration/springboot/SpringBootRenderer;Lcodes/yousef/summon/security/PublicHydrationState;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lorg/springframework/http/ResponseEntity;
 	public static synthetic fun renderHydrated$default (Lcodes/yousef/summon/integration/springboot/SpringBootRenderer;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lorg/springframework/http/ResponseEntity;
+	public final fun renderHydratedToResponse (Ljakarta/servlet/http/HttpServletResponse;Lcodes/yousef/summon/security/PublicHydrationState;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;)V
 	public final fun renderHydratedToResponse (Ljakarta/servlet/http/HttpServletResponse;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;)V
+	public static synthetic fun renderHydratedToResponse$default (Lcodes/yousef/summon/integration/springboot/SpringBootRenderer;Ljakarta/servlet/http/HttpServletResponse;Lcodes/yousef/summon/security/PublicHydrationState;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 	public static synthetic fun renderHydratedToResponse$default (Lcodes/yousef/summon/integration/springboot/SpringBootRenderer;Ljakarta/servlet/http/HttpServletResponse;Lorg/springframework/http/HttpStatus;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 	public final fun renderStream (Ljakarta/servlet/http/HttpServletResponse;Lkotlin/jvm/functions/Function0;)V
 	public final fun renderToResponse (Ljakarta/servlet/http/HttpServletResponse;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
@@ -7495,6 +7512,16 @@ public final class codes/yousef/summon/integration/springboot/SpringBootTestCont
 	public fun <init> ()V
 	public final fun index (Ljakarta/servlet/http/HttpServletResponse;)V
 	public final fun stream (Ljakarta/servlet/http/HttpServletResponse;)V
+}
+
+public final class codes/yousef/summon/integration/springboot/SpringMiddlewareKt {
+	public static final fun renderSummonPipeline (Ljakarta/servlet/http/HttpServletRequest;Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun renderSummonPipeline (Lorg/springframework/http/server/reactive/ServerHttpRequest;Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun renderSummonPipeline$default (Ljakarta/servlet/http/HttpServletRequest;Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun renderSummonPipeline$default (Lorg/springframework/http/server/reactive/ServerHttpRequest;Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun toResponseEntity (Lcodes/yousef/summon/ssr/middleware/SsrResponse;)Lorg/springframework/http/ResponseEntity;
+	public static final fun toSsrRequest (Ljakarta/servlet/http/HttpServletRequest;)Lcodes/yousef/summon/ssr/middleware/SsrRequest;
+	public static final fun toSsrRequest (Lorg/springframework/http/server/reactive/ServerHttpRequest;)Lcodes/yousef/summon/ssr/middleware/SsrRequest;
 }
 
 public final class codes/yousef/summon/integration/springboot/SummonExpressionObject {
@@ -7533,6 +7560,7 @@ public final class codes/yousef/summon/integration/springboot/WebFluxIntegration
 public final class codes/yousef/summon/integration/springboot/WebFluxRenderer {
 	public fun <init> ()V
 	public final fun renderHtml (Lkotlin/jvm/functions/Function0;)Lreactor/core/publisher/Mono;
+	public final fun renderHydrated (Lcodes/yousef/summon/security/PublicHydrationState;Lkotlin/jvm/functions/Function0;)Lreactor/core/publisher/Mono;
 	public final fun renderHydrated (Lkotlin/jvm/functions/Function0;)Lreactor/core/publisher/Mono;
 	public final fun renderStream (Lkotlin/jvm/functions/Function0;)Lreactor/core/publisher/Mono;
 }
@@ -10578,6 +10606,7 @@ public class codes/yousef/summon/runtime/PlatformRenderer {
 	public fun renderAspectRatioContainer (FLcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function0;)V
 	public fun renderBadge (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
 	public fun renderBlock (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
+	public fun renderBodyFragment (Lkotlin/jvm/functions/Function0;)Ljava/lang/String;
 	public fun renderBox (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
 	public fun renderBoxContainer (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function0;)V
 	public fun renderButton (Lkotlin/jvm/functions/Function0;Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
@@ -12039,6 +12068,11 @@ public final class codes/yousef/summon/ssr/TwitterCardMetadata {
 	public final fun getImage ()Ljava/lang/String;
 	public final fun getSite ()Ljava/lang/String;
 	public final fun getTitle ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/ssr/middleware/PipelineRenderingKt {
+	public static final fun renderHydratedPage (Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/ssr/middleware/SsrRequest;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun renderHydratedPage$default (Lcodes/yousef/summon/ssr/middleware/SsrPipeline;Lcodes/yousef/summon/ssr/middleware/SsrRequest;Lcodes/yousef/summon/security/PublicHydrationState;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public final class codes/yousef/summon/ssr/middleware/RequestAttributeKey {
