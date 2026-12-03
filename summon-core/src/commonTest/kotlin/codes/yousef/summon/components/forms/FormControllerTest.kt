@@ -10,8 +10,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class FormStateTest {
-    private fun invoiceForm() = FormState(mapOf("customer" to "Acme Corp", "amount" to "")).apply {
+class FormControllerTest {
+    private fun invoiceForm() = FormController(mapOf("customer" to "Acme Corp", "amount" to "")).apply {
         register("customer", listOf(Validator.Required("Customer is required")))
         register("amount", listOf(Validator.Required("Amount is required")))
     }
@@ -80,7 +80,7 @@ class FormStateTest {
 
     @Test
     fun asyncValidatorsRunOnSubmit() = runTest {
-        val form = FormState()
+        val form = FormController()
         form.register("invoiceNumber", asyncValidator = object : AsyncValidator {
             override suspend fun validate(value: String): String? = if (value == "INV-1") "Already exists" else null
         })

@@ -7,7 +7,7 @@ import codes.yousef.summon.state.mutableStateOf
 import kotlinx.coroutines.CancellationException
 
 /**
- * Submission lifecycle of a [FormState].
+ * Submission lifecycle of a [FormController].
  *
  * @property isSubmitting True while the submit handler runs.
  * @property submitCount Number of submit attempts, including ones blocked by validation.
@@ -50,7 +50,7 @@ data class FormFieldState(
  *
  * @param initialValues Initial value per field name.
  */
-class FormState(initialValues: Map<String, String> = emptyMap()) {
+class FormController(initialValues: Map<String, String> = emptyMap()) {
     private var initial: Map<String, String> = initialValues
     private val validation = FormValidationState()
     private val valuesState: MutableState<Map<String, String>> = mutableStateOf(initialValues)
@@ -185,7 +185,7 @@ class FormState(initialValues: Map<String, String> = emptyMap()) {
     }
 }
 
-/** Remembers a [FormState] for the current composition. */
+/** Remembers a [FormController] for the current composition. */
 @Composable
-fun rememberFormState(initialValues: Map<String, String> = emptyMap()): FormState =
-    remember { FormState(initialValues) }
+fun rememberFormController(initialValues: Map<String, String> = emptyMap()): FormController =
+    remember { FormController(initialValues) }
