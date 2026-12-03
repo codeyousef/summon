@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] - 0.9.0
+## [0.9.0] - Unreleased
 
 ### Added
 
@@ -26,7 +26,9 @@ All notable changes to this project will be documented in this file.
   pluggable `ConflictResolver`s (`LastWriterWins`, `PreferLocal`, `PreferRemote`, custom merges).
 - **Pluggable network layer** - `NetworkAdapter` with ordered `NetworkInterceptor`s over Summon's
   `HttpRequest`/`HttpResponse`, a default adapter on the bounded platform `HttpClient`, and
-  `MessageTransport` abstractions with a WebSocket factory.
+  `MessageTransport` abstractions. The WebSocket transport waits for the connection before
+  sending (failing clearly if it cannot connect) and buffers incoming messages until they are
+  collected.
 - **Public state slices** - `PublicStateSlices` namespaces the single public hydration payload.
   `readHydratedPublicState` reads both server encodings.
 - **summon-adaptive module** - Opt-in adaptive UI: typed action registry, bounded per-tenant
@@ -51,6 +53,9 @@ All notable changes to this project will be documented in this file.
   Aether) accepts `PublicHydrationState`, so query, snapshot, and adaptive state reach the
   client. SSR middleware adapters exist for all five, delegating to `SsrPipeline.renderHydratedPage`.
   Ktor route helpers `passkeyRoutes` and `macroCompilerRoute` are available.
+- **Release verification matrix** - `docs/roadmap/v0.9.0-verification.md` maps every 0.9.0
+  technical-spec bullet to its implementation and tests. `scripts/verify-0.9.0-matrix.py` fails if
+  any referenced JVM/JS/WASM or Playwright test is missing or not passing.
 - `EpochClock`/`ManualEpochClock` and the scoped `ProvideCompositionLocal`.
 
 ### Fixed
