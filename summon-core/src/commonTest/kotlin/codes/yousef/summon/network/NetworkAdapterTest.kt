@@ -2,6 +2,7 @@ package codes.yousef.summon.network
 
 import codes.yousef.summon.effects.HttpRequest
 import codes.yousef.summon.effects.HttpResponse
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -48,5 +49,35 @@ class NetworkAdapterTest {
     @Test
     fun noInterceptorsReturnsTheSameAdapter() {
         assertEquals(echo, echo.withInterceptors(emptyList()))
+    }
+}
+
+class CustomTransportInjectionTest {
+    /** An in-memory "protocol" a host app might inject instead of WebSockets. */
+    private class LoopbackFactory : MessageTransportFactory {
+        val opened = mutableListOf<String>()
+        override fun open(url: String): MessageTransport {
+            opened += url
+            val channel = kotlinx.coroutines.flow.MutableSharedFlow<String>(replay = 8)
+            return object : MessageTransport {
+                override val incoming = channel
+                override suspend fun send(message: String) { channel.emit("echo:$message") }
+                override fun close() = Unit
+            }
+        }
+    }
+
+    /** Application code that depends only on the factory abstraction. */
+    private suspend fun syncInvoices(factory: MessageTransportFactory): String {
+        val transport = factory.open("custom://invoices")
+        transport.send("sync")
+        return transport.incoming.first().also { transport.close() }
+    }
+
+    @Test
+    fun applicationCodeRunsOverAnInjectedTransport() = runTest {
+        val factory = LoopbackFactory()
+        assertEquals("echo:sync", syncInvoices(factory))
+        assertEquals(listOf("custom://invoices"), factory.opened)
     }
 }
