@@ -48,8 +48,8 @@ Focus: Tooling to make Summon a joy to use.
 Goal: Provide a world-class development environment comparable to React/Vue ecosystems.
 
 ### [v0.9.0 - Application Architecture](v0.9.0.md)
-Focus: Robust patterns for data, forms, and state.
-Goal: Standardize how applications handle data flow and side effects.
+Focus: Robust patterns for data, forms, and state, plus the opt-in `summon-adaptive` module.
+Goal: Standardize how applications handle data flow and side effects, and let UIs adapt to user behavior without runtime LLM calls.
 
 ### [v1.0.0 - Production Ready](v1.0.0.md)
 Focus: Stability, accessibility, and optimization.
