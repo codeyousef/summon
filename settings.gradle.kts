@@ -10,6 +10,7 @@ include(":summon-cli")
 include(":summon-aether")
 include(":summon-devtools")
 include(":summon-test")
+include(":summon-adaptive")
 
 // Diagnostics suite
 include(":diagnostics")
