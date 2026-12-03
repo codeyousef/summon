@@ -103,7 +103,63 @@ class PasskeyFlowsTest {
     }
 
     @Test
-    fun environmentsWithoutWebAuthnReportUnsupported() = runTest {
+    fun platformSupportDetectionDrivesTheOutcome() = runTest {
+        if (platformPasskeyClient().isSupported()) {
+            // A real browser (e.g. headless Chrome): the Level 3 JSON API is detected. Ceremonies need
+            // an authenticator, so they are exercised by the Playwright suite instead.
+            return@runTest
+        }
+        // The JVM and Node have no WebAuthn: flows report Unsupported without calling the server.
         assertEquals(PasskeyOutcome.Unsupported, PasskeyFlows(FakeApi()).signIn())
+        assertEquals(false, platformPasskeyClient().isConditionalMediationAvailable())
+    }
+}
+
+class PasskeyWireDefaultsTest {
+    private val json = kotlinx.serialization.json.Json { encodeDefaults = false }
+
+    @Test
+    fun wireModelsRoundTripWithAndWithoutOptionalFields() {
+        listOf(PasskeyLoginRequest(), PasskeyLoginRequest("dana")).forEach {
+            assertEquals(it, json.decodeFromString(PasskeyLoginRequest.serializer(), json.encodeToString(PasskeyLoginRequest.serializer(), it)))
+        }
+        listOf(PasskeyVerification(ok = false), PasskeyVerification(true, "dana", "cred", "msg")).forEach {
+            assertEquals(it, json.decodeFromString(PasskeyVerification.serializer(), json.encodeToString(PasskeyVerification.serializer(), it)))
+        }
+        val ceremony = PasskeyCeremony("c", JsonObject(emptyMap()))
+        assertEquals(ceremony, json.decodeFromString(PasskeyCeremony.serializer(), json.encodeToString(PasskeyCeremony.serializer(), ceremony)))
+        assertFailsWith<PasskeyError.Failed> { decodeBridgeEnvelope("""{"ok":true}""") }
+        assertEquals("Error", assertFailsWith<PasskeyError.Failed> { decodeBridgeEnvelope("""{"ok":false}""") }.name)
+    }
+}
+
+class PasskeyFlowsDefaultsTest {
+    private class OkClient : PasskeyClient {
+        override suspend fun isSupported() = true
+        override suspend fun isConditionalMediationAvailable() = false
+        override suspend fun create(optionsJson: String) = "{}"
+        override suspend fun get(optionsJson: String, conditional: Boolean) = "{}"
+    }
+
+    private class Api(private val verdict: PasskeyVerification) : PasskeyServerApi {
+        private val ceremony = PasskeyCeremony("c", JsonObject(emptyMap()))
+        override suspend fun registrationOptions() = ceremony
+        override suspend fun verifyRegistration(response: PasskeyCeremonyResponse) = verdict
+        override suspend fun loginOptions(username: String?) = ceremony
+        override suspend fun verifyLogin(response: PasskeyCeremonyResponse) = verdict
+    }
+
+    @Test
+    fun rejectionsWithoutMessagesAndVerdictsWithoutNamesUseDefaults() = runTest {
+        val rejected = PasskeyFlows(Api(PasskeyVerification(ok = false)), OkClient())
+        assertEquals(PasskeyOutcome.Failed("The server rejected the passkey"), rejected.register())
+        assertEquals(PasskeyOutcome.Failed("The server rejected the passkey"), rejected.signIn())
+        val anonymous = PasskeyFlows(Api(PasskeyVerification(ok = true)), OkClient())
+        assertEquals(PasskeyOutcome.Registered("", ""), anonymous.register())
+        assertEquals(PasskeyOutcome.SignedIn("", ""), anonymous.signIn())
+        val failing = PasskeyFlows(Api(PasskeyVerification(ok = true)), object : PasskeyClient by OkClient() {
+            override suspend fun get(optionsJson: String, conditional: Boolean): String = throw PasskeyError.Security()
+        })
+        assertEquals(PasskeyOutcome.Failed("This site is not allowed to use passkeys for the requested domain"), failing.signIn())
     }
 }

@@ -1,6 +1,6 @@
 package codes.yousef.summon.core.time
 
-import codes.yousef.summon.runtime.currentTimeMillis
+import codes.yousef.summon.effects.currentTimeMillis
 
 /**
  * Wall-clock source in epoch milliseconds.
@@ -12,7 +12,10 @@ fun interface EpochClock {
     /** Returns the current time in epoch milliseconds. */
     fun nowMillis(): Long
 
-    /** Platform wall clock. */
+    /**
+     * Platform wall clock. (Not the runtime's callback clock, which is intentionally frozen on
+     * WASM because client callbacks never expire.)
+     */
     companion object System : EpochClock {
         override fun nowMillis(): Long = currentTimeMillis()
     }

@@ -174,3 +174,23 @@ class PasskeyRelyingPartyTest {
         assertEquals(400, endpoints.verifyLogin("not json").status)
     }
 }
+
+class PasskeyEndpointsEdgeCaseTest {
+    private val rp = PasskeyRelyingParty(PasskeyConfig("invoices.example.com", "Invoices", setOf("https://invoices.example.com")))
+    private val endpoints = PasskeyEndpoints(rp)
+
+    @Test
+    fun loginOptionsAcceptBlankBodiesAndRejectMalformedOnes() {
+        assertEquals(200, endpoints.loginOptions("").status)
+        assertEquals(200, endpoints.loginOptions("""{"username":"  "}""").status, "a blank username means any discoverable passkey")
+        assertEquals(400, endpoints.loginOptions("[1,2]").status)
+        assertEquals(400, endpoints.verifyRegistration(PasskeyUser(PasskeyUser.newUserHandle(), "dana"), "nope").status)
+        assertEquals(400, endpoints.verifyLogin("""{"ceremonyId":"unknown","credential":{}}""").status)
+    }
+
+    @Test
+    fun configurationIsValidated() {
+        assertFailsWith<IllegalArgumentException> { PasskeyConfig(" ", "x", setOf("https://a")) }
+        assertFailsWith<IllegalArgumentException> { PasskeyConfig("a", "x", emptySet()) }
+    }
+}

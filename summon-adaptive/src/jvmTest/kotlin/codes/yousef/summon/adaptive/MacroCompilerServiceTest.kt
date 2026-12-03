@@ -126,3 +126,28 @@ class MacroCompilerServiceTest {
         }
     }
 }
+
+class LanguageModelSettingsTest {
+    @Test
+    fun environmentParsingTrimsAndRequiresProviderAndModel() {
+        val full = LanguageModelSettings.fromEnvironment(
+            mapOf(
+                LanguageModelSettings.PROVIDER_VARIABLE to "  Ollama ",
+                LanguageModelSettings.MODEL_VARIABLE to " llama3 ",
+                LanguageModelSettings.ENDPOINT_VARIABLE to " http://localhost:11434 "
+            )
+        )
+        assertEquals(LanguageModelSettings("ollama", "llama3", "http://localhost:11434", null), full)
+        assertTrue("apiKey=null" in full.toString())
+        assertNull(LanguageModelSettings.fromEnvironment(mapOf(LanguageModelSettings.PROVIDER_VARIABLE to "ollama")), "model is required")
+        assertNull(LanguageModelSettings.fromEnvironment(mapOf(LanguageModelSettings.PROVIDER_VARIABLE to " ", LanguageModelSettings.MODEL_VARIABLE to "m")))
+        assertNull(LanguageModelSettings.fromEnvironment(mapOf(LanguageModelSettings.PROVIDER_VARIABLE to "p", LanguageModelSettings.MODEL_VARIABLE to " ")))
+        val blanks = LanguageModelSettings.fromEnvironment(
+            mapOf(
+                LanguageModelSettings.PROVIDER_VARIABLE to "p", LanguageModelSettings.MODEL_VARIABLE to "m",
+                LanguageModelSettings.ENDPOINT_VARIABLE to " ", LanguageModelSettings.API_KEY_VARIABLE to ""
+            )
+        )
+        assertEquals(LanguageModelSettings("p", "m"), blanks)
+    }
+}
