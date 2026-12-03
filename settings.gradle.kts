@@ -12,6 +12,7 @@ include(":summon-devtools")
 include(":summon-test")
 include(":summon-adaptive")
 include(":summon-network-ktor")
+include(":summon-passkeys")
 
 // Diagnostics suite
 include(":diagnostics")

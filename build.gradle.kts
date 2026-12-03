@@ -31,6 +31,7 @@ val coverageProjects = listOf(
     project(":summon-test"),
     project(":summon-adaptive"),
     project(":summon-network-ktor"),
+    project(":summon-passkeys"),
     project(":diagnostics")
 )
 
@@ -42,6 +43,7 @@ val documentationProjects = listOf(
     project(":summon-test"),
     project(":summon-adaptive"),
     project(":summon-network-ktor"),
+    project(":summon-passkeys"),
     project(":diagnostics")
 )
 val centralLibraryProjects = listOf(
@@ -49,7 +51,8 @@ val centralLibraryProjects = listOf(
     project(":summon-devtools"),
     project(":summon-test"),
     project(":summon-adaptive"),
-    project(":summon-network-ktor")
+    project(":summon-network-ktor"),
+    project(":summon-passkeys")
 )
 
 centralLibraryProjects.forEach { libraryProject ->
@@ -281,7 +284,7 @@ tasks.register("buildCli") {
 }
 
 tasks.register("buildAll") {
-    dependsOn(":summon-core:build", ":summon-cli:build", ":summon-devtools:build", ":summon-test:build", ":summon-adaptive:build", ":summon-network-ktor:build")
+    dependsOn(":summon-core:build", ":summon-cli:build", ":summon-devtools:build", ":summon-test:build", ":summon-adaptive:build", ":summon-network-ktor:build", ":summon-passkeys:build")
     description = "Build all framework modules"
 }
 
@@ -292,7 +295,8 @@ tasks.register("publishLocal") {
         ":summon-devtools:publishToMavenLocal",
         ":summon-test:publishToMavenLocal",
         ":summon-adaptive:publishToMavenLocal",
-        ":summon-network-ktor:publishToMavenLocal"
+        ":summon-network-ktor:publishToMavenLocal",
+        ":summon-passkeys:publishToMavenLocal"
     )
     description = "Publish all framework modules to the local Maven repository"
 }

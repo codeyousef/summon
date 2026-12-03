@@ -36,6 +36,13 @@ All notable changes to this project will be documented in this file.
   hydration, and an offline compiler chain (browser Prompt API → remote endpoint → deterministic).
   The rate-limited, permission-stripping `MacroCompilerService` lets JVM servers plug in any
   provider through environment variables.
+- **summon-passkeys module** - Passwordless sign-in with WebAuthn passkeys. The browser client
+  (JS/WASM) uses the Level 3 JSON API with typed outcomes and ready-made register and sign-in
+  buttons. The JVM `PasskeyRelyingParty` verifies with Yubico `webauthn-server-core`, using
+  single-use expiring challenges, discoverable credentials, required user verification, and
+  clone detection, backed by pluggable credential and challenge stores.
+  Framework-neutral `PasskeyEndpoints` and a `PasskeyAuthenticationProvider` produce a
+  `PasskeyPrincipal`.
 - **summon-network-ktor module** - `KtorNetworkAdapter` and the Ktor-based default
   `ktorNetworkAdapter()` (JDK engine on the JVM, `fetch` in browsers), with Summon error mapping.
 - **Adaptive browser verification** - The Invoice Manager demo fixture and a Playwright suite,

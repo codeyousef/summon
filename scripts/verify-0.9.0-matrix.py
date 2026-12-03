@@ -3,7 +3,8 @@
 
 Every `Class.method` reference must be a passing test case in the latest JVM, JS, or WASM
 results of summon-core, summon-adaptive, or summon-network-ktor. Every `e2e: <title>` reference
-must have passed in every project of the latest pinned-container Playwright run.
+must have passed at least once and failed nowhere across the latest pinned-container run and
+the latest local JVM-backend run (skips for unsupported browsers or backends are allowed).
 """
 
 import glob
@@ -15,8 +16,13 @@ import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MATRIX = ROOT / "docs/roadmap/v0.9.0-verification.md"
-MODULES = ["summon-core", "summon-adaptive", "summon-network-ktor"]
-E2E_RESULTS = ROOT / ".gradle/private-suite/browser-artifacts/adaptive-demo/results.json"
+MODULES = ["summon-core", "summon-adaptive", "summon-network-ktor", "summon-passkeys"]
+# Pinned-container run (stub backend, all browsers) and local run against the JVM backend
+# (SUMMON_ADAPTIVE_BACKEND=jvm; required for passkeys). See e2e-tests/README.md.
+E2E_RESULTS = [
+    ROOT / ".gradle/private-suite/browser-artifacts/adaptive-demo/results.json",
+    ROOT / ".gradle/private-suite/browser-artifacts/adaptive-demo-jvm/results.json",
+]
 
 
 def unit_results():
@@ -37,8 +43,9 @@ def unit_results():
 
 
 def e2e_results():
-    """Maps test title to the set of result statuses across projects."""
-    if not E2E_RESULTS.exists():
+    """Maps test title to (project, status) pairs across every available results file."""
+    files = [path for path in E2E_RESULTS if path.exists()]
+    if not files:
         return None
     statuses = {}
 
@@ -50,9 +57,15 @@ def e2e_results():
         for child in suite.get("suites", []):
             walk(child)
 
-    for suite in json.loads(E2E_RESULTS.read_text()).get("suites", []):
-        walk(suite)
+    for path in files:
+        for suite in json.loads(path.read_text()).get("suites", []):
+            walk(suite)
     return statuses
+
+
+def e2e_passed(runs):
+    """At least one passing run and no failing one; skips (unsupported browser/backend) are allowed."""
+    return any(status == "passed" for _, status in runs) and all(status in ("passed", "skipped") for _, status in runs)
 
 
 def main():
@@ -70,13 +83,13 @@ def main():
         elif entry["failed"]:
             problems.append(f"unit  {ref}: failed on {sorted(entry['failed'])}")
     if e2e is None:
-        problems.append(f"e2e   results missing: {E2E_RESULTS}")
+        problems.append(f"e2e   results missing: {[str(p) for p in E2E_RESULTS]}")
     else:
         for ref in e2e_refs:
             runs = e2e.get(ref)
             if not runs:
                 problems.append(f"e2e   {ref}: not found in results")
-            elif any(status != "passed" for _, status in runs):
+            elif not e2e_passed(runs):
                 problems.append(f"e2e   {ref}: {runs}")
 
     for ref in unit_refs:
@@ -84,8 +97,9 @@ def main():
             print(f"ok    {ref}  [{', '.join(sorted(units[ref]['passed']))}]")
     if e2e:
         for ref in e2e_refs:
-            if ref in e2e and all(s == "passed" for _, s in e2e[ref]):
-                print(f"ok    e2e: {ref}  [{len(e2e[ref])} projects]")
+            if ref in e2e and e2e_passed(e2e[ref]):
+                passed = sorted({project for project, status in e2e[ref] if status == "passed"})
+                print(f"ok    e2e: {ref}  [{', '.join(passed)}]")
     for problem in problems:
         print(f"FAIL  {problem}")
     print(f"\n{len(unit_refs)} unit and {len(e2e_refs)} e2e references; {len(problems)} problems")

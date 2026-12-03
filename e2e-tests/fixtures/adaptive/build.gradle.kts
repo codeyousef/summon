@@ -34,6 +34,7 @@ kotlin {
         commonMain.dependencies {
             implementation("codes.yousef:summon:0.8.0")
             implementation("codes.yousef:summon-adaptive:0.8.0")
+            implementation("codes.yousef:summon-passkeys:0.8.0")
         }
         jvmMain.dependencies {
             implementation("io.ktor:ktor-server-cio:3.3.3")

@@ -28,7 +28,7 @@ async function visibleItems(page: Page) {
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
   // WASM instantiation under the container's 2-CPU limit can exceed the default expect timeout.
-  await expect(toolbar(page)).toBeVisible({ timeout: 30_000 });
+  await expect(toolbar(page)).toBeVisible({ timeout: 60_000 });
   await expect(page.locator('[data-invoices]')).toBeVisible();
 });
 

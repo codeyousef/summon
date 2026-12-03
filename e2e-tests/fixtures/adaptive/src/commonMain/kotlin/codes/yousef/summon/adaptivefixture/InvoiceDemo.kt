@@ -30,6 +30,11 @@ import codes.yousef.summon.modifier.attribute
 import codes.yousef.summon.network.HttpClientNetworkAdapter
 import codes.yousef.summon.network.NetworkInterceptor
 import codes.yousef.summon.network.withInterceptors
+import codes.yousef.summon.passkeys.HttpPasskeyServerApi
+import codes.yousef.summon.passkeys.PasskeyFlows
+import codes.yousef.summon.passkeys.PasskeyOutcome
+import codes.yousef.summon.passkeys.PasskeyRegisterButton
+import codes.yousef.summon.passkeys.PasskeySignInButton
 import codes.yousef.summon.query.QueryClient
 import codes.yousef.summon.query.QueryClientProvider
 import codes.yousef.summon.query.QueryKey
@@ -73,6 +78,8 @@ class InvoiceDemo(private val engineLabel: String) {
         }
     )
     private val queries = QueryClient()
+    private val passkeys = PasskeyFlows(HttpPasskeyServerApi(network, "/api/passkeys"))
+    private val passkeyStatus = mutableStateOf("Not signed in")
     private val aging = SuspenseResource.load(scope) {
         network.execute(HttpRequest("/api/aging")).body
     }
@@ -135,6 +142,7 @@ class InvoiceDemo(private val engineLabel: String) {
                         Button(onClick = { widgetBroken.value = true }, label = "Simulate widget crash")
                     }
                     NewInvoiceForm()
+                    PasskeyPanel()
                     Column(modifier = Modifier().attribute("data-activity", "true")) {
                         activity.value.forEach { Text(it) }
                     }
@@ -164,6 +172,24 @@ class InvoiceDemo(private val engineLabel: String) {
                     rows.forEach { Text("${it.id} · ${it.customer} · $${it.amount.toLong()}", modifier = Modifier().attribute("data-invoice", it.id)) }
                 }
             }
+        }
+    }
+
+    @Composable
+    private fun PasskeyPanel() {
+        val report: (PasskeyOutcome) -> Unit = { outcome ->
+            passkeyStatus.value = when (outcome) {
+                is PasskeyOutcome.Registered -> "Passkey created for ${outcome.username}"
+                is PasskeyOutcome.SignedIn -> "Signed in as ${outcome.username}"
+                PasskeyOutcome.Cancelled -> "No passkey was selected"
+                PasskeyOutcome.Unsupported -> "Passkeys are not supported here"
+                is PasskeyOutcome.Failed -> "Passkey error: ${outcome.message}"
+            }
+        }
+        Column(modifier = Modifier().attribute("data-passkeys", "true")) {
+            PasskeyRegisterButton(passkeys, report)
+            PasskeySignInButton(passkeys, report)
+            Text(passkeyStatus.value, modifier = Modifier().attribute("data-passkey-status", "true"))
         }
     }
 

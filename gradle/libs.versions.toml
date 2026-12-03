@@ -125,6 +125,7 @@ ktor-client-java = { module = "io.ktor:ktor-client-java", version.ref = "ktor" }
 ktor-client-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
 ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
 anthropic-java = { module = "com.anthropic:anthropic-java", version = "3.3.0" }
+yubico-webauthn-server-core = { module = "com.yubico:webauthn-server-core", version = "2.6.0" }
 
 # Spring Boot for JVM
 spring-boot-starter-web-jvm = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "springBootJvm" }

@@ -156,3 +156,12 @@ Playwright locally:
 SUMMON_ADAPTIVE_BACKEND=jvm npx playwright test --config=playwright.adaptive.config.ts \
   --project=js-chromium --project=js-firefox --project=wasm-chromium --project=wasm-firefox
 ```
+
+For `scripts/verify-0.9.0-matrix.py`, record the JVM-backend run's results as well:
+
+```bash
+mkdir -p ../.gradle/private-suite/browser-artifacts/adaptive-demo-jvm
+SUMMON_ADAPTIVE_BACKEND=jvm PLAYWRIGHT_JSON_OUTPUT_FILE=../.gradle/private-suite/browser-artifacts/adaptive-demo-jvm/results.json \
+  npx playwright test --config=playwright.adaptive.config.ts --reporter=line,json \
+  --project=js-chromium --project=js-firefox --project=wasm-chromium --project=wasm-firefox
+```

@@ -1,0 +1,481 @@
+public final class codes/yousef/summon/passkeys/AuthenticatedPasskey {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCredentialId ()Ljava/lang/String;
+	public final fun getUserHandle ()Ljava/lang/String;
+	public final fun getUserVerified ()Z
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toPrincipal ()Lcodes/yousef/summon/passkeys/PasskeyPrincipal;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/CeremonyKind : java/lang/Enum {
+	public static final field AUTHENTICATION Lcodes/yousef/summon/passkeys/CeremonyKind;
+	public static final field REGISTRATION Lcodes/yousef/summon/passkeys/CeremonyKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/CeremonyKind;
+	public static fun values ()[Lcodes/yousef/summon/passkeys/CeremonyKind;
+}
+
+public abstract interface class codes/yousef/summon/passkeys/CeremonyStore {
+	public abstract fun consume (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PendingCeremony;
+	public abstract fun put (Ljava/lang/String;Lcodes/yousef/summon/passkeys/PendingCeremony;)V
+}
+
+public final class codes/yousef/summon/passkeys/HttpPasskeyServerApi : codes/yousef/summon/passkeys/PasskeyServerApi {
+	public fun <init> (Lcodes/yousef/summon/network/NetworkAdapter;Ljava/lang/String;)V
+	public fun loginOptions (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun registrationOptions (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun verifyLogin (Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun verifyRegistration (Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/passkeys/InMemoryCeremonyStore : codes/yousef/summon/passkeys/CeremonyStore {
+	public fun <init> ()V
+	public fun <init> (Lcodes/yousef/summon/core/time/EpochClock;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/core/time/EpochClock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun consume (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PendingCeremony;
+	public fun put (Ljava/lang/String;Lcodes/yousef/summon/passkeys/PendingCeremony;)V
+}
+
+public final class codes/yousef/summon/passkeys/InMemoryPasskeyCredentialStore : codes/yousef/summon/passkeys/PasskeyCredentialStore {
+	public fun <init> ()V
+	public fun findByCredentialId (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/StoredPasskey;
+	public fun findByUserHandle (Ljava/lang/String;)Ljava/util/List;
+	public fun findByUsername (Ljava/lang/String;)Ljava/util/List;
+	public fun save (Lcodes/yousef/summon/passkeys/StoredPasskey;)V
+	public fun updateSignCount (Ljava/lang/String;J)V
+	public fun userHandleFor (Ljava/lang/String;)Ljava/lang/String;
+	public fun usernameFor (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyAuthenticationProvider : codes/yousef/summon/security/AuthenticationProvider {
+	public fun <init> (Lcodes/yousef/summon/passkeys/PasskeyRelyingParty;)V
+	public fun authenticate (Lcodes/yousef/summon/security/Credentials;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun invalidate (Lcodes/yousef/summon/security/Authentication;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun refresh (Lcodes/yousef/summon/security/Authentication;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyButtonsKt {
+	public static final fun PasskeyRegisterButton (Lcodes/yousef/summon/passkeys/PasskeyFlows;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;)V
+	public static synthetic fun PasskeyRegisterButton$default (Lcodes/yousef/summon/passkeys/PasskeyFlows;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
+	public static final fun PasskeySignInButton (Lcodes/yousef/summon/passkeys/PasskeyFlows;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;)V
+	public static synthetic fun PasskeySignInButton$default (Lcodes/yousef/summon/passkeys/PasskeyFlows;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyCeremony {
+	public static final field Companion Lcodes/yousef/summon/passkeys/PasskeyCeremony$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Lcodes/yousef/summon/passkeys/PasskeyCeremony;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyCeremony;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyCeremony;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCeremonyId ()Ljava/lang/String;
+	public final fun getPublicKey ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/passkeys/PasskeyCeremony$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/passkeys/PasskeyCeremony$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/passkeys/PasskeyCeremony;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/passkeys/PasskeyCeremony;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyCeremony$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyCeremonyResponse {
+	public static final field Companion Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCeremonyId ()Ljava/lang/String;
+	public final fun getCredential ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/passkeys/PasskeyCeremonyResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyCeremonyResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class codes/yousef/summon/passkeys/PasskeyClient {
+	public abstract fun create (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun get (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun get$default (Lcodes/yousef/summon/passkeys/PasskeyClient;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun isConditionalMediationAvailable (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun isSupported (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyClient$DefaultImpls {
+	public static synthetic fun get$default (Lcodes/yousef/summon/passkeys/PasskeyClient;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyConfig {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/yubico/webauthn/data/UserVerificationRequirement;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/yubico/webauthn/data/UserVerificationRequirement;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Lcom/yubico/webauthn/data/UserVerificationRequirement;
+	public final fun component5 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/yubico/webauthn/data/UserVerificationRequirement;J)Lcodes/yousef/summon/passkeys/PasskeyConfig;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyConfig;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/yubico/webauthn/data/UserVerificationRequirement;JILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCeremonyTtlMillis ()J
+	public final fun getOrigins ()Ljava/util/Set;
+	public final fun getRpId ()Ljava/lang/String;
+	public final fun getRpName ()Ljava/lang/String;
+	public final fun getUserVerification ()Lcom/yubico/webauthn/data/UserVerificationRequirement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class codes/yousef/summon/passkeys/PasskeyCredentialStore {
+	public abstract fun findByCredentialId (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/StoredPasskey;
+	public abstract fun findByUserHandle (Ljava/lang/String;)Ljava/util/List;
+	public abstract fun findByUsername (Ljava/lang/String;)Ljava/util/List;
+	public abstract fun save (Lcodes/yousef/summon/passkeys/StoredPasskey;)V
+	public abstract fun updateSignCount (Ljava/lang/String;J)V
+	public fun userHandleFor (Ljava/lang/String;)Ljava/lang/String;
+	public fun usernameFor (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyCredentialStore$DefaultImpls {
+	public static fun userHandleFor (Lcodes/yousef/summon/passkeys/PasskeyCredentialStore;Ljava/lang/String;)Ljava/lang/String;
+	public static fun usernameFor (Lcodes/yousef/summon/passkeys/PasskeyCredentialStore;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyCredentials : codes/yousef/summon/security/Credentials {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyCredentials;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyCredentials;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyCredentials;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCeremonyId ()Ljava/lang/String;
+	public final fun getResponseJson ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyEndpoints {
+	public fun <init> (Lcodes/yousef/summon/passkeys/PasskeyRelyingParty;)V
+	public final fun loginOptions (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyHttpResponse;
+	public final fun registrationOptions (Lcodes/yousef/summon/passkeys/PasskeyUser;)Lcodes/yousef/summon/passkeys/PasskeyHttpResponse;
+	public final fun verifyLogin (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyHttpResponse;
+	public final fun verifyRegistration (Lcodes/yousef/summon/passkeys/PasskeyUser;Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyHttpResponse;
+}
+
+public abstract class codes/yousef/summon/passkeys/PasskeyError : java/lang/Exception {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyError$AlreadyRegistered : codes/yousef/summon/passkeys/PasskeyError {
+	public fun <init> ()V
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyError$Cancelled : codes/yousef/summon/passkeys/PasskeyError {
+	public fun <init> ()V
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyError$Failed : codes/yousef/summon/passkeys/PasskeyError {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyError$NotSupported : codes/yousef/summon/passkeys/PasskeyError {
+	public fun <init> ()V
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyError$Security : codes/yousef/summon/passkeys/PasskeyError {
+	public fun <init> ()V
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyFlows {
+	public fun <init> (Lcodes/yousef/summon/passkeys/PasskeyServerApi;Lcodes/yousef/summon/passkeys/PasskeyClient;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/passkeys/PasskeyServerApi;Lcodes/yousef/summon/passkeys/PasskeyClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun register (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun signIn (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun signIn$default (Lcodes/yousef/summon/passkeys/PasskeyFlows;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyHttpResponse {
+	public fun <init> (ILjava/lang/String;Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;)V
+	public synthetic fun <init> (ILjava/lang/String;Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;
+	public final fun copy (ILjava/lang/String;Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;)Lcodes/yousef/summon/passkeys/PasskeyHttpResponse;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyHttpResponse;ILjava/lang/String;Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyHttpResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getSignedIn ()Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyLoginRequest {
+	public static final field Companion Lcodes/yousef/summon/passkeys/PasskeyLoginRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyLoginRequest;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyLoginRequest;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyLoginRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/passkeys/PasskeyLoginRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/passkeys/PasskeyLoginRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/passkeys/PasskeyLoginRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/passkeys/PasskeyLoginRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyLoginRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class codes/yousef/summon/passkeys/PasskeyOutcome {
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyOutcome$Cancelled : codes/yousef/summon/passkeys/PasskeyOutcome {
+	public static final field INSTANCE Lcodes/yousef/summon/passkeys/PasskeyOutcome$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyOutcome$Failed : codes/yousef/summon/passkeys/PasskeyOutcome {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyOutcome$Failed;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyOutcome$Failed;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyOutcome$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyOutcome$Registered : codes/yousef/summon/passkeys/PasskeyOutcome {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyOutcome$Registered;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyOutcome$Registered;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyOutcome$Registered;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCredentialId ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyOutcome$SignedIn : codes/yousef/summon/passkeys/PasskeyOutcome {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyOutcome$SignedIn;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyOutcome$SignedIn;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyOutcome$SignedIn;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCredentialId ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyOutcome$Unsupported : codes/yousef/summon/passkeys/PasskeyOutcome {
+	public static final field INSTANCE Lcodes/yousef/summon/passkeys/PasskeyOutcome$Unsupported;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyPrincipal : codes/yousef/summon/security/Principal {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()Ljava/util/Set;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;)Lcodes/yousef/summon/passkeys/PasskeyPrincipal;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyPrincipal;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyPrincipal;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAttributes ()Ljava/util/Map;
+	public final fun getCredentialId ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public fun getPermissions ()Ljava/util/Set;
+	public fun getRoles ()Ljava/util/Set;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyRelyingParty {
+	public fun <init> (Lcodes/yousef/summon/passkeys/PasskeyConfig;Lcodes/yousef/summon/passkeys/PasskeyCredentialStore;Lcodes/yousef/summon/passkeys/CeremonyStore;Lcodes/yousef/summon/core/time/EpochClock;)V
+	public synthetic fun <init> (Lcodes/yousef/summon/passkeys/PasskeyConfig;Lcodes/yousef/summon/passkeys/PasskeyCredentialStore;Lcodes/yousef/summon/passkeys/CeremonyStore;Lcodes/yousef/summon/core/time/EpochClock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun finishAuthentication (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/passkeys/AuthenticatedPasskey;
+	public final fun finishRegistration (Lcodes/yousef/summon/passkeys/PasskeyUser;Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/passkeys/StoredPasskey;
+	public final fun startAuthentication (Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyCeremony;
+	public static synthetic fun startAuthentication$default (Lcodes/yousef/summon/passkeys/PasskeyRelyingParty;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyCeremony;
+	public final fun startRegistration (Lcodes/yousef/summon/passkeys/PasskeyUser;)Lcodes/yousef/summon/passkeys/PasskeyCeremony;
+}
+
+public abstract interface class codes/yousef/summon/passkeys/PasskeyServerApi {
+	public abstract fun loginOptions (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun loginOptions$default (Lcodes/yousef/summon/passkeys/PasskeyServerApi;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun registrationOptions (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun verifyLogin (Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun verifyRegistration (Lcodes/yousef/summon/passkeys/PasskeyCeremonyResponse;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyServerApi$DefaultImpls {
+	public static synthetic fun loginOptions$default (Lcodes/yousef/summon/passkeys/PasskeyServerApi;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyUser {
+	public static final field Companion Lcodes/yousef/summon/passkeys/PasskeyUser$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyUser;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyUser;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyUser;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getUserHandle ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyUser$Companion {
+	public final fun newUserHandle ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyVerification {
+	public static final field Companion Lcodes/yousef/summon/passkeys/PasskeyVerification$Companion;
+	public fun <init> (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/passkeys/PasskeyVerification;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PasskeyVerification;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PasskeyVerification;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCredentialId ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getOk ()Z
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codes/yousef/summon/passkeys/PasskeyVerification$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodes/yousef/summon/passkeys/PasskeyVerification$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodes/yousef/summon/passkeys/PasskeyVerification;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodes/yousef/summon/passkeys/PasskeyVerification;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyVerification$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyVerificationException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class codes/yousef/summon/passkeys/PasskeyWire {
+	public static final field INSTANCE Lcodes/yousef/summon/passkeys/PasskeyWire;
+	public final fun getJson ()Lkotlinx/serialization/json/Json;
+}
+
+public final class codes/yousef/summon/passkeys/PendingCeremony {
+	public fun <init> (Lcodes/yousef/summon/passkeys/CeremonyKind;Ljava/lang/String;Ljava/lang/String;J)V
+	public final fun component1 ()Lcodes/yousef/summon/passkeys/CeremonyKind;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()J
+	public final fun copy (Lcodes/yousef/summon/passkeys/CeremonyKind;Ljava/lang/String;Ljava/lang/String;J)Lcodes/yousef/summon/passkeys/PendingCeremony;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/PendingCeremony;Lcodes/yousef/summon/passkeys/CeremonyKind;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lcodes/yousef/summon/passkeys/PendingCeremony;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpiresAtMillis ()J
+	public final fun getKind ()Lcodes/yousef/summon/passkeys/CeremonyKind;
+	public final fun getRequestJson ()Ljava/lang/String;
+	public final fun getUserHandle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/passkeys/PlatformPasskeyClientJvmKt {
+	public static final fun platformPasskeyClient ()Lcodes/yousef/summon/passkeys/PasskeyClient;
+}
+
+public final class codes/yousef/summon/passkeys/StoredPasskey {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJ)Lcodes/yousef/summon/passkeys/StoredPasskey;
+	public static synthetic fun copy$default (Lcodes/yousef/summon/passkeys/StoredPasskey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJILjava/lang/Object;)Lcodes/yousef/summon/passkeys/StoredPasskey;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCreatedAtMillis ()J
+	public final fun getCredentialId ()Ljava/lang/String;
+	public final fun getPublicKeyCose ()Ljava/lang/String;
+	public final fun getSignCount ()J
+	public final fun getUserHandle ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

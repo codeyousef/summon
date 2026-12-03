@@ -18,7 +18,7 @@ const serve = (port: number, directory: string) =>
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: 'adaptive-demo.spec.ts',
+  testMatch: /adaptive-(demo|passkeys)\.spec\.ts/,
   workers: 1,
   retries: 0,
   timeout: 45_000,
