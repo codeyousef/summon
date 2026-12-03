@@ -1,5 +1,8 @@
 package codes.yousef.summon.runtime
 
+import codes.yousef.summon.hydration.decodePublicHydrationState
+import codes.yousef.summon.hydration.ENCODED_PUBLIC_STATE_ELEMENT_ID
+import codes.yousef.summon.hydration.readPublicStateElement
 import codes.yousef.summon.hydration.Bootloader
 import codes.yousef.summon.hydration.GlobalEventListener
 import kotlinx.browser.document
@@ -96,17 +99,11 @@ object SummonHydrationClient {
     }
 
     private fun loadPublicState(): dynamic {
-        val stateElement = document.getElementById("summon-state") ?: return null
-        val encoded = (stateElement.textContent ?: "").trim()
-        require(encoded.length <= MAX_PUBLIC_STATE_BASE64_CHARS) { "Public hydration state exceeds the size limit" }
-        require(encoded.all { it.isLetterOrDigit() || it == '+' || it == '/' || it == '=' }) {
-            "Public hydration state is not valid base64"
+        val encoded = readPublicStateElement(ENCODED_PUBLIC_STATE_ELEMENT_ID) ?: return null
+        val state = requireNotNull(decodePublicHydrationState(encoded)) {
+            "Public hydration state is not bounded base64 ASCII JSON"
         }
-        val json = window.atob(encoded)
-        require(json.length <= MAX_PUBLIC_STATE_JSON_CHARS && json.all { it.code <= 0x7f }) {
-            "Public hydration state is not bounded ASCII JSON"
-        }
-        return JSON.parse<dynamic>(json)
+        return JSON.parse<dynamic>(state.json)
     }
 
     private fun parseHydrationData(jsonText: String): HydrationData {
@@ -173,8 +170,6 @@ object SummonHydrationClient {
     private const val MAX_CALLBACKS = 512
     private const val SUPPORTED_HYDRATION_VERSION = 1
     private const val HYDRATION_RECOVERY_KEY = "summon-hydration-recovery"
-    private const val MAX_PUBLIC_STATE_JSON_CHARS = 65_536
-    private const val MAX_PUBLIC_STATE_BASE64_CHARS = 87_384
 
 }
 

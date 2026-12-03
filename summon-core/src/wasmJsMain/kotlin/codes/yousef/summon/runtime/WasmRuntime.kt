@@ -76,6 +76,25 @@ private fun getElement(elementId: String): Node? {
     return element
 }
 
+/**
+ * Detaches every child node of [elementId], which may itself be detached from the document.
+ *
+ * @return Store ids of every detached element, subtrees included, so callers can release
+ *   handlers registered on them.
+ */
+internal fun wasmDetachChildren(elementId: String): List<String> {
+    val parent = getElement(elementId) as? Element ?: return emptyList()
+    val detached = mutableListOf<String>()
+    while (true) {
+        val child = parent.firstChild ?: break
+        if (child is Element) {
+            detached += wasmGetElementSubtreeIds(storeElement(child)).split(',').filter { it.isNotEmpty() }
+        }
+        parent.removeChild(child)
+    }
+    return detached
+}
+
 /** Executes the WASM clear element store operation. */
 fun wasmClearElementStore() {
     elementStore.clear()

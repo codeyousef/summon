@@ -1,0 +1,64 @@
+package codes.yousef.summon.components.feedback
+
+import codes.yousef.summon.annotation.Composable
+import codes.yousef.summon.components.display.Text
+import codes.yousef.summon.mountComposableRoot
+import codes.yousef.summon.runtime.ImmediateScheduler
+import codes.yousef.summon.state.mutableStateOf
+import kotlin.test.assertEquals
+
+/**
+ * Browser-DOM boundary scenarios shared by the JS and WASM renderers. Each platform supplies
+ * root creation and text extraction, since their DOM bindings differ.
+ */
+internal object RenderBoundaryDomScenarios {
+    @Composable
+    private fun Failing() {
+        Text("partial")
+        throw IllegalStateException("invoice service down")
+    }
+
+    fun failedContentIsRemovedAndFallbackRendered(rootId: String, rootText: () -> String) {
+        val mounted = mountComposableRoot(rootId, ImmediateScheduler()) {
+            Text("before")
+            ErrorBoundary(fallback = { error, _ -> Text("fallback: ${error.message}") }) { Failing() }
+            Text("after")
+        }
+        try {
+            assertEquals("beforefallback: invoice service downafter", rootText())
+        } finally {
+            mounted.dispose()
+        }
+    }
+
+    fun resetRecomposesIntoRecoveredContent(rootId: String, rootText: () -> String) {
+        val fail = mutableStateOf(true)
+        lateinit var reset: () -> Unit
+        val mounted = mountComposableRoot(rootId, ImmediateScheduler()) {
+            ErrorBoundary(fallback = { _, retry -> reset = retry; Text("fallback") }) {
+                if (fail.value) Failing() else Text("recovered")
+            }
+        }
+        try {
+            assertEquals("fallback", rootText())
+            fail.value = false
+            reset()
+            assertEquals("recovered", rootText())
+        } finally {
+            mounted.dispose()
+        }
+    }
+
+    fun suspenseShowsContentOnceResourceIsReady(rootId: String, rootText: () -> String) {
+        val mounted = mountComposableRoot(rootId, ImmediateScheduler()) {
+            Suspense(fallback = { Text("loading") }) {
+                Text(SuspenseResource.ready("Acme Corp").read())
+            }
+        }
+        try {
+            assertEquals("Acme Corp", rootText())
+        } finally {
+            mounted.dispose()
+        }
+    }
+}

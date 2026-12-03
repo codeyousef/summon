@@ -1,5 +1,6 @@
 package codes.yousef.summon.ssr
 
+import codes.yousef.summon.hydration.JSON_PUBLIC_STATE_ELEMENT_ID
 import codes.yousef.summon.annotation.Composable
 import codes.yousef.summon.runtime.PlatformRenderer
 import kotlinx.coroutines.flow.Flow
@@ -244,7 +245,7 @@ class StreamingRenderer(
     private fun generateInitialStateScript(context: RenderContext): String {
         val publicState = context.publicState ?: return ""
         val serializedState = scriptSafeJson(publicState.json)
-        return """<script id="summon-public-state" type="application/json">$serializedState</script>"""
+        return """<script id="$JSON_PUBLIC_STATE_ELEMENT_ID" type="application/json">$serializedState</script>"""
     }
 }
 

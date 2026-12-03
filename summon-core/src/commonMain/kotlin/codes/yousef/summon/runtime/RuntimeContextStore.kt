@@ -32,3 +32,18 @@ internal fun <R> withPlatformRenderer(renderer: PlatformRenderer?, block: () -> 
         if (renderer == null) block() else withCompositionLocal(LocalPlatformRenderer, renderer, block)
     } finally { PlatformRendererStore.set(previous) }
 }
+
+/**
+ * Provides [value] for [provider] to [content] only, restoring the previous value afterwards.
+ *
+ * Unlike [CompositionLocalProvider.provides], which replaces the provider's default globally,
+ * this scopes the value to the subtree being composed.
+ */
+@Composable
+fun <T> ProvideCompositionLocal(
+    provider: CompositionLocalProvider<T>,
+    value: T,
+    content: @Composable () -> Unit
+) {
+    withCompositionLocal(provider, value) { content() }
+}

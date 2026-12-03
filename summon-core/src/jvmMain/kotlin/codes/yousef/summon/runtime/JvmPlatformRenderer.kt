@@ -1,6 +1,7 @@
 package codes.yousef.summon.runtime
 
 // Missing imports for runtime components
+import codes.yousef.summon.hydration.ENCODED_PUBLIC_STATE_ELEMENT_ID
 import codes.yousef.summon.annotation.Composable
 import codes.yousef.summon.components.display.IconType
 import codes.yousef.summon.components.foundation.TrustedCss
@@ -380,6 +381,47 @@ actual open class PlatformRenderer {
         } finally {
             // Restore previous composer
             CompositionLocal.setCurrentComposer(previousComposer)
+        }
+    }
+
+    /**
+     * Renders [content] speculatively inside a boundary element. The output is only committed
+     * when [content] completes; if it throws, the partial output is discarded and [fallback]
+     * renders in its place.
+     */
+    internal fun renderBoundaryNode(
+        content: @Composable () -> Unit,
+        fallback: @Composable (Throwable) -> Unit
+    ) {
+        val parent = requireBuilder()
+        val parentIds = parent.consumer as? SummonTagConsumer<*>
+        val buffer = StringBuilder()
+        val stream = buffer.appendHTML(prettyPrint = false)
+        val forkedIds = parentIds?.fork(stream)
+        val failure = try {
+            (forkedIds ?: stream).div { renderBoundaryBody(this, content) }
+            null
+        } catch (error: Throwable) {
+            if (error is kotlinx.coroutines.CancellationException) throw error
+            error
+        }
+        if (failure == null) {
+            if (parentIds != null && forkedIds != null) parentIds.adoptCountersFrom(forkedIds)
+            parent.consumer.onTagContentUnsafe { +buffer.toString() }
+        } else {
+            parent.div { renderBoundaryBody(this) { fallback(failure) } }
+        }
+    }
+
+    private fun renderBoundaryBody(element: DIV, content: @Composable () -> Unit) {
+        element.attributes[BOUNDARY_ATTRIBUTE] = "true"
+        element.attributes["style"] = "display:contents"
+        val saved = currentBuilder
+        currentBuilder = element
+        try {
+            renderContent(content)
+        } finally {
+            currentBuilder = saved
         }
     }
 
@@ -815,7 +857,7 @@ actual open class PlatformRenderer {
     ): String {
         val stateScript = if (state is String) {
             val encoded = Base64.getEncoder().encodeToString(state.toByteArray())
-            """<script id="summon-state" type="application/json+summon">$encoded</script>"""
+            """<script id="$ENCODED_PUBLIC_STATE_ELEMENT_ID" type="application/json+summon">$encoded</script>"""
         } else {
             ""
         }

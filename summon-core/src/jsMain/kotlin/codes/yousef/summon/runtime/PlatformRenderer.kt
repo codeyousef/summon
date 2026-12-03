@@ -373,6 +373,49 @@ actual open class PlatformRenderer {
         return element
     }
 
+    /**
+     * Renders [content] in a transparent boundary element. If it throws, everything it
+     * created is detached and forgotten, and [fallback] renders in the same element.
+     */
+    internal fun renderBoundaryNode(
+        content: @Composable () -> Unit,
+        fallback: @Composable (Throwable) -> Unit
+    ) {
+        val boundaryModifier = Modifier()
+            .attribute(BOUNDARY_ATTRIBUTE, "true")
+            .style("display", "contents")
+        createElement("div", boundaryModifier) {
+            val boundary = elementStack.current
+            val boundaryKey = currentParentKey
+            try {
+                content()
+            } catch (error: Throwable) {
+                if (error is kotlinx.coroutines.CancellationException) throw error
+                discardBoundaryContent(boundary, boundaryKey)
+                fallback(error)
+            }
+        }
+    }
+
+    private fun discardBoundaryContent(boundary: Element, boundaryKey: String) {
+        val prefix = "$boundaryKey:"
+        elementCache.keys.filter { it.startsWith(prefix) }.forEach { key ->
+            elementCache.remove(key)?.let { element ->
+                clearEventListeners(element)
+                parentChildrenMap.remove(element)
+                compositionChildrenMap.remove(element)
+            }
+            keyToParentMap.remove(key)
+            usedElements.remove(key)
+        }
+        parentChildrenMap.remove(boundary)
+        compositionChildrenMap.remove(boundary)
+        while (true) {
+            val child = boundary.firstChild ?: break
+            boundary.removeChild(child)
+        }
+    }
+
     private fun generateHandlerId(eventType: String): String {
         val id = handlerCounter++
         return "js-$eventType-$id"

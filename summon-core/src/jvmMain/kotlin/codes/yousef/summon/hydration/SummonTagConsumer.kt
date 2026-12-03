@@ -50,6 +50,31 @@ class SummonTagConsumer<T>(private val downstream: TagConsumer<T>) : TagConsumer
     }
 
     /** Forwards an [attribute] update with its nullable [value] for [tag]. */
+    /**
+     * Creates a consumer that continues this consumer's identifier sequence while writing to
+     * [target]. Used to render speculative output that may be discarded.
+     */
+    fun <R> fork(target: TagConsumer<R>): SummonTagConsumer<R> {
+        val forked = SummonTagConsumer(target)
+        forked.idStack.clear()
+        forked.childCounters.clear()
+        forked.idStack.addAll(idStack)
+        childCounters.forEach { forked.childCounters.addLast(it.toMutableMap()) }
+        return forked
+    }
+
+    /**
+     * Commits a balanced [fork]'s sibling counters back into this consumer, so identifiers
+     * after the committed speculative output continue exactly as if it had been rendered here.
+     */
+    fun adoptCountersFrom(fork: SummonTagConsumer<*>) {
+        check(fork.idStack.size == idStack.size) { "Forked tag consumer is not balanced" }
+        childCounters.last().apply {
+            clear()
+            putAll(fork.childCounters.last())
+        }
+    }
+
     override fun onTagAttributeChange(tag: Tag, attribute: String, value: String?) {
         try {
             downstream.onTagAttributeChange(tag, attribute, value)

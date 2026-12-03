@@ -1578,6 +1578,35 @@ actual open class PlatformRenderer actual constructor() {
         }
     }
 
+    /**
+     * Renders [content] in a transparent boundary element. If it throws, the children it placed
+     * are detached with their handlers released, and [fallback] renders in the same element.
+     */
+    internal fun renderBoundaryNode(
+        content: @Composable () -> Unit,
+        fallback: @Composable (Throwable) -> Unit
+    ) {
+        val boundaryModifier = Modifier()
+            .attribute(BOUNDARY_ATTRIBUTE, "true")
+            .style("display", "contents")
+        var boundaryId: String? = null
+        renderContainerDom(
+            "boundary",
+            "summon-boundary",
+            boundaryModifier,
+            setup = { boundaryId = DOMProvider.getNativeElementId(it) }
+        ) {
+            try {
+                content()
+            } catch (error: Throwable) {
+                if (error is CancellationException) throw error
+                boundaryId?.let { id -> wasmDetachChildren(id).forEach(::cleanupEventHandlersForElement) }
+                containerChildrenStack.lastOrNull()?.clear()
+                fallback(error)
+            }
+        }
+    }
+
     /** Renders span. */
     actual open fun renderSpan(modifier: Modifier, content: @Composable FlowContentCompat.() -> Unit) {
         renderContainerDom("span", "summon-span", modifier, elementTag = "span") {
