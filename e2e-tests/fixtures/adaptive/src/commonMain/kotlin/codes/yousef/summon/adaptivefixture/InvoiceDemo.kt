@@ -7,11 +7,7 @@ import codes.yousef.summon.adaptive.compiler.CompilerChain
 import codes.yousef.summon.adaptive.compiler.RemoteMacroCompiler
 import codes.yousef.summon.adaptive.compiler.defaultMacroCompilers
 import codes.yousef.summon.adaptive.engine.AdaptiveEngine
-import codes.yousef.summon.adaptive.model.ActionRegistry
 import codes.yousef.summon.adaptive.model.AdaptivePermissions
-import codes.yousef.summon.adaptive.model.ParamSpec
-import codes.yousef.summon.adaptive.model.ParamType
-import codes.yousef.summon.adaptive.model.adaptiveAction
 import codes.yousef.summon.adaptive.ui.AdaptiveActionBar
 import codes.yousef.summon.adaptive.ui.AdaptiveCommandBar
 import codes.yousef.summon.adaptive.ui.AdaptiveEnvironment
@@ -85,20 +81,15 @@ class InvoiceDemo(private val engineLabel: String) {
         activity.value = (listOf(entry) + activity.value).take(6)
     }
 
-    private val registry = ActionRegistry().apply {
-        registerAll(
-            adaptiveAction("filter.overdue", "Filter: Overdue", tags = setOf("filter")) { filter.value = "Overdue"; log("Filtered to overdue invoices") },
-            adaptiveAction("sort.highest", "Sort: Highest") { sort.value = "Highest amount"; log("Sorted by highest amount") },
-            adaptiveAction("export.csv", "Export CSV", requiredPermissions = setOf("invoices.export")) { log("Exported CSV") },
-            adaptiveAction(
-                "remind.overdue", "Send reminders",
-                description = "Email customers whose overdue invoices exceed an amount",
-                requiredPermissions = setOf("invoices.remind"),
-                parameters = listOf(ParamSpec("minAmount", ParamType.Decimal(min = 0.0)))
-            ) { log("Reminders sent for overdue invoices over $${it.double("minAmount")?.toLong()}") },
-            adaptiveAction("archive.paid", "Archive paid") { log("Archived paid invoices") },
-            adaptiveAction("print", "Print") { log("Sent to printer") }
-        )
+    private val registry = invoiceActionRegistry { invocation ->
+        when (invocation.actionId) {
+            "filter.overdue" -> { filter.value = "Overdue"; log("Filtered to overdue invoices") }
+            "sort.highest" -> { sort.value = "Highest amount"; log("Sorted by highest amount") }
+            "export.csv" -> log("Exported CSV")
+            "remind.overdue" -> log("Reminders sent for overdue invoices over $${invocation.double("minAmount")?.toLong()}")
+            "archive.paid" -> log("Archived paid invoices")
+            "print" -> log("Sent to printer")
+        }
     }
 
     private val engine = AdaptiveEngine(registry, AdaptiveScope("acme-ar", "dana"), BrowserAdaptivePersistence())

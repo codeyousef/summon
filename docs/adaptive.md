@@ -208,6 +208,9 @@ cd summon/e2e-tests/fixtures/adaptive && ../../../gradlew jsBrowserDevelopmentWe
 cd ../.. && ./run-adaptive-container.sh   # pinned Playwright image: Chromium, Firefox, WebKit
 ```
 
+`SUMMON_ADAPTIVE_BACKEND=jvm` serves the demo from a Ktor server that mounts the real
+`MacroCompilerService` (see `e2e-tests/README.md`).
+
 ## Security notes
 
 - All three permission uses (slot filtering, macro validation, catalog stripping) go through

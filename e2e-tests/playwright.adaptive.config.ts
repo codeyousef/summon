@@ -3,7 +3,18 @@ import path from 'node:path';
 
 const root = path.resolve(__dirname);
 const fixture = path.join(root, 'fixtures/adaptive');
-const server = path.join(fixture, 'adaptive_server.py');
+const stubServer = path.join(fixture, 'adaptive_server.py');
+const jvmServer = path.join(fixture, 'build/install/summon-adaptive-fixture-jvm/bin/summon-adaptive-fixture');
+
+/**
+ * SUMMON_ADAPTIVE_BACKEND=jvm serves the demo from the real JVM MacroCompilerService
+ * (requires `installJvmDist` and a JDK); the default stub server needs only Python, so it also
+ * runs in the pinned browser container.
+ */
+const serve = (port: number, directory: string) =>
+  process.env.SUMMON_ADAPTIVE_BACKEND === 'jvm'
+    ? `${jvmServer} ${port} ${directory}`
+    : `python3 ${stubServer} --port ${port} --directory ${directory}`;
 
 export default defineConfig({
   testDir: './tests',
@@ -16,12 +27,14 @@ export default defineConfig({
   use: { trace: 'retain-on-failure', viewport: { width: 1280, height: 900 }, locale: 'en-US' },
   webServer: [
     {
-      command: `python3 ${server} --port 4280 --directory ${fixture}/build/dist/js/developmentExecutable`,
+      command: serve(4280, `${fixture}/build/dist/js/developmentExecutable`),
+      timeout: 120_000,
       url: 'http://127.0.0.1:4280/',
       reuseExistingServer: false,
     },
     {
-      command: `python3 ${server} --port 4281 --directory ${fixture}/build/dist/wasmJs/developmentExecutable`,
+      command: serve(4281, `${fixture}/build/dist/wasmJs/developmentExecutable`),
+      timeout: 120_000,
       url: 'http://127.0.0.1:4281/',
       reuseExistingServer: false,
     },

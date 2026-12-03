@@ -146,3 +146,13 @@ Playwright container (JS and WASM on Chromium, Firefox, and WebKit; no network):
 (cd fixtures/adaptive && ../../../gradlew jsBrowserDevelopmentWebpack wasmJsBrowserDevelopmentWebpack)
 ./run-adaptive-container.sh
 ```
+
+To run the same suite against the real JVM `MacroCompilerService` (Ktor server in the fixture's
+`jvmMain`; only the language model is an offline stand-in), build `installJvmDist` and run
+Playwright locally:
+
+```bash
+(cd fixtures/adaptive && ../../../gradlew installJvmDist)
+SUMMON_ADAPTIVE_BACKEND=jvm npx playwright test --config=playwright.adaptive.config.ts \
+  --project=js-chromium --project=js-firefox --project=wasm-chromium --project=wasm-firefox
+```

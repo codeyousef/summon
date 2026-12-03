@@ -3,6 +3,14 @@ plugins {
 }
 repositories { mavenCentral() }
 kotlin {
+    jvm {
+        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+        binaries {
+            executable {
+                mainClass.set("codes.yousef.summon.adaptivefixture.DemoServerKt")
+            }
+        }
+    }
     js(IR) {
         browser {
             commonWebpackConfig {
@@ -26,6 +34,9 @@ kotlin {
         commonMain.dependencies {
             implementation("codes.yousef:summon:0.8.0")
             implementation("codes.yousef:summon-adaptive:0.8.0")
+        }
+        jvmMain.dependencies {
+            implementation("io.ktor:ktor-server-cio:3.3.3")
         }
         val webMain by creating {
             dependsOn(commonMain.get())
