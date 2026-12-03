@@ -15,6 +15,8 @@ seamlessly across JavaScript, WebAssembly (WASM), and JVM platforms.
 - [Accessibility Guide](accessibility-guide.md) - Build accessible applications
 - [Accessibility and SEO](accessibility-and-seo.md) - Build accessible and SEO-friendly applications
 - [Internationalization](i18n.md) - Add multi-language support with RTL layouts
+- [Application Architecture](application-architecture.md) - **NEW (v0.9.0)**: Queries, forms, middleware, suspense, snapshots, network
+- [Summon Adaptive](adaptive.md) - **NEW (v0.9.0)**: Adaptive toolbars and one-click shortcuts without runtime LLM calls
 
 ### WebAssembly (WASM)
 

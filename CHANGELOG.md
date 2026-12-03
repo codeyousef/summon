@@ -2,6 +2,46 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - 0.9.0
+
+### Added
+
+- **Query/mutation cache** - `QueryClient` caches by `QueryKey`, deduplicates concurrent
+  fetches, revalidates stale observed queries on focus, reconnect, and interval, evicts
+  unobserved entries, and exposes `QueryState` (`isLoading`/`isError`/`data`). Mutations
+  invalidate related queries by prefix. Server-fetched data hydrates through the `queries` slice.
+- **FormController** - Observable values, touched and dirty tracking, sync and async validation
+  (delegated to `FormValidationState`), guarded submission with loading and error state, and
+  hoisted `FormFieldState` for inputs.
+- **SSR middleware** - `SsrPipeline` runs ordered `SsrMiddleware` before rendering. Middleware can
+  redirect, respond early, change status, set validated headers and cookies, and inject typed
+  request attributes that composables read via `requestAttribute`. Ktor adapter:
+  `respondSummonPipeline`.
+- **Suspense and error boundaries** - `ErrorBoundary` and `Suspense` share one rollback primitive
+  per renderer: content that throws is discarded entirely (JVM speculative rendering with
+  continuous hydration ids, JS cache purge, WASM detach with handler release) and the fallback
+  renders in place. `SuspenseResource`, `rememberSuspenseResource`, and reset/retry are included.
+- **State snapshots** - `StateSnapshotRegistry` captures, restores, and merges registered state as
+  versioned `AppStateSnapshot`s. It supports partial slices, Lamport-ordered revisions, and
+  pluggable `ConflictResolver`s (`LastWriterWins`, `PreferLocal`, `PreferRemote`, custom merges).
+- **Pluggable network layer** - `NetworkAdapter` with ordered `NetworkInterceptor`s over Summon's
+  `HttpRequest`/`HttpResponse`, a default adapter on the bounded platform `HttpClient`, and
+  `MessageTransport` abstractions with a WebSocket factory.
+- **Public state slices** - `PublicStateSlices` namespaces the single public hydration payload.
+  `readHydratedPublicState` reads both server encodings.
+- **summon-adaptive module** - Opt-in adaptive UI: typed action registry, bounded per-tenant
+  behavior storage (IndexedDB with `localStorage` fallback), deterministic contextual scoring with
+  hysteresis and pinning, routine detection, validated macros, `AdaptiveActionBar`/`AdaptiveSlot`,
+  `RoutineSuggestion`, the single-line `AdaptiveCommandBar` (Cmd/Ctrl+K), zero-shift SSR
+  hydration, and an offline compiler chain (browser Prompt API → remote endpoint → deterministic).
+  The rate-limited, permission-stripping `MacroCompilerService` lets JVM servers plug in any
+  provider through environment variables.
+- `EpochClock`/`ManualEpochClock` and the scoped `ProvideCompositionLocal`.
+
+### Changed
+
+- The JS hydration client and the SSR renderers share the public-state element ids and decoder.
+
 ## [0.8.0] - 2026-10-08
 
 ### Added
