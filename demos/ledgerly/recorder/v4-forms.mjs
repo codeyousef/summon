@@ -1,0 +1,60 @@
+import { startServer, Recorder, SINGLE, endCard } from './lib.mjs';
+
+const server = await startServer();
+const rec = await new Recorder('04-form-controller', server.base).open();
+try {
+  await rec.title('Summon 0.9 · FormController', 'Forms that *feel finished*',
+    'Touched-only errors, async validation, dirty tracking and submit state, in one observable controller.');
+  await rec.startCapture();
+  await rec.wait(2400);
+  await rec.window('app', { ...SINGLE, src: '/app/invoices/new' });
+  const app = await rec.waitFrame('app', '[data-field="customer"]');
+  await rec.hideTitle();
+  const field = name => app.locator(`[data-field="${name}"]`);
+  await rec.caption('Touched state', 'No errors while you work. They appear when you leave a field');
+  await rec.click(field('customer'));
+  await rec.wait(500);
+  await rec.page.keyboard.press('Tab');
+  await rec.wait(1400);
+  await rec.click(field('customer'), { ms: 400 });
+  await rec.type('Kestrel Robotics');
+  await rec.wait(700);
+  await rec.caption('Validation', 'A touched field revalidates as you type');
+  await rec.click(field('email'));
+  await rec.type('sofia@kestrel');
+  await rec.page.keyboard.press('Tab');
+  await rec.wait(1300);
+  await rec.click(field('email'), { ms: 400 });
+  await rec.page.keyboard.press('End');
+  await rec.type('.io');
+  await rec.wait(900);
+  await rec.caption('Async validation', 'Server-side rules run on blur, and stale answers are ignored');
+  await rec.click(field('number'));
+  await rec.page.keyboard.press('Control+A');
+  await rec.type('INV-1042', 70);
+  await rec.page.keyboard.press('Tab');
+  await rec.wait(2000);
+  await rec.click(field('number'), { ms: 500 });
+  await rec.page.keyboard.press('Control+A');
+  await rec.type('INV-1051', 70);
+  await rec.page.keyboard.press('Tab');
+  await rec.wait(1700);
+  await rec.caption('Dirty tracking', 'Changes are compared with the initial values');
+  await rec.click(field('amount'), { ms: 500 });
+  await rec.type('8,950', 90);
+  await rec.wait(500);
+  await rec.moveTo(app.locator('.dirty'), 900);
+  await rec.wait(1500);
+  await rec.caption('Submit', 'submit() validates everything, blocks double submits and tracks isSubmitting');
+  await rec.click(app.locator('[data-submit]'), { ms: 900 });
+  await rec.wait(700);
+  await rec.click(app.locator('[data-submit]'), { ms: 200 });
+  await app.waitForSelector('.toast');
+  await rec.wait(1400);
+  await rec.caption('Reset', 'The form resets to a fresh baseline once the invoice is saved');
+  await rec.wait(2400);
+  await endCard(rec, '*FormController*');
+  console.log(await rec.stopAndEncode());
+} finally {
+  server.stop();
+}
