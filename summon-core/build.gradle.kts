@@ -1,5 +1,9 @@
 import java.security.MessageDigest
 import java.util.*
+import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
 
 val coverageGateRequested = gradle.startParameter.taskNames.any { requestedTask ->
     val name = requestedTask.substringAfterLast(':')
@@ -716,21 +720,24 @@ tasks.register("publishToCentralPortalManually") {
             val password = localProperties.getProperty("mavenCentralPassword")
             val authString = Base64.getEncoder().encodeToString("$username:$password".toByteArray())
 
-        val uploadResult = providers.exec {
+        val upload = providers.exec {
                 commandLine(
-                    "curl", "-v", "-X", "POST",
+                    "curl", "-sS", "-X", "POST",
                     "https://central.sonatype.com/api/v1/publisher/upload?publishingType=AUTOMATIC",
                     "-H", "Authorization: Basic $authString",
                     "-F", "bundle=@${zipFile.absolutePath}",
                     "--fail-with-body"
                 )
             isIgnoreExitValue = true
-        }.result.get()
+        }
+        val uploadResult = upload.result.get()
 
             if (uploadResult.exitValue == 0) {
-                println("✅ Successfully uploaded to Central Portal!")
-                println("🔗 Check status at: https://central.sonatype.com/publishing/deployments")
-                println("💡 The deployment will be validated and published automatically")
+                // The upload response body is the deployment id. An accepted upload can still be
+                // rejected later (validation, quota), so wait for the final state before succeeding.
+                val deploymentId = upload.standardOutput.asText.get().trim()
+                println("✅ Uploaded to Central Portal (deployment $deploymentId); waiting for validation and publishing...")
+                awaitCentralDeployment(deploymentId, authString)
             } else {
                 println("❌ Upload failed with exit code: ${uploadResult.exitValue}")
                 println("📂 ZIP bundle location: ${zipFile.absolutePath}")
@@ -1056,3 +1063,30 @@ tasks.register<Test>("slowTests") {
     jvmArgs("-Xmx2G", "-XX:+UseParallelGC")
 }
 
+/**
+ * Polls the Central Portal until [deploymentId] is PUBLISHED (returns) or FAILED (throws with the
+ * portal's errors). Gives up after 45 minutes, which is far longer than a normal publish takes.
+ */
+fun awaitCentralDeployment(deploymentId: String, authString: String) {
+    require(Regex("[0-9a-fA-F-]{36}").matches(deploymentId)) { "Unexpected Central Portal upload response: $deploymentId" }
+    val client = HttpClient.newHttpClient()
+    val request = HttpRequest.newBuilder(
+        URI("https://central.sonatype.com/api/v1/publisher/status?id=$deploymentId")
+    ).header("Authorization", "Basic $authString").POST(HttpRequest.BodyPublishers.noBody()).build()
+    val deadline = System.currentTimeMillis() + 45 * 60_000L
+    var lastState = "UNKNOWN"
+    while (System.currentTimeMillis() < deadline) {
+        val body = client.send(request, HttpResponse.BodyHandlers.ofString()).body()
+        lastState = Regex("\"deploymentState\"\\s*:\\s*\"(\\w+)\"").find(body)?.groupValues?.get(1) ?: lastState
+        when (lastState) {
+            "PUBLISHED" -> {
+                println("✅ Central Portal deployment $deploymentId is PUBLISHED")
+                return
+            }
+            "FAILED" -> throw GradleException("Central Portal rejected deployment $deploymentId: $body")
+        }
+        println("⏳ Central Portal deployment $deploymentId is $lastState")
+        Thread.sleep(20_000)
+    }
+    throw GradleException("Central Portal deployment $deploymentId did not publish within 45 minutes (last state $lastState)")
+}
