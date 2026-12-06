@@ -30,7 +30,7 @@ try {
   await rec.wait(1600);
   const greet = rec.frame('app').locator('h1');
   await rec.moveTo(greet, 900);
-  await rec.caption('requestAttribute', 'The member was resolved on the server and rendered into the page');
+  await rec.caption('SSR middleware', 'The server resolves the member from the session; no client-side auth state');
   await rec.wait(2600);
   const security = rec.frame('app').locator('.card').filter({ hasText: 'Security' });
   await rec.moveTo(security, 900);

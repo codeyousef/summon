@@ -12,6 +12,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function startServer(variant = 'js', port = 4300) {
   const dist = path.join(root, 'build', 'dist', variant);
+  // The stage page is part of the JS build; a WASM run serves it alongside as stage.js.
+  if (variant !== 'js') fs.copyFileSync(path.join(root, 'build', 'dist', 'js', 'ledgerly.js'), path.join(dist, 'stage.js'));
   const bin = path.join(root, 'build', 'install', 'ledgerly-showcase-jvm', 'bin', 'ledgerly-showcase');
   const proc = spawn(bin, [String(port), dist], { stdio: ['ignore', 'pipe', 'pipe'] });
   proc.stdout.on('data', d => process.env.DEBUG && process.stdout.write('[server] ' + d));

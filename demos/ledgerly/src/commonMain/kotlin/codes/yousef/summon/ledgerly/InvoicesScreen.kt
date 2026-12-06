@@ -65,7 +65,8 @@ class InvoicesScreen(private val engineLabel: String) {
         scope = AppScope
     )
 
-    fun start() {
+    init {
+        // Restore this user's behavior, pins and saved macros from browser storage.
         AppScope.launch { engine.restore() }
     }
 

@@ -131,9 +131,12 @@ fun main(args: Array<String>) {
                 if (member == null) call.respondText("""{"error":"Not signed in"}""", ContentType.Application.Json, HttpStatusCode.Unauthorized)
                 else call.json(LedgerJson.encodeToString(Member.serializer(), member))
             }
-            for (page in listOf("/", "/login", "/handoff", "/preview", "/stage", "/app", "/app/{...}")) {
-                get(page) { call.respondPage(pages) }
+            for (page in listOf("/", "/login", "/handoff", "/preview", "/app", "/app/{...}")) {
+                get(page) { call.respondPage(pages, "/ledgerly.js") }
             }
+            // The recording stage is part of the JS build; a WASM deployment ships it as stage.js.
+            val stageBundle = if (File(staticDir, "stage.js").exists()) "/stage.js" else "/ledgerly.js"
+            get("/stage") { call.respondPage(pages, stageBundle) }
             staticResources("/fonts", "fonts")
             staticFiles("/", staticDir)
         }
@@ -143,7 +146,7 @@ fun main(args: Array<String>) {
 private suspend fun ApplicationCall.json(body: String) = respondText(body, ContentType.Application.Json)
 
 /** Runs the SSR middleware, then server-renders the page shell with Summon: title, root element and client bundle. */
-private suspend fun ApplicationCall.respondPage(pipeline: SsrPipeline) {
+private suspend fun ApplicationCall.respondPage(pipeline: SsrPipeline, bundle: String) {
     val request = SsrRequest(
         method = "GET",
         path = request.path(),
@@ -159,7 +162,7 @@ private suspend fun ApplicationCall.respondPage(pipeline: SsrPipeline) {
     }
     respondSummon(title = member?.let { "Ledgerly · ${it.name}" } ?: "Ledgerly") {
         Div(modifier = attr("id", "root"))
-        ClientBundle("/ledgerly.js")
+        ClientBundle(bundle)
     }
 }
 
