@@ -53,6 +53,8 @@ jobs:
         working-directory: e2e-tests
       - name: Run JS and WASM in Chromium, Firefox and WebKit
         run: ./e2e-tests/run-private-suite-container.sh
+      - name: Check agent instruction files against the code
+        run: python3 scripts/check-agent-text.py
       - name: Verify public API snapshot
         run: >-
           ./gradlew --no-daemon --max-workers=1
