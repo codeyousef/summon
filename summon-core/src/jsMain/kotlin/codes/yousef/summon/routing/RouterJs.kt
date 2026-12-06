@@ -113,7 +113,7 @@ fun createBrowserRouter(
     notFoundComponent?.let { routerBuilder.setNotFound(it) }
 
     // Create router
-    val router = RouterJs(routerBuilder.routes, routerBuilder.notFoundPage, routerBuilder.guardFallbackPage)
+    val router = RouterJs(routerBuilder.routes, routerBuilder.notFoundPage, routerBuilder.guardFallbackPage, routerBuilder.acceptsQuery)
     setupRouterForBrowser(router)
     return router
 }
@@ -125,7 +125,7 @@ fun createBrowserRouter(init: RouterBuilder.() -> Unit): Router {
     val routerBuilder = RouterBuilderImpl()
     routerBuilder.apply(init)
 
-    val router = RouterJs(routerBuilder.routes, routerBuilder.notFoundPage, routerBuilder.guardFallbackPage)
+    val router = RouterJs(routerBuilder.routes, routerBuilder.notFoundPage, routerBuilder.guardFallbackPage, routerBuilder.acceptsQuery)
     setupRouterForBrowser(router)
     return router
 }
@@ -152,9 +152,9 @@ fun Router.navigateAndUpdateBrowser(path: String, pushState: Boolean = true) {
     navigate(path, pushState)
 }
 
-internal fun browserBootPath(initialPath: String): String {
+internal fun browserBootPath(initialPath: String, acceptsQuery: Boolean = false): String {
     val browserPath = window.location.pathname
-    return if (browserPath == "/" || !browserPath.startsWith('/')) initialPath else browserPath
+    return if (browserPath == "/" || !browserPath.startsWith('/')) initialPath else browserPath + if (acceptsQuery) window.location.search else ""
 }
 
 /**
@@ -179,6 +179,16 @@ class BrowserHistory {
         window.history.replaceState(null, "", path.encodedPath)
     }
 
+    /** Pushes [target] (path and query) onto the history stack. */
+    fun push(target: RouteTarget) {
+        window.history.pushState(null, "", target.encoded)
+    }
+
+    /** Replaces the current history entry with [target] (path and query). */
+    fun replace(target: RouteTarget) {
+        window.history.replaceState(null, "", target.encoded)
+    }
+
     /**
      * Returns current path.
      *
@@ -193,7 +203,8 @@ class BrowserHistory {
 internal class RouterJs(
     private val routes: List<RouteDefinition>,
     private val notFoundPage: @Composable (RouteParams) -> Unit,
-    private val guardFallback: @Composable (GuardResult) -> Unit
+    private val guardFallback: @Composable (GuardResult) -> Unit,
+    private val acceptsQuery: Boolean = false
 ) : Router, NavigationControl {
 
     private val history = BrowserHistory()
@@ -210,7 +221,7 @@ internal class RouterJs(
 
     @Composable
     override fun create(initialPath: String) {
-        val bootPath = browserBootPath(initialPath)
+        val bootPath = browserBootPath(initialPath, acceptsQuery)
         val currentRoute = rememberMutableStateOf(bootPath)
         renderedRoute = currentRoute
 
@@ -218,17 +229,17 @@ internal class RouterJs(
         DisposableEffect(Unit) {
             // Create a popstate event listener
             val listener: (dynamic) -> Unit = { _ ->
-                val target = InternalRoutePath.parse(window.location.pathname)
+                val target = locationTarget(window.location.pathname, window.location.search, acceptsQuery)
                 if (target == null) {
                     _currentPath = "/"
                     currentRoute.value = ""
-                } else if (interceptor?.beforeNavigate(_currentPath, target.encodedPath) == NavigationDecision.CANCEL) {
-                    pendingPath = target.encodedPath
+                } else if (interceptor?.beforeNavigate(_currentPath, target.encoded) == NavigationDecision.CANCEL) {
+                    pendingPath = target.encoded
                     pendingPushState = false
                     window.history.pushState(null, "", _currentPath)
                 } else {
-                    _currentPath = target.encodedPath
-                    currentRoute.value = target.encodedPath
+                    _currentPath = target.path.encodedPath
+                    currentRoute.value = target.encoded
                 }
             }
 
@@ -245,20 +256,20 @@ internal class RouterJs(
         }
 
         LaunchedEffect(currentRoute.value) {
-            _currentPath = InternalRoutePath.parse(currentRoute.value)?.encodedPath ?: "/"
+            _currentPath = RouteTarget.parse(currentRoute.value)?.path?.encodedPath ?: "/"
         }
 
         val matchResult = findMatchingRoute(currentRoute.value)
         if (matchResult != null) {
             val (route, params) = matchResult
-            when (val guardResult = route.evaluateGuards(RouteParams(params))) {
+            when (val guardResult = route.evaluateGuards(RouteParams(params, matchResult.query))) {
                 GuardResult.Allow -> RouteContentHandler(matchResult)
                 is GuardResult.Redirect -> {
-                    val redirect = InternalRoutePath.parse(guardResult.path)
+                    val redirect = navigationTargetOrNull(guardResult.path, acceptsQuery)
                     if (redirect == null) {
                         guardFallback(GuardResult.Deny)
                     } else {
-                        navigate(redirect.encodedPath, false)
+                        navigate(redirect.encoded, false)
                         guardFallback(GuardResult.Loading)
                     }
                 }
@@ -270,11 +281,9 @@ internal class RouterJs(
     }
 
     override fun navigate(path: String, pushState: Boolean) {
-        val safePath = requireNotNull(InternalRoutePath.parse(path)) {
-            "Router navigation accepts same-origin paths without query strings or fragments"
-        }
-        if (interceptor?.beforeNavigate(_currentPath, safePath.encodedPath) == NavigationDecision.CANCEL) {
-            pendingPath = safePath.encodedPath
+        val safePath = requireNavigationTarget(path, acceptsQuery)
+        if (interceptor?.beforeNavigate(_currentPath, safePath.encoded) == NavigationDecision.CANCEL) {
+            pendingPath = safePath.encoded
             pendingPushState = pushState
             return
         }
@@ -282,7 +291,7 @@ internal class RouterJs(
     }
 
     override fun continuePending() {
-        val safePath = pendingPath?.let(InternalRoutePath::parse) ?: return
+        val safePath = pendingPath?.let { navigationTargetOrNull(it, acceptsQuery) } ?: return
         val pushState = pendingPushState
         pendingPath = null
         performNavigation(safePath, pushState)
@@ -292,9 +301,9 @@ internal class RouterJs(
         pendingPath = null
     }
 
-    private fun performNavigation(path: InternalRoutePath, pushState: Boolean) {
-        _currentPath = path.encodedPath
-        renderedRoute?.value = path.encodedPath
+    private fun performNavigation(path: RouteTarget, pushState: Boolean) {
+        _currentPath = path.path.encodedPath
+        renderedRoute?.value = path.encoded
         if (pushState) history.push(path) else history.replace(path)
     }
 
@@ -302,10 +311,10 @@ internal class RouterJs(
      * Find the matching route for a given path.
      */
     private fun findMatchingRoute(path: String): RouteMatchResult? {
-        val internalPath = InternalRoutePath.parse(path) ?: return null
+        val target = RouteTarget.parse(path) ?: return null
         for (route in routes) {
-            val params = matchInternalRoute(route.path, internalPath)
-            if (params != null) return RouteMatchResult(route, params)
+            val params = matchInternalRoute(route.path, target.path)
+            if (params != null) return RouteMatchResult(route, params, target.query)
         }
         return null
     }
@@ -318,5 +327,5 @@ internal class RouterJs(
 actual fun createRouter(builder: RouterBuilder.() -> Unit): Router {
     val routerBuilder = RouterBuilderImpl()
     routerBuilder.apply(builder)
-    return RouterJs(routerBuilder.routes, routerBuilder.notFoundPage, routerBuilder.guardFallbackPage)
+    return RouterJs(routerBuilder.routes, routerBuilder.notFoundPage, routerBuilder.guardFallbackPage, routerBuilder.acceptsQuery)
 }

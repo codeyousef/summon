@@ -72,3 +72,5 @@ actual fun clearTimeout(id: Int) {
     }
 }
 
+
+actual fun monotonicTimeMillis(): Double = codes.yousef.summon.hydration.performanceNow()

@@ -2874,6 +2874,12 @@ public final class codes/yousef/summon/components/foundation/BasicTextKt {
 	public static synthetic fun BasicText$default (Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;Lcodes/yousef/summon/theme/Theme$TextStyle;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 }
 
+public final class codes/yousef/summon/components/foundation/DocumentKt {
+	public static final fun ClientBundle (Ljava/lang/String;)V
+	public static final fun DocumentAttributes (Ljava/util/Map;)V
+	public static final fun DocumentAttributes ([Lkotlin/Pair;)V
+}
+
 public final class codes/yousef/summon/components/foundation/EnhancedThemeConfig {
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;)V
@@ -3089,8 +3095,10 @@ public final class codes/yousef/summon/components/html/MediaElementsKt {
 	public static synthetic fun Figcaption$default (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public static final fun Figure (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun Figure$default (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
-	public static final fun Iframe (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;)V
+	public static final synthetic fun Iframe (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;)V
+	public static final fun Iframe (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;Ljava/lang/String;)V
 	public static synthetic fun Iframe$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
+	public static synthetic fun Iframe$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;Ljava/lang/String;ILjava/lang/Object;)V
 	public static final fun Meter (DDDLjava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun Meter$default (DDDLjava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public static final fun ObjectTag (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
@@ -4113,6 +4121,43 @@ public final class codes/yousef/summon/components/styles/AttributeMatch : java/l
 	public static fun values ()[Lcodes/yousef/summon/components/styles/AttributeMatch;
 }
 
+public final class codes/yousef/summon/components/styles/FontDisplay : java/lang/Enum {
+	public static final field Auto Lcodes/yousef/summon/components/styles/FontDisplay;
+	public static final field Block Lcodes/yousef/summon/components/styles/FontDisplay;
+	public static final field Fallback Lcodes/yousef/summon/components/styles/FontDisplay;
+	public static final field Optional Lcodes/yousef/summon/components/styles/FontDisplay;
+	public static final field Swap Lcodes/yousef/summon/components/styles/FontDisplay;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodes/yousef/summon/components/styles/FontDisplay;
+	public static fun values ()[Lcodes/yousef/summon/components/styles/FontDisplay;
+}
+
+public final class codes/yousef/summon/components/styles/FontFaceStyle : java/lang/Enum {
+	public static final field Italic Lcodes/yousef/summon/components/styles/FontFaceStyle;
+	public static final field Normal Lcodes/yousef/summon/components/styles/FontFaceStyle;
+	public static final field Oblique Lcodes/yousef/summon/components/styles/FontFaceStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodes/yousef/summon/components/styles/FontFaceStyle;
+	public static fun values ()[Lcodes/yousef/summon/components/styles/FontFaceStyle;
+}
+
+public final class codes/yousef/summon/components/styles/FontFormat : java/lang/Enum {
+	public static final field OpenType Lcodes/yousef/summon/components/styles/FontFormat;
+	public static final field TrueType Lcodes/yousef/summon/components/styles/FontFormat;
+	public static final field Woff Lcodes/yousef/summon/components/styles/FontFormat;
+	public static final field Woff2 Lcodes/yousef/summon/components/styles/FontFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodes/yousef/summon/components/styles/FontFormat;
+	public static fun values ()[Lcodes/yousef/summon/components/styles/FontFormat;
+}
+
+public final class codes/yousef/summon/components/styles/FontSource {
+	public fun <init> (Ljava/lang/String;Lcodes/yousef/summon/components/styles/FontFormat;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcodes/yousef/summon/components/styles/FontFormat;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFormat ()Lcodes/yousef/summon/components/styles/FontFormat;
+	public final fun getUrl ()Ljava/lang/String;
+}
+
 public final class codes/yousef/summon/components/styles/GlobalStyleKt {
 	public static final fun CssVariables (Ljava/util/Map;Lcodes/yousef/summon/modifier/Modifier;)V
 	public static synthetic fun CssVariables$default (Ljava/util/Map;Lcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
@@ -4404,6 +4449,8 @@ public final class codes/yousef/summon/components/styles/TypedStyleSheetKt {
 }
 
 public final class codes/yousef/summon/components/styles/TypedStyleSheetScope {
+	public final fun fontFace (Ljava/lang/String;[Lcodes/yousef/summon/components/styles/FontSource;Lkotlin/ranges/IntRange;Lcodes/yousef/summon/components/styles/FontFaceStyle;Lcodes/yousef/summon/components/styles/FontDisplay;Ljava/lang/String;)V
+	public static synthetic fun fontFace$default (Lcodes/yousef/summon/components/styles/TypedStyleSheetScope;Ljava/lang/String;[Lcodes/yousef/summon/components/styles/FontSource;Lkotlin/ranges/IntRange;Lcodes/yousef/summon/components/styles/FontFaceStyle;Lcodes/yousef/summon/components/styles/FontDisplay;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun keyframes-Cp4UYnY (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public final fun media (Lcodes/yousef/summon/modifier/MediaQuery;Lkotlin/jvm/functions/Function1;)V
 	public final fun rule (Lcodes/yousef/summon/components/styles/StyleSelector;Lcodes/yousef/summon/modifier/Modifier;Lcodes/yousef/summon/components/styles/StyleRulePriority;)V
@@ -6323,6 +6370,7 @@ public final class codes/yousef/summon/effects/StorageUtils {
 public final class codes/yousef/summon/effects/TimeKt {
 	public static final fun clearTimeout (I)V
 	public static final fun currentTimeMillis ()J
+	public static final fun monotonicTimeMillis ()D
 	public static final fun setTimeout (ILkotlin/jvm/functions/Function0;)I
 }
 
@@ -6599,6 +6647,7 @@ public final class codes/yousef/summon/events/DataTransfer {
 	public final fun clearData (Ljava/lang/String;)V
 	public static synthetic fun clearData$default (Lcodes/yousef/summon/events/DataTransfer;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun getData (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getTypes ()Ljava/util/Set;
 	public final fun setData (Ljava/lang/String;Ljava/lang/String;)V
 }
 
@@ -9910,6 +9959,7 @@ public final class codes/yousef/summon/routing/InternalRoutePath$Companion {
 public final class codes/yousef/summon/routing/JvmRouter : codes/yousef/summon/routing/NavigationControl, codes/yousef/summon/routing/Router {
 	public fun <init> (Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
 	public synthetic fun <init> (Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Z)V
 	public fun cancelPending ()V
 	public fun continuePending ()V
 	public fun create (Ljava/lang/String;)V
@@ -10025,6 +10075,29 @@ public final class codes/yousef/summon/routing/Pages {
 	public final fun registerNotFound (Lkotlin/jvm/functions/Function1;)V
 }
 
+public final class codes/yousef/summon/routing/QueryParameters {
+	public static final field Companion Lcodes/yousef/summon/routing/QueryParameters$Companion;
+	public static final field MAX_PARAMETERS I
+	public static final field MAX_QUERY_BYTES I
+	public synthetic fun <init> (Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun all (Ljava/lang/String;)Ljava/util/List;
+	public final fun asMap ()Ljava/util/Map;
+	public final fun encode ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getNames ()Ljava/util/Set;
+	public final fun getOrDefault (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/routing/QueryParameters$Companion {
+	public final fun getEmpty ()Lcodes/yousef/summon/routing/QueryParameters;
+	public final fun of ([Lkotlin/Pair;)Lcodes/yousef/summon/routing/QueryParameters;
+	public final fun parse (Ljava/lang/String;)Lcodes/yousef/summon/routing/QueryParameters;
+}
+
 public final class codes/yousef/summon/routing/RedirectKt {
 	public static final fun Redirect (Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;)V
 	public static synthetic fun Redirect$default (Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
@@ -10082,12 +10155,14 @@ public abstract interface class codes/yousef/summon/routing/RouteGuard {
 
 public final class codes/yousef/summon/routing/RouteMatchResult {
 	public fun <init> (Lcodes/yousef/summon/routing/RouteDefinition;Ljava/util/Map;)V
+	public fun <init> (Lcodes/yousef/summon/routing/RouteDefinition;Ljava/util/Map;Lcodes/yousef/summon/routing/QueryParameters;)V
 	public final fun component1 ()Lcodes/yousef/summon/routing/RouteDefinition;
 	public final fun component2 ()Ljava/util/Map;
 	public final fun copy (Lcodes/yousef/summon/routing/RouteDefinition;Ljava/util/Map;)Lcodes/yousef/summon/routing/RouteMatchResult;
 	public static synthetic fun copy$default (Lcodes/yousef/summon/routing/RouteMatchResult;Lcodes/yousef/summon/routing/RouteDefinition;Ljava/util/Map;ILjava/lang/Object;)Lcodes/yousef/summon/routing/RouteMatchResult;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getParams ()Ljava/util/Map;
+	public final fun getQuery ()Lcodes/yousef/summon/routing/QueryParameters;
 	public final fun getRoute ()Lcodes/yousef/summon/routing/RouteDefinition;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -10096,6 +10171,7 @@ public final class codes/yousef/summon/routing/RouteMatchResult {
 public final class codes/yousef/summon/routing/RouteParams {
 	public static final field Companion Lcodes/yousef/summon/routing/RouteParams$Companion;
 	public fun <init> (Ljava/util/Map;)V
+	public fun <init> (Ljava/util/Map;Lcodes/yousef/summon/routing/QueryParameters;)V
 	public final fun asMap ()Ljava/util/Map;
 	public final fun component1 ()Ljava/util/Map;
 	public final fun copy (Ljava/util/Map;)Lcodes/yousef/summon/routing/RouteParams;
@@ -10109,6 +10185,7 @@ public final class codes/yousef/summon/routing/RouteParams {
 	public final fun getLong (Ljava/lang/String;)Ljava/lang/Long;
 	public final fun getOrDefault (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 	public final fun getParams ()Ljava/util/Map;
+	public final fun getQuery ()Lcodes/yousef/summon/routing/QueryParameters;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -10125,6 +10202,22 @@ public final class codes/yousef/summon/routing/RouteState {
 	public final fun update (Ljava/lang/Object;)V
 }
 
+public final class codes/yousef/summon/routing/RouteTarget {
+	public static final field Companion Lcodes/yousef/summon/routing/RouteTarget$Companion;
+	public synthetic fun <init> (Lcodes/yousef/summon/routing/InternalRoutePath;Lcodes/yousef/summon/routing/QueryParameters;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEncoded ()Ljava/lang/String;
+	public final fun getPath ()Lcodes/yousef/summon/routing/InternalRoutePath;
+	public final fun getQuery ()Lcodes/yousef/summon/routing/QueryParameters;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codes/yousef/summon/routing/RouteTarget$Companion {
+	public final fun fromLocation (Ljava/lang/String;Ljava/lang/String;)Lcodes/yousef/summon/routing/RouteTarget;
+	public final fun parse (Ljava/lang/String;)Lcodes/yousef/summon/routing/RouteTarget;
+}
+
 public abstract interface class codes/yousef/summon/routing/Router {
 	public abstract fun create (Ljava/lang/String;)V
 	public abstract fun getCurrentPath ()Ljava/lang/String;
@@ -10137,10 +10230,15 @@ public final class codes/yousef/summon/routing/Router$DefaultImpls {
 }
 
 public abstract interface class codes/yousef/summon/routing/RouterBuilder {
+	public fun acceptQueryParameters ()V
 	public abstract fun guardedRoute (Ljava/lang/String;[Lcodes/yousef/summon/routing/RouteGuard;Lkotlin/jvm/functions/Function1;)V
 	public abstract fun route (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public abstract fun setGuardFallback (Lkotlin/jvm/functions/Function1;)V
 	public abstract fun setNotFound (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class codes/yousef/summon/routing/RouterBuilder$DefaultImpls {
+	public static fun acceptQueryParameters (Lcodes/yousef/summon/routing/RouterBuilder;)V
 }
 
 public final class codes/yousef/summon/routing/RouterConfig {
@@ -10619,6 +10717,7 @@ public class codes/yousef/summon/runtime/PlatformRenderer {
 	public fun renderCheckbox (ZLkotlin/jvm/functions/Function1;ZLcodes/yousef/summon/modifier/Modifier;)V
 	public fun renderCheckbox (ZLkotlin/jvm/functions/Function1;ZLjava/lang/String;Lcodes/yousef/summon/modifier/Modifier;)V
 	public fun renderCircularProgressIndicator (Ljava/lang/Float;Lcodes/yousef/summon/modifier/Modifier;Lcodes/yousef/summon/components/feedback/ProgressType;)V
+	public fun renderClientBundle (Ljava/lang/String;)V
 	public fun renderCodeEditor (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;ZLcodes/yousef/summon/modifier/Modifier;)V
 	public static synthetic fun renderCodeEditor$default (Lcodes/yousef/summon/runtime/PlatformRenderer;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;ZLcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
 	public fun renderColumn (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
@@ -10634,6 +10733,7 @@ public class codes/yousef/summon/runtime/PlatformRenderer {
 	public static synthetic fun renderDatePicker$default (Lcodes/yousef/summon/runtime/PlatformRenderer;Lkotlinx/datetime/LocalDate;Lkotlin/jvm/functions/Function1;ZLkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;Lcodes/yousef/summon/modifier/Modifier;ILjava/lang/Object;)V
 	public fun renderDiv (Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function1;)V
 	public fun renderDivider (Lcodes/yousef/summon/modifier/Modifier;)V
+	public fun renderDocumentAttributes (Ljava/util/Map;)V
 	public fun renderDropdownMenu (ZLkotlin/jvm/functions/Function0;Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function0;)V
 	public fun renderEnhancedLink (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;Ljava/lang/String;)V
 	public fun renderEnhancedLink (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcodes/yousef/summon/modifier/Modifier;Lkotlin/jvm/functions/Function0;)V

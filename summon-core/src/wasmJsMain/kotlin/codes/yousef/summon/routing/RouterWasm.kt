@@ -65,15 +65,16 @@ actual interface Router {
     actual val currentPath: String
 }
 
-private fun browserBootPath(initialPath: String): String {
+private fun browserBootPath(initialPath: String, acceptsQuery: Boolean = false): String {
     val browserPath = window.location.pathname
-    return if (browserPath == "/" || !browserPath.startsWith('/')) initialPath else browserPath
+    return if (browserPath == "/" || !browserPath.startsWith('/')) initialPath else browserPath + if (acceptsQuery) window.location.search else ""
 }
 
 /**
  * WASM implementation of the FileBasedRouter.
  */
 actual class FileBasedRouter actual constructor() : Router, NavigationControl {
+    private val acceptsQuery = false
     private val registry = DefaultPageRegistry()
     private var _currentPath = window.location.pathname
     private var renderedRoute: SummonMutableState<String>? = null
@@ -105,11 +106,9 @@ actual class FileBasedRouter actual constructor() : Router, NavigationControl {
      * @param pushState The push state value.
      */
     actual override fun navigate(path: String, pushState: Boolean) {
-        val safePath = requireNotNull(InternalRoutePath.parse(path)) {
-            "Router navigation accepts same-origin paths without query strings or fragments"
-        }
-        if (interceptor?.beforeNavigate(_currentPath, safePath.encodedPath) == NavigationDecision.CANCEL) {
-            pendingPath = safePath.encodedPath
+        val safePath = requireNavigationTarget(path, acceptsQuery)
+        if (interceptor?.beforeNavigate(_currentPath, safePath.encoded) == NavigationDecision.CANCEL) {
+            pendingPath = safePath.encoded
             pendingPushState = pushState
             return
         }
@@ -118,7 +117,7 @@ actual class FileBasedRouter actual constructor() : Router, NavigationControl {
 
     /** Executes the continue pending operation. */
     override fun continuePending() {
-        val safePath = pendingPath?.let(InternalRoutePath::parse) ?: return
+        val safePath = pendingPath?.let { navigationTargetOrNull(it, acceptsQuery) } ?: return
         val pushState = pendingPushState
         pendingPath = null
         performNavigation(safePath, pushState)
@@ -129,21 +128,21 @@ actual class FileBasedRouter actual constructor() : Router, NavigationControl {
         pendingPath = null
     }
 
-    private fun performNavigation(path: InternalRoutePath, pushState: Boolean) {
-        _currentPath = path.encodedPath
-        renderedRoute?.value = path.encodedPath
+    private fun performNavigation(path: RouteTarget, pushState: Boolean) {
+        _currentPath = path.path.encodedPath
+        renderedRoute?.value = path.encoded
         if (pushState) {
-            window.history.pushState(null, "", path.encodedPath)
+            window.history.pushState(null, "", path.encoded)
         } else {
-            window.history.replaceState(null, "", path.encodedPath)
+            window.history.replaceState(null, "", path.encoded)
         }
     }
 
     private fun findMatchingRoute(path: String): RouteMatchResult? {
-        val internalPath = InternalRoutePath.parse(path) ?: return null
+        val target = RouteTarget.parse(path) ?: return null
         for ((routePath, pageFactory) in registry.getPages()) {
-            val params = matchInternalRoute(routePath, internalPath)
-            if (params != null) return RouteMatchResult(RouteDefinition(routePath, pageFactory), params)
+            val params = matchInternalRoute(routePath, target.path)
+            if (params != null) return RouteMatchResult(RouteDefinition(routePath, pageFactory), params, target.query)
         }
         return null
     }
@@ -155,22 +154,22 @@ actual class FileBasedRouter actual constructor() : Router, NavigationControl {
      */
     @Composable
     actual override fun create(initialPath: String) {
-        val bootPath = browserBootPath(initialPath)
+        val bootPath = browserBootPath(initialPath, acceptsQuery)
         val currentRoute = rememberMutableStateOf(bootPath)
         renderedRoute = currentRoute
         DisposableEffect(Unit) {
             val listener: (org.w3c.dom.events.Event) -> Unit = {
-                val target = InternalRoutePath.parse(window.location.pathname)
+                val target = locationTarget(window.location.pathname, window.location.search, acceptsQuery)
                 if (target == null) {
                     _currentPath = "/"
                     currentRoute.value = ""
-                } else if (interceptor?.beforeNavigate(_currentPath, target.encodedPath) == NavigationDecision.CANCEL) {
-                    pendingPath = target.encodedPath
+                } else if (interceptor?.beforeNavigate(_currentPath, target.encoded) == NavigationDecision.CANCEL) {
+                    pendingPath = target.encoded
                     pendingPushState = false
                     window.history.pushState(null, "", _currentPath)
                 } else {
-                    _currentPath = target.encodedPath
-                    currentRoute.value = target.encodedPath
+                    _currentPath = target.path.encodedPath
+                    currentRoute.value = target.encoded
                 }
             }
             window.addEventListener("popstate", listener)
@@ -180,7 +179,7 @@ actual class FileBasedRouter actual constructor() : Router, NavigationControl {
             }
         }
         LaunchedEffect(currentRoute.value) {
-            _currentPath = InternalRoutePath.parse(currentRoute.value)?.encodedPath ?: "/"
+            _currentPath = RouteTarget.parse(currentRoute.value)?.path?.encodedPath ?: "/"
         }
         val route = findMatchingRoute(currentRoute.value)
         if (route == null) {
@@ -215,7 +214,7 @@ actual fun createFileBasedServerRouter(path: String): Router {
 actual fun createRouter(builder: RouterBuilder.() -> Unit): Router {
     val routerBuilder = RouterBuilderImpl()
     routerBuilder.apply(builder)
-    return WasmDSLRouter(routerBuilder.routes, routerBuilder.notFoundPage, routerBuilder.guardFallbackPage)
+    return WasmDSLRouter(routerBuilder.routes, routerBuilder.notFoundPage, routerBuilder.guardFallbackPage, routerBuilder.acceptsQuery)
 }
 
 /**
@@ -224,7 +223,8 @@ actual fun createRouter(builder: RouterBuilder.() -> Unit): Router {
 internal class WasmDSLRouter(
     private val routes: List<RouteDefinition>,
     private val notFoundPage: @Composable (RouteParams) -> Unit,
-    private val guardFallback: @Composable (GuardResult) -> Unit
+    private val guardFallback: @Composable (GuardResult) -> Unit,
+    private val acceptsQuery: Boolean = false
 ) : Router, NavigationControl {
 
     private var _currentPath = window.location.pathname
@@ -238,11 +238,9 @@ internal class WasmDSLRouter(
         get() = _currentPath
 
     override fun navigate(path: String, pushState: Boolean) {
-        val safePath = requireNotNull(InternalRoutePath.parse(path)) {
-            "Router navigation accepts same-origin paths without query strings or fragments"
-        }
-        if (interceptor?.beforeNavigate(_currentPath, safePath.encodedPath) == NavigationDecision.CANCEL) {
-            pendingPath = safePath.encodedPath
+        val safePath = requireNavigationTarget(path, acceptsQuery)
+        if (interceptor?.beforeNavigate(_currentPath, safePath.encoded) == NavigationDecision.CANCEL) {
+            pendingPath = safePath.encoded
             pendingPushState = pushState
             return
         }
@@ -250,7 +248,7 @@ internal class WasmDSLRouter(
     }
 
     override fun continuePending() {
-        val safePath = pendingPath?.let(InternalRoutePath::parse) ?: return
+        val safePath = pendingPath?.let { navigationTargetOrNull(it, acceptsQuery) } ?: return
         val pushState = pendingPushState
         pendingPath = null
         performNavigation(safePath, pushState)
@@ -260,35 +258,35 @@ internal class WasmDSLRouter(
         pendingPath = null
     }
 
-    private fun performNavigation(path: InternalRoutePath, pushState: Boolean) {
-        _currentPath = path.encodedPath
-        renderedRoute?.value = path.encodedPath
+    private fun performNavigation(path: RouteTarget, pushState: Boolean) {
+        _currentPath = path.path.encodedPath
+        renderedRoute?.value = path.encoded
         if (pushState) {
-            window.history.pushState(null, "", path.encodedPath)
+            window.history.pushState(null, "", path.encoded)
         } else {
-            window.history.replaceState(null, "", path.encodedPath)
+            window.history.replaceState(null, "", path.encoded)
         }
     }
 
     @Composable
     override fun create(initialPath: String) {
-        val bootPath = browserBootPath(initialPath)
+        val bootPath = browserBootPath(initialPath, acceptsQuery)
         val currentRoute = rememberMutableStateOf(bootPath)
         renderedRoute = currentRoute
 
         DisposableEffect(Unit) {
             val listener: (org.w3c.dom.events.Event) -> Unit = {
-                val target = InternalRoutePath.parse(window.location.pathname)
+                val target = locationTarget(window.location.pathname, window.location.search, acceptsQuery)
                 if (target == null) {
                     _currentPath = "/"
                     currentRoute.value = ""
-                } else if (interceptor?.beforeNavigate(_currentPath, target.encodedPath) == NavigationDecision.CANCEL) {
-                    pendingPath = target.encodedPath
+                } else if (interceptor?.beforeNavigate(_currentPath, target.encoded) == NavigationDecision.CANCEL) {
+                    pendingPath = target.encoded
                     pendingPushState = false
                     window.history.pushState(null, "", _currentPath)
                 } else {
-                    _currentPath = target.encodedPath
-                    currentRoute.value = target.encodedPath
+                    _currentPath = target.path.encodedPath
+                    currentRoute.value = target.encoded
                 }
             }
             window.addEventListener("popstate", listener)
@@ -299,20 +297,20 @@ internal class WasmDSLRouter(
         }
 
         LaunchedEffect(currentRoute.value) {
-            _currentPath = InternalRoutePath.parse(currentRoute.value)?.encodedPath ?: "/"
+            _currentPath = RouteTarget.parse(currentRoute.value)?.path?.encodedPath ?: "/"
         }
         val matchResult = findMatchingRoute(currentRoute.value)
         if (matchResult == null) {
             notFoundPage(RouteParams(emptyMap()))
             return
         }
-        val params = RouteParams(matchResult.params)
+        val params = RouteParams(matchResult.params, matchResult.query)
         when (val guardResult = matchResult.route.evaluateGuards(params)) {
             GuardResult.Allow -> RouteContentHandler(matchResult)
             is GuardResult.Redirect -> {
-                val redirect = InternalRoutePath.parse(guardResult.path)
+                val redirect = navigationTargetOrNull(guardResult.path, acceptsQuery)
                 if (redirect == null) guardFallback(GuardResult.Deny) else {
-                    navigate(redirect.encodedPath, false)
+                    navigate(redirect.encoded, false)
                     guardFallback(GuardResult.Loading)
                 }
             }
@@ -321,10 +319,10 @@ internal class WasmDSLRouter(
     }
 
     private fun findMatchingRoute(path: String): RouteMatchResult? {
-        val internalPath = InternalRoutePath.parse(path) ?: return null
+        val target = RouteTarget.parse(path) ?: return null
         for (route in routes) {
-            val params = matchInternalRoute(route.path, internalPath)
-            if (params != null) return RouteMatchResult(route, params)
+            val params = matchInternalRoute(route.path, target.path)
+            if (params != null) return RouteMatchResult(route, params, target.query)
         }
         return null
     }

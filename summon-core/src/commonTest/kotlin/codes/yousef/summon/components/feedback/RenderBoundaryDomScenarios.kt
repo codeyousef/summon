@@ -6,6 +6,9 @@ import codes.yousef.summon.mountComposableRoot
 import codes.yousef.summon.runtime.ImmediateScheduler
 import codes.yousef.summon.runtime.remember
 import codes.yousef.summon.state.mutableStateOf
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlin.test.assertEquals
 
 /**
@@ -79,6 +82,26 @@ internal object RenderBoundaryDomScenarios {
         }
         try {
             assertEquals("Acme Corp", rootText())
+        } finally {
+            mounted.dispose()
+        }
+    }
+
+    fun refreshResuspendsWithoutOtherRecomposition(rootId: String, rootText: () -> String) {
+        val loads = ArrayDeque(listOf(CompletableDeferred<String>(), CompletableDeferred<String>()))
+        val pending = loads.toList()
+        val resource = SuspenseResource.load(CoroutineScope(Dispatchers.Unconfined)) { loads.removeFirst().await() }
+        val mounted = mountComposableRoot(rootId, ImmediateScheduler()) {
+            Suspense(fallback = { Text("loading") }) { Text(resource.read()) }
+        }
+        try {
+            assertEquals("loading", rootText())
+            pending[0].complete("v1")
+            assertEquals("v1", rootText())
+            resource.refresh()
+            assertEquals("loading", rootText(), "refresh() alone must re-suspend the boundary")
+            pending[1].complete("v2")
+            assertEquals("v2", rootText())
         } finally {
             mounted.dispose()
         }

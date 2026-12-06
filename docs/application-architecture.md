@@ -171,6 +171,8 @@ ErrorBoundary(
   once it has failed, which the nearest `ErrorBoundary` catches. Suspension passes through error
   boundaries; real errors pass through `Suspense`.
 - `reset` (or a hoisted `ErrorBoundaryState.reset()`) clears the error and retries.
+- `SuspenseResource.refresh()` reloads the resource; its readers recompose and the nearest
+  `Suspense` shows the fallback again until the new value arrives.
 - During SSR, unresolved resources render the fallback. Resolve data first and use
   `SuspenseResource.ready(value)` to server-render the content.
 

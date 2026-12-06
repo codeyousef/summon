@@ -36,6 +36,9 @@ class SuspenseResource<T> internal constructor(
     private var outcome: Outcome<T> = initial
     private val settledListeners = mutableListOf<() -> Unit>()
 
+    // Read by read() and bumped by refresh(), so readers recompose (and re-suspend) on refresh.
+    private val generation = mutableStateOf(0)
+
     /** True once the value or a failure is available. */
     val isSettled: Boolean get() = outcome is Outcome.Ready || outcome is Outcome.Failed
 
@@ -43,7 +46,12 @@ class SuspenseResource<T> internal constructor(
      * Returns the loaded value, throws the load failure, or suspends the enclosing [Suspense]
      * while loading.
      */
-    fun read(): T = when (val current = outcome) {
+    fun read(): T {
+        generation.value
+        return readOutcome()
+    }
+
+    private fun readOutcome(): T = when (val current = outcome) {
         is Outcome.Ready -> current.value
         is Outcome.Failed -> throw current.error
         is Outcome.Loading -> throw SuspendedRender(this)
@@ -53,11 +61,15 @@ class SuspenseResource<T> internal constructor(
         }
     }
 
-    /** Discards the current outcome and loads again on the next [read]. */
+    /**
+     * Discards the current outcome and loads again. Composables that read this resource recompose,
+     * so the enclosing [Suspense] shows its fallback until the new value arrives.
+     */
     fun refresh() {
         if (loader == null) return
         (outcome as? Outcome.Loading)?.job?.cancel()
         outcome = Outcome.Idle
+        generation.value += 1
     }
 
     /** Runs [listener] once the resource settles (immediately if it already has). */

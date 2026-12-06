@@ -70,6 +70,7 @@ fun Figcaption(
  * @param loading Optional lazy loading: "lazy" or "eager"
  * @param referrerpolicy Optional referrer policy
  * @param modifier Styling and attributes to apply
+ * @param name Optional browsing-context name, so links and `window.open` can target this frame
  */
 @Composable
 fun Iframe(
@@ -81,12 +82,14 @@ fun Iframe(
     allow: String? = null,
     loading: String? = null,
     referrerpolicy: String? = null,
-    modifier: Modifier = Modifier()
+    modifier: Modifier = Modifier(),
+    name: String? = null
 ) {
     val renderer = LocalPlatformRenderer.current
     var finalModifier = modifier
         .attribute("src", src)
         .attribute("title", title)
+    if (name != null) finalModifier = finalModifier.attribute("name", name)
     if (width != null) finalModifier = finalModifier.attribute("width", width)
     if (height != null) finalModifier = finalModifier.attribute("height", height)
     if (sandbox != null) finalModifier = finalModifier.attribute("sandbox", sandbox)
@@ -95,6 +98,21 @@ fun Iframe(
     if (referrerpolicy != null) finalModifier = finalModifier.attribute("referrerpolicy", referrerpolicy)
     renderer.renderHtmlTag("iframe", finalModifier) {}
 }
+
+/** Binary-compatible pre-0.9.1.0 signature of [Iframe]. */
+@Deprecated("Kept for binary compatibility", level = DeprecationLevel.HIDDEN)
+@Composable
+fun Iframe(
+    src: String,
+    title: String,
+    width: String? = null,
+    height: String? = null,
+    sandbox: String? = null,
+    allow: String? = null,
+    loading: String? = null,
+    referrerpolicy: String? = null,
+    modifier: Modifier = Modifier()
+) = Iframe(src, title, width, height, sandbox, allow, loading, referrerpolicy, modifier, name = null)
 
 /**
  * Renders an HTML `<embed>` element - external content.

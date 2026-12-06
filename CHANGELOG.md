@@ -2,6 +2,58 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.1.0] - 2026-12-06
+
+### Added
+
+- **Router query parameters** - Opt in with `acceptQueryParameters()` in `createRouter { }` (the
+  default keeps the 0.8.0 private-route contract of rejecting query strings). Opted-in path routers
+  (JS, WASM, JVM) accept `"/path?x=1"` in `navigate`,
+  carry the query through browser history, `popstate`, the first render, and guards, and expose it
+  decoded as `RouteParams.query` (`QueryParameters`: `get`, `all`, `names`, `asMap`, `encode`).
+  Queries are bounded (2 KiB, 64 pairs) and invalid UTF-8 or decoded control characters are
+  rejected; fragments are still refused. `RouteTarget.parse` validates a target without navigating.
+- **Web fonts in `TypedStyleSheet`** - `fontFace(family, sources…, weight, style, display,
+  unicodeRange)` declares `@font-face` rules from validated, typed inputs (`FontSource`,
+  `FontFormat`, `FontDisplay`, `FontFaceStyle`).
+- **`DocumentAttributes`** - Sets attributes on `<html>` from a composable (for example
+  `data-theme`). Server renderers write them into every document builder and integration; browsers
+  apply them live and remove them when the composable leaves. `on*` attributes are rejected.
+- **`ClientBundle`** - Makes hydrated documents load your own root-relative client bundle instead
+  of Summon's bootloader and hydration preload, through every document builder and integration.
+- **`monotonicTimeMillis()`** - A common, high-resolution monotonic clock for measuring durations
+  (`performance.now()` in browsers, `System.nanoTime()` on the JVM).
+- **`Iframe(name = …)`** - Names the frame's browsing context so links and `window.open` can
+  target it.
+
+### Fixed
+
+- **Recomposition no longer rewrites unchanged attributes** - The JS and WASM renderers wrote every
+  attribute on every recomposition. Writing an unchanged `src` reloads an `<iframe>` (and restarts
+  media), so any state change near an `Iframe` navigated it back to its initial URL. Unchanged
+  values are now left alone.
+- **`RouteParams.current` returns the matched route's parameters** - `LocalRouteParams` was never
+  provided, so `RouteParams.current` was always empty. Route content now provides it (path
+  parameters and the new query).
+
+- **`SuspenseResource.refresh()` re-suspends its readers** - `refresh()` discarded the loaded
+  value but nothing recomposed, so a "Refresh" button did nothing until something unrelated
+  triggered a recomposition. Composables that read the resource now recompose immediately, and the
+  enclosing `Suspense` shows its fallback until the new value arrives (JS and WASM; JVM SSR is
+  unchanged).
+- **Typed event handlers fire in the browser** - Handlers that receive event data
+  (`onDragStart`/`onDragEnd`/`onDragOver`/`onDrop` with `DragEvent`, `onContextMenu` with
+  `PointerEvent`, and `Modifier.gestures`) were stored but never attached by the JS and WASM
+  renderers. Both renderers now attach them, fill in coordinates, buttons, modifier keys, pressure
+  and pointer type, and copy the native `DataTransfer` in (and back out for `dragstart`). A typed
+  `dragover`/`dragenter` handler cancels the browser default so `drop` fires, and `drop` is
+  cancelled so the browser doesn't open the dropped data. A zero-argument handler and a typed
+  handler on the same event both run. `DataTransfer.types` lists the formats it holds.
+- **Ktor `respondSummon` renders Summon composables** - The simple (non-hydrated) Ktor response
+  rendered its content outside a Summon composition, so any Summon component failed with
+  "CompositionLocal not provided". The body is now rendered by the platform renderer and placed in
+  the standards-mode document.
+
 ## [0.9.0] - 2026-12-03
 
 ### Added

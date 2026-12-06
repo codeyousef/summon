@@ -60,6 +60,19 @@ data class RouteDefinition(
  * @property params The params value.
  */
 data class RouteParams(val params: Map<String, String>) {
+    /**
+     * Query-string parameters of the current route (empty unless the router calls
+     * `acceptQueryParameters()`). Kept out of the primary constructor for binary compatibility, so
+     * it is not part of `equals`, `hashCode`, or `copy`.
+     */
+    var query: QueryParameters = QueryParameters.Empty
+        private set
+
+    /** Path parameters plus the route's query parameters. */
+    constructor(params: Map<String, String>, query: QueryParameters) : this(params) {
+        this.query = query
+    }
+
     /** Provides route params factory and constant members. */
     companion object {
         /**
@@ -134,7 +147,16 @@ val LocalRouteParams = localRouteParams
 data class RouteMatchResult(
     val route: RouteDefinition,
     val params: Map<String, String>
-)
+) {
+    /** Query parameters of the matched target (outside the primary constructor for binary compatibility). */
+    var query: QueryParameters = QueryParameters.Empty
+        private set
+
+    /** A match including the target's query parameters. */
+    constructor(route: RouteDefinition, params: Map<String, String>, query: QueryParameters) : this(route, params) {
+        this.query = query
+    }
+}
 
 // --- CompositionLocal for Router ---
 private val localRouter = CompositionLocal.compositionLocalOf<Router?>(null)
@@ -224,11 +246,24 @@ interface RouterBuilder {
      * @param content Composable content emitted by this API.
      */
     fun setGuardFallback(content: @Composable (GuardResult) -> Unit)
+
+    /**
+     * Lets this router navigate to targets with a query string (`/search?q=…`) and exposes the
+     * decoded parameters as [RouteParams.query]. Off by default: without it, query strings are
+     * rejected (the private-route contract), so private text can't end up in a URL by accident.
+     * Only enable it for routes whose query values are safe to show in the address bar and history.
+     */
+    fun acceptQueryParameters() {}
 }
 
 // Internal implementation for the builder
 internal class RouterBuilderImpl : RouterBuilder {
     val routes = mutableListOf<RouteDefinition>()
+    var acceptsQuery = false
+
+    override fun acceptQueryParameters() {
+        acceptsQuery = true
+    }
     var notFoundPage: @Composable (RouteParams) -> Unit =
         { Text("Page not found") }
     var guardFallbackPage: @Composable (GuardResult) -> Unit =

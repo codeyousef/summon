@@ -7,6 +7,12 @@ package codes.yousef.summon.effects
 expect fun currentTimeMillis(): Long
 
 /**
+ * Monotonic, high-resolution time in milliseconds (with sub-millisecond precision where the
+ * platform provides it), for measuring durations. Not related to wall-clock time.
+ */
+expect fun monotonicTimeMillis(): Double
+
+/**
  * Set a timeout to execute a function after a delay
  * @param delayMs The delay in milliseconds
  * @param callback The function to execute

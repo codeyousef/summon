@@ -25,6 +25,14 @@ import org.w3c.dom.*
 import org.w3c.dom.events.EventListener
 import org.w3c.dom.events.EventTarget
 import org.w3c.dom.events.Event as DomEvent
+import org.w3c.dom.events.MouseEvent
+import org.w3c.dom.DragEvent
+import org.w3c.dom.pointerevents.PointerEvent
+import codes.yousef.summon.events.DataTransfer as SummonDataTransfer
+import codes.yousef.summon.events.DragEvent as SummonDragEvent
+import codes.yousef.summon.events.NativeEventFields
+import codes.yousef.summon.events.PointerEvent as SummonPointerEvent
+import codes.yousef.summon.events.TypedEventBridge
 
 @JsName("ResizeObserver")
 private external class LazyResizeObserver(callback: (Array<dynamic>) -> Unit) {
@@ -434,6 +442,34 @@ actual open class PlatformRenderer {
         return "js-$eventType-$id"
     }
 
+    /** Delivers [event] to a typed handler as a Summon [SummonDragEvent] or [SummonPointerEvent]. */
+    private fun dispatchTypedEvent(handler: (Any) -> Unit, eventName: String, event: DomEvent) {
+        val mouse = event as? MouseEvent
+        val pointer = event as? PointerEvent
+        val fields = NativeEventFields(
+            type = event.type,
+            offsetX = mouse?.offsetX ?: 0.0, offsetY = mouse?.offsetY ?: 0.0,
+            clientX = mouse?.clientX?.toDouble() ?: 0.0, clientY = mouse?.clientY?.toDouble() ?: 0.0,
+            screenX = mouse?.screenX?.toDouble() ?: 0.0, screenY = mouse?.screenY?.toDouble() ?: 0.0,
+            button = mouse?.button?.toInt() ?: 0, buttons = mouse?.buttons?.toInt() ?: 0,
+            ctrlKey = mouse?.ctrlKey ?: false, shiftKey = mouse?.shiftKey ?: false,
+            altKey = mouse?.altKey ?: false, metaKey = mouse?.metaKey ?: false,
+            pressure = pointer?.pressure ?: 0f, pointerType = pointer?.pointerType ?: "mouse"
+        )
+        if (!TypedEventBridge.isDragEvent(eventName)) {
+            handler(TypedEventBridge.pointer(fields))
+            return
+        }
+        if (TypedEventBridge.cancelsDefault(eventName)) event.preventDefault()
+        val native = (event as? DragEvent)?.dataTransfer
+        val transfer = SummonDataTransfer()
+        native?.types?.forEach { format -> transfer.setData(format, native.getData(format)) }
+        handler(TypedEventBridge.drag(fields, transfer))
+        if (eventName == "dragstart" && native != null) {
+            transfer.types.forEach { format -> native.setData(format, transfer.getData(format)) }
+        }
+    }
+
     private fun registerEventListener(
         element: Element,
         eventType: String,
@@ -778,15 +814,18 @@ actual open class PlatformRenderer {
                 }
 
                 else -> {
-                    element.setAttribute(key, value)
+                    // Rewriting an unchanged value has side effects (an iframe's or media
+                    // element's src reloads it), so only write real changes.
+                    if (element.getAttribute(key) != value) element.setAttribute(key, value)
                 }
             }
         }
 
-        if (modifier.eventHandlers.isNotEmpty()) {
+        if (modifier.eventHandlers.isNotEmpty() || modifier.complexEventHandlers.isNotEmpty()) {
             val isDisabled = modifier.attributes.containsKey("disabled")
-            modifier.eventHandlers.forEach { (eventName, handler) ->
-                val lowerEvent = eventName.lowercase()
+            TypedEventBridge.eventNames(modifier.eventHandlers.keys, modifier.complexEventHandlers.keys).forEach { lowerEvent ->
+                val simple = TypedEventBridge.lookup(modifier.eventHandlers, lowerEvent)
+                val typed = TypedEventBridge.lookup(modifier.complexEventHandlers, lowerEvent)
                 if (isDisabled && lowerEvent == "click") {
                     return@forEach
                 }
@@ -795,7 +834,8 @@ actual open class PlatformRenderer {
                         event.preventDefault()
                         event.stopPropagation()
                     }
-                    handler()
+                    simple?.invoke()
+                    typed?.let { dispatchTypedEvent(it, lowerEvent, event) }
                 }
             }
         }
@@ -1032,6 +1072,15 @@ actual open class PlatformRenderer {
 
     /** Returns the head markup registered for the current render. */
     actual open fun getHeadElements(): List<String> = headElements.toList()
+
+    actual open fun renderDocumentAttributes(attributes: Map<String, String?>) {
+        val root = kotlinx.browser.document.documentElement ?: return
+        attributes.forEach { (name, value) ->
+            if (value == null) root.removeAttribute(name) else if (root.getAttribute(name) != value) root.setAttribute(name, value)
+        }
+    }
+
+    actual open fun renderClientBundle(src: String) {}
 
     actual open fun renderHeadElements(builder: codes.yousef.summon.seo.HeadScope.() -> Unit) {
         val headScope = codes.yousef.summon.seo.DefaultHeadScope { element ->

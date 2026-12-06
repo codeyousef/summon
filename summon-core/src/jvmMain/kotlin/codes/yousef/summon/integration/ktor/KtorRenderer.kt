@@ -157,16 +157,19 @@ class KtorRenderer {
             content: @Composable () -> Unit
         ) {
             val renderer = PlatformRenderer()
-            withContext(RenderingContextElement(renderer)) {
-                respondHtml(status) {
-                    head {
-                        meta(charset = "UTF-8")
-                        meta(name = "viewport", content = "width=device-width, initial-scale=1.0")
-                        title(title)
-                    }
-                    body {
-                        content()
-                    }
+            // Summon composables need the renderer's composition context, so the body is rendered by
+            // the renderer itself and then placed into the document.
+            val rendered = withContext(RenderingContextElement(renderer)) { renderer.renderBody(content) }
+            respondHtml(status) {
+                rendered.htmlAttributes.forEach { (name, value) -> attributes[name] = value }
+                head {
+                    meta(charset = "UTF-8")
+                    meta(name = "viewport", content = "width=device-width, initial-scale=1.0")
+                    title(title)
+                }
+                body {
+                    unsafe { raw(rendered.html) }
+                    rendered.clientBundle?.let { src -> script(src = src) { defer = true } }
                 }
             }
         }

@@ -77,6 +77,48 @@ actual open class PlatformRenderer {
 
     private fun clearPendingHeadElements() {
         synchronized(headElements) { headElements.clear() }
+        synchronized(documentAttributes) { documentAttributes.clear() }
+        clientBundle = null
+    }
+
+    private val documentAttributes = LinkedHashMap<String, String>()
+    @Volatile private var clientBundle: String? = null
+
+    /** Server rendering is one-shot, so removals (null values) from disposal are ignored. */
+    actual open fun renderDocumentAttributes(attributes: Map<String, String?>) {
+        synchronized(documentAttributes) {
+            attributes.forEach { (name, value) -> if (value != null) documentAttributes[name] = value }
+        }
+    }
+
+    actual open fun renderClientBundle(src: String) {
+        clientBundle = src
+    }
+
+    /** `<html>` attributes: [lang] and [dir] first, then any [renderDocumentAttributes] values. */
+    private fun htmlAttributeString(lang: String?, dir: String?): String {
+        val attributes = LinkedHashMap<String, String>()
+        lang?.let { attributes["lang"] = it }
+        dir?.let { attributes["dir"] = it }
+        synchronized(documentAttributes) { attributes.putAll(documentAttributes) }
+        return attributes.entries.joinToString("") { (name, value) -> " $name=\"${escapeHtmlAttribute(value)}\"" }
+    }
+
+    /** Body HTML plus the document-level requests made while rendering it. */
+    internal data class RenderedBody(val html: String, val htmlAttributes: Map<String, String>, val clientBundle: String?)
+
+    internal fun renderBody(composable: @Composable () -> Unit): RenderedBody {
+        beginConditionalStyleRender()
+        CallbackRegistry.beginRender()
+        try {
+            val body = renderComposableContent(composable)
+            val attributes = synchronized(documentAttributes) { LinkedHashMap(documentAttributes) }
+            return RenderedBody(conditionalStyleElement() + body, attributes, clientBundle)
+        } finally {
+            CallbackRegistry.abandonRenderContext()
+            endConditionalStyleRender()
+            clearPendingHeadElements()
+        }
     }
 
     private fun rememberRenderedHeadElements(elements: List<String>) {
@@ -663,18 +705,7 @@ actual open class PlatformRenderer {
      * Conditional styles are emitted inline before the content; head elements requested by the
      * content are not included because the head has already been sent.
      */
-    open fun renderBodyFragment(composable: @Composable () -> Unit): String {
-        beginConditionalStyleRender()
-        CallbackRegistry.beginRender()
-        try {
-            val body = renderComposableContent(composable)
-            return conditionalStyleElement() + body
-        } finally {
-            CallbackRegistry.abandonRenderContext()
-            endConditionalStyleRender()
-            clearPendingHeadElements()
-        }
-    }
+    open fun renderBodyFragment(composable: @Composable () -> Unit): String = renderBody(composable).html
 
     /** Renders composable content as a complete root. */
     actual open fun renderComposableRoot(composable: @Composable (() -> Unit)): String {
@@ -705,8 +736,12 @@ actual open class PlatformRenderer {
                 result.toString(),
                 lateHeadElements
             )
+            val withAttributes = defaultAwareDocument.replaceFirst("<html>", "<html${htmlAttributeString(null, null)}>")
+            val withBundle = clientBundle?.let { src ->
+                withAttributes.replaceFirst("</body>", "<script src=\"${escapeHtmlAttribute(src)}\" defer></script></body>")
+            } ?: withAttributes
             return injectConditionalStyleSheet(
-                injectHeadElements(defaultAwareDocument, lateHeadElements)
+                injectHeadElements(withBundle, lateHeadElements)
             )
         } finally {
             if (currentBuilder != null) { // Double-check clearance on exception
@@ -885,26 +920,28 @@ actual open class PlatformRenderer {
         }
 
         val documentHead = defaultAwareHeadElements(headElementSnapshot()).joinToString("\n    ")
-        val documentLanguage = escapeHtmlAttribute(lang)
-        val documentDirection = escapeHtmlAttribute(dir)
+        val htmlAttributes = htmlAttributeString(lang, dir)
+        val bundle = clientBundle
+        val preload = if (bundle == null) """<link rel="preload" href="/summon-hydration.js" as="script">""" else ""
+        val entryScript = """<script src="${escapeHtmlAttribute(bundle ?: "/summon-bootloader.js")}" defer></script>"""
         val styleNonceMeta = activeStyleNonce?.let {
             """<meta name="summon-style-nonce" content="${escapeHtmlAttribute(it)}">"""
         }.orEmpty()
 
         return """<!DOCTYPE html>
-<html lang="$documentLanguage" dir="$documentDirection">
+<html$htmlAttributes>
 <head>
     $documentHead
     $styleNonceMeta
     $stateScript
-    <link rel="preload" href="/summon-hydration.js" as="script">
+    $preload
 </head>
 <body>
     <div id="${SummonConstants.DEFAULT_ROOT_ELEMENT_ID}" data-ssr="true" data-hydration-ready="false" data-summon-hydration="root">
         $bodyContent
     </div>
     <script type="application/json" id="summon-hydration-data">$hydrationData</script>
-    <script src="/summon-bootloader.js" defer></script>
+    $entryScript
 </body>
 </html>
         """.trimIndent()

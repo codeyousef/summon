@@ -25,11 +25,41 @@ val router = createRouter {
 fun App() = RouterComponent(router, initialPath = browserPathname)
 ```
 
-`Router.navigate` accepts only an absolute same-origin path. Full URLs, protocol-relative URLs,
-query strings, fragments, control characters, malformed percent escapes, encoded separators,
-and `.`/`..` traversal segments are rejected without echoing the input. Route parameters are
-percent-decoded only after validation. Use a separate, explicit link or browser API for outbound
-navigation.
+`Router.navigate` accepts only an absolute same-origin path (followed by a query string only on
+routers that call `acceptQueryParameters()`). Full URLs, protocol-relative URLs, fragments, control characters, malformed percent
+escapes, encoded separators, and `.`/`..` traversal segments are rejected without echoing the
+input. Route parameters are percent-decoded only after validation. Use a separate, explicit link
+or browser API for outbound navigation.
+
+### Query parameters (0.9.1.0)
+
+Query strings are off by default, so private text can't reach the address bar or history by
+accident. Call `acceptQueryParameters()` on routers whose query values are safe to expose. Routes
+still match on the path; the query string arrives decoded in `RouteParams.query`, and route
+content can read the current parameters anywhere below it through `RouteParams.current`:
+
+```kotlin
+val router = createRouter {
+    acceptQueryParameters()
+    route("/handoff") { params -> HandoffScreen(device = params.query.getOrDefault("device", "desk")) }
+    route("/login") { params -> LoginScreen(next = params.query["next"]) }
+}
+
+router.navigate("/handoff?device=laptop")
+
+@Composable
+fun DeviceBadge() = Text(RouteParams.current.query["device"] ?: "desk")
+```
+
+- `QueryParameters` gives `get(name)` (first value), `all(name)` (repeated names), `names`,
+  `asMap()`, and `encode()`. `+` decodes to a space.
+- Queries are limited to `QueryParameters.MAX_QUERY_BYTES` (2 KiB) and
+  `QueryParameters.MAX_PARAMETERS` (64) pairs. Invalid UTF-8 and decoded control characters are
+  rejected.
+- `RouteTarget.parse("/path?x=1")` validates a target without navigating. Browser history,
+  `popstate`, and the first render all carry the query, and guards receive it too.
+- The query is untrusted input: validate values (for example, only follow a `next` parameter that
+  starts with your own path prefix).
 
 `GuardResult` distinguishes `Loading`, `Locked`, `FeatureDisabled`, `PermissionDenied`, `Deny`,
 `Redirect`, and `Allow`. A non-`Allow` result never mounts route content. Guards control client
@@ -577,75 +607,9 @@ fun addNavigationJS() {
 }
 ```
 
-## Query Parameter Simulation
+## Query Parameters
 
-Since we're using a standalone implementation, we can simulate query parameters:
-
-### Client-Side Query Handling
-
-```kotlin
-// Simulate query parameters using hash fragments
-data class RouteInfo(
-    val path: String,
-    val params: Map<String, String> = emptyMap()
-)
-
-fun parseRoute(hash: String): RouteInfo {
-    val parts = hash.split("?")
-    val path = parts[0]
-    val queryParams = if (parts.size > 1) {
-        parts[1].split("&").mapNotNull { param ->
-            val keyValue = param.split("=", limit = 2)
-            if (keyValue.size == 2) keyValue[0] to keyValue[1] else null
-        }.toMap()
-    } else emptyMap()
-    
-    return RouteInfo(path, queryParams)
-}
-
-// Enhanced router with query support
-var currentRouteInfo = RouteInfo("home")
-
-@Composable
-fun SearchPage(): String {
-    val query = currentRouteInfo.params["query"] ?: ""
-    val page = currentRouteInfo.params["page"]?.toIntOrNull() ?: 1
-    
-    return Column(
-        modifier = Modifier().padding("20px").gap("16px")
-    ) {
-        Text("Search Results", modifier = Modifier().fontSize("24px").fontWeight("bold")) +
-        Text("Searching for: $query") +
-        Text("Page: $page") +
-        Text("Results would be displayed here...") +
-        Navigation()
-    }
-}
-
-// Updated navigation with query support
-@Composable
-fun SearchNavigation(): String {
-    return Row(modifier = Modifier().gap("8px")) {
-        Button(
-            text = "Search 'kotlin'",
-            modifier = Modifier()
-                .backgroundColor("#0077cc")
-                .color("white")
-                .padding("8px 16px")
-                .borderRadius("4px")
-                .onClick("navigateTo('search?query=kotlin&page=1')")
-        ) + Button(
-            text = "Search 'programming'",
-            modifier = Modifier()
-                .backgroundColor("#28a745")
-                .color("white")
-                .padding("8px 16px")
-                .borderRadius("4px")
-                .onClick("navigateTo('search?query=programming&page=2')")
-        )
-    }
-}
-```
+Path routers read query strings natively; see [Query parameters](#query-parameters-0910) above.
 
 ## Route Protection and Guards
 

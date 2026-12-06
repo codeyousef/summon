@@ -1,0 +1,43 @@
+package codes.yousef.summon.components.foundation
+
+import codes.yousef.summon.js.testutil.ensureJsDom
+import kotlinx.browser.document
+import org.w3c.dom.MutationObserver
+import org.w3c.dom.MutationObserverInit
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+
+class DocumentJsTest {
+    private val rootId = "document-js-root"
+
+    @BeforeTest
+    fun setUp() {
+        ensureJsDom()
+        document.body!!.appendChild(document.createElement("div").also { it.id = rootId })
+    }
+
+    @AfterTest
+    fun tearDown() {
+        document.getElementById(rootId)?.let { it.parentNode?.removeChild(it) }
+        document.documentElement?.removeAttribute("data-theme")
+    }
+
+    @Test
+    fun documentAttributesFollowTheComposition() =
+        DocumentDomScenarios.documentAttributesFollowTheComposition(rootId) { document.documentElement?.getAttribute(it) }
+
+    @Test
+    fun routerNavigatesWithQueryParameters() =
+        DocumentDomScenarios.routerNavigatesWithQueryParameters(rootId) { document.getElementById(rootId)?.textContent.orEmpty() }
+
+    @Test
+    fun unchangedAttributesAreNotRewritten() = DocumentDomScenarios.unchangedAttributesAreNotRewritten(rootId) { selector ->
+        var writes = 0
+        val observer = MutationObserver { records, _ -> writes += records.size }
+        observer.observe(document.querySelector(selector)!!, MutationObserverInit(attributes = true, attributeFilter = ATTRIBUTE_FILTER))
+        return@unchangedAttributesAreNotRewritten { observer.takeRecords().size.let { writes += it }; writes }
+    }
+}
+
+private val ATTRIBUTE_FILTER = arrayOf("src", "name", "title")

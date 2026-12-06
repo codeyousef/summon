@@ -32,9 +32,9 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
-            implementation("codes.yousef:summon:0.9.0")
-            implementation("codes.yousef:summon-adaptive:0.9.0")
-            implementation("codes.yousef:summon-passkeys:0.9.0")
+            implementation("codes.yousef:summon:0.9.1.0")
+            implementation("codes.yousef:summon-adaptive:0.9.1.0")
+            implementation("codes.yousef:summon-passkeys:0.9.1.0")
         }
         jvmMain.dependencies {
             implementation("io.ktor:ktor-server-cio:3.3.3")

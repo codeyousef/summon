@@ -61,4 +61,6 @@ external object window {
      * @param listener The listener value.
      */
     fun removeEventListener(type: String, listener: (org.w3c.dom.events.Event) -> Unit)
-} 
+}
+
+actual fun monotonicTimeMillis(): Double = codes.yousef.summon.hydration.performanceNow()

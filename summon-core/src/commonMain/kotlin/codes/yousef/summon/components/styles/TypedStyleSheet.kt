@@ -483,6 +483,78 @@ private data class TypedKeyframes(
         "@keyframes ${name.cssName} { ${frames.joinToString(" ") { it.render() }} }"
 }
 
+private data class TypedFontFace(
+    val family: String,
+    val sources: List<FontSource>,
+    val weight: IntRange?,
+    val style: FontFaceStyle,
+    val display: FontDisplay,
+    val unicodeRange: String?
+) : TypedStyleEntry {
+    override fun render(): String = buildString {
+        append("@font-face { font-family: \"").append(family).append("\"; src: ")
+        append(sources.joinToString(", ") { "url(\"${it.url}\") format(\"${it.format.css}\")" })
+        append("; font-style: ").append(style.css)
+        weight?.let { append("; font-weight: ").append(it.first).append(' ').append(it.last) }
+        append("; font-display: ").append(display.css)
+        unicodeRange?.let { append("; unicode-range: ").append(it) }
+        append("; }")
+    }
+}
+
+/** Font file formats accepted by [TypedStyleSheetScope.fontFace]. */
+enum class FontFormat(internal val css: String) {
+    /** WOFF 2. */
+    Woff2("woff2"),
+    /** WOFF. */
+    Woff("woff"),
+    /** TrueType. */
+    TrueType("truetype"),
+    /** OpenType. */
+    OpenType("opentype")
+}
+
+/** `font-display` strategies. */
+enum class FontDisplay(internal val css: String) {
+    /** Browser default. */
+    Auto("auto"),
+    /** Short invisible period, then swap in when loaded. */
+    Block("block"),
+    /** Fallback text immediately, swapped when loaded. */
+    Swap("swap"),
+    /** Short block, short swap window. */
+    Fallback("fallback"),
+    /** Use the font only if it is available almost immediately. */
+    Optional("optional")
+}
+
+/** `font-style` of a face. */
+enum class FontFaceStyle(internal val css: String) {
+    /** Upright. */
+    Normal("normal"),
+    /** Italic. */
+    Italic("italic"),
+    /** Oblique. */
+    Oblique("oblique")
+}
+
+/**
+ * One validated font file for [TypedStyleSheetScope.fontFace]: a root-relative first-party URL
+ * (`/fonts/inter.woff2`) or an `https://` URL, and its [format].
+ */
+class FontSource(
+    /** Root-relative or `https://` URL of the font file. */
+    val url: String,
+    /** File format of [url]. */
+    val format: FontFormat = FontFormat.Woff2
+) {
+    init {
+        val rootRelative = url.startsWith("/") && !url.startsWith("//")
+        require(rootRelative || url.startsWith("https://")) { "Font URLs must be root-relative or https" }
+        require(url.none { it.isWhitespace() || it in "\"'()\\<>" || it.code < 0x20 }) { "Font URL contains characters that are not allowed" }
+    }
+}
+
 internal data class Keyframe(val position: String, val declarations: Modifier) {
     fun render(): String = "$position { ${declarations.renderDeclarations()} }"
 }
@@ -536,6 +608,27 @@ class TypedStyleSheetScope internal constructor() {
     fun keyframes(name: AnimationName, block: TypedKeyframesScope.() -> Unit) {
         val frames = TypedKeyframesScope().apply(block).build()
         if (frames.isNotEmpty()) entries += TypedKeyframes(name, frames)
+    }
+
+    /**
+     * Declares a web font. [family] is then usable in `fontFamily(...)`. Sources are tried in
+     * order; [weight] declares the range a variable font covers (e.g. `100..900`).
+     */
+    fun fontFace(
+        family: String,
+        vararg sources: FontSource,
+        weight: IntRange? = null,
+        style: FontFaceStyle = FontFaceStyle.Normal,
+        display: FontDisplay = FontDisplay.Swap,
+        unicodeRange: String? = null
+    ) {
+        require(family.matches(Regex("[A-Za-z0-9][A-Za-z0-9 _-]{0,63}"))) { "Font family names may contain letters, digits, spaces, '-' and '_'" }
+        require(sources.isNotEmpty()) { "A font face needs at least one source" }
+        require(weight == null || (weight.first in 1..1000 && weight.last in weight.first..1000)) { "Font weights must be within 1..1000" }
+        require(unicodeRange == null || unicodeRange.matches(Regex("U\\+[0-9A-Fa-f?]{1,6}(-[0-9A-Fa-f]{1,6})?(, ?U\\+[0-9A-Fa-f?]{1,6}(-[0-9A-Fa-f]{1,6})?)*"))) {
+            "unicode-range must be a list of U+ ranges"
+        }
+        entries += TypedFontFace(family, sources.toList(), weight, style, display, unicodeRange)
     }
 
     internal fun render(): String = entries.joinToString("\n") { it.render() }

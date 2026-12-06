@@ -839,6 +839,9 @@ fun wasmGetEventTargetValue(handlerId: String): String? {
     return wasmGetEventValue(handlerId)
 }
 
+/** The native event currently being dispatched to [handlerId], for typed handlers. */
+internal fun wasmLastNativeEvent(handlerId: String): Event? = eventHandlers[handlerId]?.lastEvent?.event
+
 /**
  * Executes the WASM prevent event default operation.
  *

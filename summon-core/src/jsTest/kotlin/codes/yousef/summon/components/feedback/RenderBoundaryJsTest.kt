@@ -61,4 +61,8 @@ class RenderBoundaryJsTest {
     @Test
     fun suspenseShowsContentOnceResourceIsReady() =
         RenderBoundaryDomScenarios.suspenseShowsContentOnceResourceIsReady(rootId, ::rootText)
+
+    @Test
+    fun refreshResuspendsWithoutOtherRecomposition() =
+        RenderBoundaryDomScenarios.refreshResuspendsWithoutOtherRecomposition(rootId, ::rootText)
 }

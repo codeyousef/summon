@@ -340,6 +340,19 @@ expect open class PlatformRenderer() {
      */
     open fun renderHeadElements(builder: codes.yousef.summon.seo.HeadScope.() -> Unit)
 
+    /**
+     * Sets attributes on the document root element (`<html>`); a null value removes the attribute.
+     * Browsers apply them immediately; server renderers write them into the rendered document.
+     * Use [codes.yousef.summon.components.foundation.DocumentAttributes] from composables.
+     */
+    open fun renderDocumentAttributes(attributes: Map<String, String?>)
+
+    /**
+     * Makes hydrated server documents load [src] as their client entry script instead of Summon's
+     * bootloader. No-op in the browser. Use [codes.yousef.summon.components.foundation.ClientBundle].
+     */
+    open fun renderClientBundle(src: String)
+
     // --- Composition Root ---
     /** Renders composable content as a complete root. */
     open fun renderComposableRoot(composable: @Composable () -> Unit): String

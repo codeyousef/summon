@@ -780,4 +780,31 @@ fun DesktopWindowExample() {
 
 ---
 
-The Summon event system is designed to provide a consistent API across platforms while still allowing access to platform-specific functionality when needed. By normalizing events, your application code can focus on the business logic rather than platform-specific details. 
+The Summon event system is designed to provide a consistent API across platforms while still allowing access to platform-specific functionality when needed. By normalizing events, your application code can focus on the business logic rather than platform-specific details.
+
+## Typed Pointer and Drag Handlers
+
+Handlers that receive event data fire on the JS and WASM renderers from 0.9.1.0:
+
+```kotlin
+Div(modifier = Modifier()
+    .draggable(true)
+    .onDragStart { e: DragEvent -> e.dataTransfer.setData("application/x-invoice", invoice.id) }
+    .onDragEnd { e: DragEvent -> finishDrag() }) { InvoiceCard(invoice) }
+
+Div(modifier = Modifier()
+    .onDragOver { e: DragEvent -> highlight(e.clientX, e.clientY) }
+    .onDrop { e: DragEvent -> accept(e.dataTransfer.getData("application/x-invoice")) }) { DropZone() }
+
+Div(modifier = Modifier().onContextMenu { e: PointerEvent -> openMenu(e.clientX, e.clientY) }) { Row() }
+```
+
+- `DragEvent` and `PointerEvent` carry offset (`x`, `y`), client and screen coordinates; pointer
+  events also carry buttons, modifier keys, pressure, and pointer type. `Modifier.gestures` uses
+  the same wiring.
+- `dataTransfer` is copied from the native event before the handler runs, and back to it after a
+  `dragstart` handler, so data set in one window can be read on drop in another same-origin window.
+- A typed `onDragOver` (or `dragenter`) handler marks a drop target: the browser default is
+  cancelled so `drop` fires. `drop` is cancelled so the browser doesn't open the dropped data.
+- A zero-argument handler and a typed handler on the same event both run.
+

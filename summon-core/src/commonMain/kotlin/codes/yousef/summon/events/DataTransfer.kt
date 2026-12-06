@@ -5,7 +5,8 @@ package codes.yousef.summon.events
  */
 class DataTransfer {
     private val data = mutableMapOf<String, String>()
-    // In a real implementation, this would wrap the native DataTransfer object
+    // Browser renderers copy the native DataTransfer in before a typed handler runs and, for
+    // dragstart, copy it back out afterwards.
     
     /**
      * Sets the data for the given format.
@@ -21,6 +22,9 @@ class DataTransfer {
         return data[format] ?: ""
     }
     
+    /** Formats that currently hold data. */
+    val types: Set<String> get() = data.keys.toSet()
+
     /**
      * Removes the data associated with the given format.
      */

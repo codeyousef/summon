@@ -271,6 +271,32 @@ val html = ServerSideRenderUtils.renderPageToString(
 )
 ```
 
+### Document Attributes and Custom Client Bundles (0.9.1.0)
+
+`DocumentAttributes` sets attributes on `<html>` from inside a composable. Server renderers write
+them into the document (next to `lang` and `dir`) so the first paint is already themed; in the
+browser they update live and are removed when the composable leaves the composition.
+Event-handler (`on*`) attributes are rejected.
+
+`ClientBundle` points a hydrated document at your own Kotlin/JS or Kotlin/Wasm bundle instead of
+Summon's bootloader and hydration preload. Both work in every document builder and integration
+(`renderComposableRoot`, `renderComposableRootWithHydration`, `renderPrivateShell`, Ktor
+`respondSummon`/`respondSummonHydrated`/`respondSummonPipeline`, and the Spring, Quarkus, and Aether
+adapters).
+
+```kotlin
+get("/{...}") {
+    call.respondSummonPipeline(pipeline) {
+        DocumentAttributes("data-theme" to (requestAttribute(themeKey) ?: "light"))
+        ClientBundle("/app.js")
+        AppShell()
+    }
+}
+```
+
+`ClientBundle` accepts only root-relative first-party URLs, which the private-shell CSP
+(`script-src 'self'`) allows.
+
 ### Hydration Strategies
 
 ```kotlin

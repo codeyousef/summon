@@ -256,8 +256,11 @@ object DeepLinkManager {
  */
 @Composable
 fun RouteContentHandler(matchResult: RouteMatchResult) {
-    codes.yousef.summon.runtime.key("Summon.RouteContent", matchResult.route.path, matchResult.params.toMap()) {
-        matchResult.route.content(RouteParams(matchResult.params))
+    codes.yousef.summon.runtime.key("Summon.RouteContent", matchResult.route.path, matchResult.params.toMap(), matchResult.query) {
+        val params = RouteParams(matchResult.params, matchResult.query)
+        codes.yousef.summon.runtime.ProvideCompositionLocal(LocalRouteParams, params) {
+            matchResult.route.content(params)
+        }
     }
 }
 

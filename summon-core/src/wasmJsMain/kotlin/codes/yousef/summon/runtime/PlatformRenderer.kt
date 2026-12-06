@@ -1,5 +1,11 @@
 package codes.yousef.summon.runtime
 
+import codes.yousef.summon.events.DataTransfer as SummonDataTransfer
+import codes.yousef.summon.events.NativeEventFields
+import codes.yousef.summon.events.TypedEventBridge
+import org.w3c.dom.DragEvent
+import org.w3c.dom.events.MouseEvent
+import org.w3c.dom.pointerevents.PointerEvent
 import codes.yousef.summon.annotation.Composable
 import codes.yousef.summon.components.display.IconType
 import codes.yousef.summon.components.foundation.TrustedCss
@@ -823,6 +829,15 @@ actual open class PlatformRenderer actual constructor() {
     actual open fun getHeadElements(): List<String> {
         return headElements.toList()
     }
+
+    actual open fun renderDocumentAttributes(attributes: Map<String, String?>) {
+        val root = kotlinx.browser.document.documentElement ?: return
+        attributes.forEach { (name, value) ->
+            if (value == null) root.removeAttribute(name) else if (root.getAttribute(name) != value) root.setAttribute(name, value)
+        }
+    }
+
+    actual open fun renderClientBundle(src: String) {}
 
     actual open fun renderHeadElements(builder: codes.yousef.summon.seo.HeadScope.() -> Unit) {
         val headScope = codes.yousef.summon.seo.DefaultHeadScope { element ->
@@ -2500,15 +2515,26 @@ actual open class PlatformRenderer actual constructor() {
                         check(wasmSetElementAttribute(elementId, name, value)) { "Cannot apply rendered attribute" }
                     }
 
-                    else -> check(wasmSetElementAttribute(elementId, name, value)) { "Cannot apply rendered attribute" }
+                    // Rewriting an unchanged value has side effects (an iframe's or media
+                    // element's src reloads it), so only write real changes.
+                    else -> if (wasmGetElementAttribute(elementId, name) != value) {
+                        check(wasmSetElementAttribute(elementId, name, value)) { "Cannot apply rendered attribute" }
+                    }
                 }
             }
 
-            if (modifier.eventHandlers.isNotEmpty()) {
+            if (modifier.eventHandlers.isNotEmpty() || modifier.complexEventHandlers.isNotEmpty()) {
                 val disabled = modifier.attributes.containsKey("disabled")
-                modifier.eventHandlers.forEach { (eventName, handler) ->
-                    if (!(disabled && eventName.equals("click", ignoreCase = true))) {
-                        attachEventListenerWithHydration(element, eventName.lowercase(), handler)
+                TypedEventBridge.eventNames(modifier.eventHandlers.keys, modifier.complexEventHandlers.keys).forEach { eventName ->
+                    if (disabled && eventName == "click") return@forEach
+                    val simple = TypedEventBridge.lookup(modifier.eventHandlers, eventName)
+                    val typed = TypedEventBridge.lookup(modifier.complexEventHandlers, eventName)
+                    val listenerKey = "$elementId-$eventName"
+                    attachEventListenerWithHydration(element, eventName) {
+                        simple?.invoke()
+                        if (typed != null) {
+                            eventHandlerIds[listenerKey]?.let(::wasmLastNativeEvent)?.let { dispatchTypedEvent(typed, eventName, it) }
+                        }
                     }
                 }
             }
@@ -3016,6 +3042,40 @@ actual open class PlatformRenderer actual constructor() {
     /**
      * Enhanced event listener attachment that works with hydration.
      */
+    /** Delivers [event] to a typed handler as a Summon drag or pointer event. */
+    private fun dispatchTypedEvent(handler: (Any) -> Unit, eventName: String, event: Event) {
+        val mouse = event as? MouseEvent
+        val pointer = event as? PointerEvent
+        val fields = NativeEventFields(
+            type = event.type,
+            offsetX = mouse?.offsetX ?: 0.0, offsetY = mouse?.offsetY ?: 0.0,
+            clientX = mouse?.clientX?.toDouble() ?: 0.0, clientY = mouse?.clientY?.toDouble() ?: 0.0,
+            screenX = mouse?.screenX?.toDouble() ?: 0.0, screenY = mouse?.screenY?.toDouble() ?: 0.0,
+            button = mouse?.button?.toInt() ?: 0, buttons = mouse?.buttons?.toInt() ?: 0,
+            ctrlKey = mouse?.ctrlKey ?: false, shiftKey = mouse?.shiftKey ?: false,
+            altKey = mouse?.altKey ?: false, metaKey = mouse?.metaKey ?: false,
+            pressure = pointer?.pressure ?: 0f, pointerType = pointer?.pointerType ?: "mouse"
+        )
+        if (!TypedEventBridge.isDragEvent(eventName)) {
+            handler(TypedEventBridge.pointer(fields))
+            return
+        }
+        if (TypedEventBridge.cancelsDefault(eventName)) event.preventDefault()
+        val native = (event as? DragEvent)?.dataTransfer
+        val transfer = SummonDataTransfer()
+        if (native != null) {
+            val types = native.types
+            for (i in 0 until types.length) {
+                val format = types[i]?.toString() ?: continue
+                transfer.setData(format, native.getData(format))
+            }
+        }
+        handler(TypedEventBridge.drag(fields, transfer))
+        if (eventName == "dragstart" && native != null) {
+            transfer.types.forEach { format -> native.setData(format, transfer.getData(format)) }
+        }
+    }
+
     private fun attachEventListenerWithHydration(element: DOMElement, eventType: String, handler: () -> Unit) {
         val elementId = DOMProvider.getNativeElementId(element)
         val listenerKey = "$elementId-$eventType"

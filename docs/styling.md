@@ -514,52 +514,43 @@ Modifier
 
 ## Global Styles
 
-Define global styles that apply to all components:
+`TypedStyleSheet` emits global rules from structured selectors and typed `Modifier` declarations,
+so application code never writes CSS syntax. It supports class, element, attribute, pseudo-class
+and pseudo-element selectors, combinators, media queries, keyframes, and web fonts.
 
 ```kotlin
-// Theme configuration using standalone implementation
+private val fadeUp = AnimationName.named("fade-up")
 
 @Composable
-fun MyApp() {
-    // Define global styles
-    GlobalStyles {
-        // Target specific elements
-        style("body") {
-            margin(0.px)
-            fontFamily("Arial, sans-serif")
-            backgroundColor("#f9f9f9")
-        }
+fun AppStyles() = TypedStyleSheet {
+    // Self-hosted variable font (0.9.1.0)
+    fontFace("Inter", FontSource("/fonts/inter.woff2", FontFormat.Woff2), weight = 100..900, display = FontDisplay.Swap)
 
-        // Target classes
-        style(".container") {
-            maxWidth(1200.px)
-            margin(0.px, "auto")
-            padding(16.px)
-        }
+    // Theme tokens on <html>, switched by DocumentAttributes("data-theme" to "dark")
+    rule(StyleSelector.Root, Modifier().cssVars(mapOf("--bg" to "#f4f5f9", "--text" to "#0e1525")))
+    rule(StyleSelector.element(StyleElement.Html).attribute(StyleAttribute.data("theme"), "dark"),
+        Modifier().cssVars(mapOf("--bg" to "#0b0f1a", "--text" to "#eef1f8")))
 
-        // Target components
-        style(Button::class) {
-            backgroundColor("#0077cc")
-            color("#ffffff")
-            padding(8.px, 16.px)
-            borderRadius(4.px)
-            cursor(Cursor.Pointer)
+    rule(StyleSelector.element(StyleElement.Body), Modifier().fontFamily("\"Inter\", system-ui, sans-serif")
+        .backgroundColor("var(--bg)").color("var(--text)").margin(0))
+    rule(StyleSelector.className("card"), Modifier().borderRadius(14).padding(16)
+        .animation(fadeUp, AnimationDuration.Medium, fillMode = AnimationFillMode.Both))
+    rule(StyleSelector.className("card").pseudoClass(StylePseudoClass.Hover), Modifier().boxShadow("0 8px 24px rgba(0,0,0,.12)"))
 
-            hover {
-                backgroundColor("#005599")
-            }
-        }
-    }
-
-    // Application content
-    Div(
-        modifier = Modifier.className("container")
-    ) {
-        Text("Hello, World!")
-        Button(text = "Click me")
+    keyframes(fadeUp) {
+        from(Modifier().opacity(0f).transform("translateY(6px)"))
+        to(Modifier().opacity(1f).transform("none"))
     }
 }
 ```
+
+- `fontFace` accepts root-relative or `https://` sources (several, tried in order), a weight range
+  for variable fonts, `FontFaceStyle`, `FontDisplay`, and an optional `unicode-range`. Family names
+  and URLs are validated.
+- Pass `StyleRulePriority.Important` to `rule` to restyle a stock component over its inline
+  defaults.
+- To switch themes, set an attribute on `<html>` with `DocumentAttributes` (see the SSR guide):
+  server rendering writes it into the first paint, and the browser updates it live.
 
 ## Themes
 

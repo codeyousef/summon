@@ -43,4 +43,6 @@ actual fun clearTimeout(id: Int) {
         timer.cancel()
         timers.remove(id)
     }
-} 
+}
+
+actual fun monotonicTimeMillis(): Double = System.nanoTime() / 1_000_000.0

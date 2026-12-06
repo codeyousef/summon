@@ -188,8 +188,17 @@ actual interface Router {
 class JvmRouter(
     private val routes: List<RouteDefinition>,
     private val notFound: @Composable (RouteParams) -> Unit,
-    private val guardFallback: @Composable (GuardResult) -> Unit = { result -> Text(result.safeReason) }
+    private val guardFallback: @Composable (GuardResult) -> Unit,
+    private val acceptsQuery: Boolean
 ) : Router, NavigationControl {
+
+    /** A router that rejects query strings (the default contract). */
+    constructor(
+        routes: List<RouteDefinition>,
+        notFound: @Composable (RouteParams) -> Unit,
+        guardFallback: @Composable (GuardResult) -> Unit = { result -> Text(result.safeReason) }
+    ) : this(routes, notFound, guardFallback, false)
+
 
     // Store the current path and params
     private var _currentPath: String = ""
@@ -199,6 +208,7 @@ class JvmRouter(
     override var pendingPath: String? = null
         private set
     private var currentParams: Map<String, String> = emptyMap()
+    private var currentTarget: RouteTarget? = null
 
     // Implement the currentPath property from the Router interface
     /** The property declaration value. */
@@ -209,11 +219,9 @@ class JvmRouter(
      * Navigate to a different route
      */
     override fun navigate(path: String, pushState: Boolean) {
-        val safePath = requireNotNull(InternalRoutePath.parse(path)) {
-            "Router navigation accepts same-origin paths without query strings or fragments"
-        }
-        if (interceptor?.beforeNavigate(_currentPath, safePath.encodedPath) == NavigationDecision.CANCEL) {
-            pendingPath = safePath.encodedPath
+        val safePath = requireNavigationTarget(path, acceptsQuery)
+        if (interceptor?.beforeNavigate(_currentPath, safePath.encoded) == NavigationDecision.CANCEL) {
+            pendingPath = safePath.encoded
             return
         }
         performNavigation(safePath)
@@ -221,7 +229,7 @@ class JvmRouter(
 
     /** Executes the continue pending operation. */
     override fun continuePending() {
-        val safePath = pendingPath?.let(InternalRoutePath::parse) ?: return
+        val safePath = pendingPath?.let { navigationTargetOrNull(it, acceptsQuery) } ?: return
         pendingPath = null
         performNavigation(safePath)
     }
@@ -231,9 +239,10 @@ class JvmRouter(
         pendingPath = null
     }
 
-    private fun performNavigation(path: InternalRoutePath) {
-        _currentPath = path.encodedPath
-        currentParams = findMatchingRoute(path)?.params ?: emptyMap()
+    private fun performNavigation(target: RouteTarget) {
+        _currentPath = target.path.encodedPath
+        currentTarget = target
+        currentParams = findMatchingRoute(target)?.params ?: emptyMap()
     }
 
     /**
@@ -247,18 +256,18 @@ class JvmRouter(
         navigate(initialPath, false)
 
         // Find the route for the current path
-        val match = findMatchingRoute(InternalRoutePath.parse(_currentPath))
+        val match = findMatchingRoute(currentTarget)
         if (match == null) {
             notFound(RouteParams(emptyMap()))
             return
         }
-        val params = RouteParams(match.params)
+        val params = RouteParams(match.params, match.query)
         when (val guardResult = match.route.evaluateGuards(params)) {
             GuardResult.Allow -> RouteContentHandler(match)
             is GuardResult.Redirect -> {
-                val redirect = InternalRoutePath.parse(guardResult.path)
+                val redirect = navigationTargetOrNull(guardResult.path, acceptsQuery)
                 if (redirect == null) guardFallback(GuardResult.Deny) else {
-                    navigate(redirect.encodedPath, false)
+                    navigate(redirect.encoded, false)
                     guardFallback(GuardResult.Loading)
                 }
             }
@@ -266,11 +275,11 @@ class JvmRouter(
         }
     }
 
-    private fun findMatchingRoute(path: InternalRoutePath?): RouteMatchResult? {
-        path ?: return null
+    private fun findMatchingRoute(target: RouteTarget?): RouteMatchResult? {
+        target ?: return null
         for (route in routes) {
-            val params = matchInternalRoute(route.path, path)
-            if (params != null) return RouteMatchResult(route, params)
+            val params = matchInternalRoute(route.path, target.path)
+            if (params != null) return RouteMatchResult(route, params, target.query)
         }
         return null
     }
@@ -282,5 +291,5 @@ class JvmRouter(
 actual fun createRouter(builder: RouterBuilder.() -> Unit): Router {
     val builderImpl = RouterBuilderImpl()
     builderImpl.builder()
-    return JvmRouter(builderImpl.routes, builderImpl.notFoundPage, builderImpl.guardFallbackPage)
+    return JvmRouter(builderImpl.routes, builderImpl.notFoundPage, builderImpl.guardFallbackPage, builderImpl.acceptsQuery)
 }
