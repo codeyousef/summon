@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.1.1] - 2026-12-06
+
+### Fixed
+
+- **Global styles render on WASM** - `GlobalStyle` (and so `TypedStyleSheet`, `GlobalKeyframes`,
+  `CssVariables`, and `MediaQuery`) was a no-op in the WASM renderer, which only reported
+  "unsupported", so WASM apps styled with global rules rendered unstyled. The WASM renderer now
+  injects the stylesheet like the JS renderer, honouring the CSP style nonce.
+- **Global stylesheets are injected once** - The JS renderer appended a new `<style>` element on
+  every recomposition. Both browser renderers now inject each distinct stylesheet once.
+
 ## [0.9.1.0] - 2026-12-06
 
 ### Added

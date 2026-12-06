@@ -38,6 +38,12 @@ class DocumentWasmTest {
         observer.observe(document.querySelector(selector)!!, MutationObserverInit(attributes = true, attributeFilter = ATTRIBUTE_FILTER))
         return@unchangedAttributesAreNotRewritten { observer.takeRecords().length.let { writes += it }; writes }
     }
+
+    @Test
+    fun globalStylesAreInjectedOnce() = DocumentDomScenarios.globalStylesAreInjectedOnce(rootId) {
+        val nodes = document.querySelectorAll("style[data-summon-global-style]")
+        (0 until nodes.length).map { nodes.item(it)?.textContent.orEmpty() }
+    }
 }
 
 private val ATTRIBUTE_FILTER: JsArray<JsString> = listOf("src", "name", "title").map { it.toJsString() }.toJsArray()

@@ -2121,7 +2121,13 @@ actual open class PlatformRenderer actual constructor() {
     }
 
     actual open fun renderGlobalStyle(css: TrustedCss) {
-        diagnostics.unsupported()
+        // Recomposition re-emits the same stylesheet; inject each distinct stylesheet once.
+        if (!injectedGlobalStyles.add(css.value)) return
+        val style = DOMProvider.document.createElement("style")
+        applySummonStyleNonce(style)
+        style.setAttribute("data-summon-global-style", "true")
+        wasmSetElementTextContent(DOMProvider.getNativeElementId(style), css.value)
+        DOMProvider.document.head?.appendChild(style)
     }
 
     /** Renders surface. */
@@ -3375,3 +3381,6 @@ private fun setInnerHTML(element: JsAny, html: String) {
 
 /** Attributes the WASM renderer manages itself; modifier cleanup must never remove them. */
 private val RENDERER_OWNED_ATTRIBUTES = setOf("class", "data-sid")
+
+/** Global stylesheets already injected into this document. */
+private val injectedGlobalStyles = mutableSetOf<String>()

@@ -7,6 +7,7 @@ import codes.yousef.summon.routing.RouterComponent
 import codes.yousef.summon.routing.createRouter
 import codes.yousef.summon.runtime.ImmediateScheduler
 import codes.yousef.summon.state.mutableStateOf
+import codes.yousef.summon.modifier.style
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
@@ -58,6 +59,26 @@ internal object DocumentDomScenarios {
             tick.value = 1
             tick.value = 2
             assertEquals(0, writes(), "recomposition must not rewrite an iframe's unchanged src (it would reload the frame)")
+        } finally {
+            mounted.dispose()
+        }
+    }
+
+    /** [styleTexts] returns the text of every global stylesheet Summon injected into the document. */
+    fun globalStylesAreInjectedOnce(rootId: String, styleTexts: () -> List<String>) {
+        val tick = mutableStateOf(0)
+        val marker = "summon-global-style-test-${tick.hashCode()}"
+        val mounted = mountComposableRoot(rootId, ImmediateScheduler()) {
+            codes.yousef.summon.components.styles.TypedStyleSheet {
+                rule(codes.yousef.summon.components.styles.StyleSelector.className(marker),
+                    codes.yousef.summon.modifier.Modifier().style("color", "red"))
+            }
+            Text("tick ${tick.value}")
+        }
+        try {
+            tick.value = 1
+            tick.value = 2
+            assertEquals(1, styleTexts().count { it.contains(marker) }, "the stylesheet is injected exactly once, even across recompositions")
         } finally {
             mounted.dispose()
         }

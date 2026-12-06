@@ -2687,7 +2687,10 @@ actual open class PlatformRenderer {
     }
 
     actual open fun renderGlobalStyle(css: TrustedCss) {
+        // Recomposition re-emits the same stylesheet; inject each distinct stylesheet once.
+        if (!injectedGlobalStyles.add(css.value)) return
         val style = kotlinx.browser.document.createElement("style")
+        style.setAttribute("data-summon-global-style", "true")
         applySummonStyleNonce(style)
         style.textContent = css.value
         kotlinx.browser.document.head?.appendChild(style)
@@ -3553,3 +3556,6 @@ actual open class PlatformRenderer {
         }
     }
 }
+
+/** Global stylesheets already injected into this document. */
+private val injectedGlobalStyles = mutableSetOf<String>()
