@@ -1,0 +1,107 @@
+{
+  "0bb8ad7f": {
+    "cond": "N",
+    "skills_invoked": [],
+    "tool_calls": 18,
+    "paths": [
+      "sources.jar"
+    ],
+    "cost_usd": 0.3258659,
+    "minutes": 4.0
+  },
+  "138e83d5": {
+    "cond": "O",
+    "skills_invoked": [
+      "summon"
+    ],
+    "tool_calls": 23,
+    "paths": [
+      "sources.jar"
+    ],
+    "cost_usd": 0.4315199000000001,
+    "minutes": 2.6
+  },
+  "481b324b": {
+    "cond": "O",
+    "skills_invoked": [
+      "summon"
+    ],
+    "tool_calls": 20,
+    "paths": [],
+    "cost_usd": 0.4024342,
+    "minutes": 2.6
+  },
+  "6a9ade0c": {
+    "cond": "S",
+    "skills_invoked": [
+      "summon"
+    ],
+    "tool_calls": 20,
+    "paths": [
+      "repo1.maven.org/maven2/codes/yousef/summon$n/0.9.1.0/summon$n-0.9.1.0-sources.jar;",
+      "sources.jar"
+    ],
+    "cost_usd": 0.380969,
+    "minutes": 3.1
+  },
+  "75c03bcd": {
+    "cond": "O",
+    "skills_invoked": [
+      "summon"
+    ],
+    "tool_calls": 15,
+    "paths": [
+      "sources.jar"
+    ],
+    "cost_usd": 0.29307549999999993,
+    "minutes": 1.7
+  },
+  "a018ccd5": {
+    "cond": "N",
+    "skills_invoked": [],
+    "tool_calls": 18,
+    "paths": [],
+    "cost_usd": 0.39501880000000006,
+    "minutes": 2.1
+  },
+  "be0f4dc6": {
+    "cond": "S",
+    "skills_invoked": [
+      "summon"
+    ],
+    "tool_calls": 17,
+    "paths": [
+      "repo1.maven.org/maven2/codes/yousef/summon/0.9.1.0/summon-0.9.1.0-sources.jar",
+      "repo1.maven.org/maven2/codes/yousef/summon/0.9.1.0/summon-js-0.9.1.0-sources.jar;",
+      "sources.jar"
+    ],
+    "cost_usd": 0.3150093,
+    "minutes": 3.5
+  },
+  "d11274cd": {
+    "cond": "N",
+    "skills_invoked": [],
+    "tool_calls": 20,
+    "paths": [
+      "sources.jar"
+    ],
+    "cost_usd": 0.3212058,
+    "minutes": 2.3
+  },
+  "dfb1ae0c": {
+    "cond": "S",
+    "skills_invoked": [
+      "summon"
+    ],
+    "tool_calls": 16,
+    "paths": [
+      "repo1.maven.org/maven2/codes/yousef/summon/",
+      "repo1.maven.org/maven2/codes/yousef/summon/0.9.1.0/",
+      "repo1.maven.org/maven2/codes/yousef/summon/0.9.1.0/summon-0.9.1.0-sources.jar",
+      "repo1.maven.org/maven2/codes/yousef/summon/0.9.1.0/summon-js-0.9.1.0-sources.jar",
+      "sources.jar"
+    ],
+    "cost_usd": 0.2739343,
+    "minutes": 2.2
+  }
+}
