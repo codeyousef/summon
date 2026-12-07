@@ -1,0 +1,39 @@
+{
+  "built": true,
+  "score": 10,
+  "results": {
+    "loads": {
+      "pass": true,
+      "weight": 1
+    },
+    "add": {
+      "pass": true,
+      "weight": 1
+    },
+    "validation": {
+      "pass": true,
+      "weight": 1
+    },
+    "toggle": {
+      "pass": true,
+      "weight": 1
+    },
+    "delete": {
+      "pass": true,
+      "weight": 1
+    },
+    "expand-survives-delete": {
+      "pass": true,
+      "weight": 2
+    },
+    "filters": {
+      "pass": true,
+      "weight": 1
+    },
+    "detail": {
+      "pass": true,
+      "weight": 1
+    }
+  },
+  "pageErrors": []
+}

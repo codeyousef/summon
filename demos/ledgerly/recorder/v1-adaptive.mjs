@@ -22,7 +22,12 @@ async function act(app, id) {
   const tool = app.locator(`[data-tool="${id}"] .tool-main`);
   if (await tool.count()) return rec.click(tool, { ms: 500, pause: 60 });
   await rec.click(app.locator('[data-overflow]'), { ms: 500, pause: 60 });
-  await rec.click(app.locator(`[data-menu-item="${id}"]`), { ms: 380, pause: 60 });
+  await rec.wait(250);
+  const item = app.locator(`[data-menu-item="${id}"]`);
+  if (await item.count()) return rec.click(item, { ms: 380, pause: 60 });
+  // Opening the menu recomposed the toolbar and promoted the action: close the menu, use the button.
+  await rec.click(app.locator('[data-overflow]'), { ms: 250, pause: 40 });
+  await rec.click(tool, { ms: 450, pause: 60 });
 }
 
 try {
@@ -38,6 +43,7 @@ try {
   logging = true;
   await rec.hideTitle();
   await rec.caption('Summon Adaptive', 'Repeat a workflow: Filter → Sort → Export');
+  const workflowStarted = Date.now();
   for (const id of ['filter.overdue', 'sort.highest', 'export.csv']) await act(app, id);
   await rec.wait(500);
   await rec.caption('Summon Adaptive', '0 API calls. 0 tokens. Pure Kotlin, on-device in WASM');
@@ -46,11 +52,16 @@ try {
     await app.locator('.view-chips .pill').first().click().catch(() => {});
     for (const id of ['filter.overdue', 'sort.highest', 'export.csv']) await act(app, id);
   }
+  // StabilityGuard holds a reorder for 30 s after a change; the next interaction after that promotes.
+  await rec.caption('Stability', 'Hysteresis waits before reordering, so buttons never jump mid-task');
+  await rec.wait(Math.max(0, 31000 - (Date.now() - workflowStarted)));
+  await act(app, 'filter.overdue');
+  await app.waitForSelector('[data-tool="filter.overdue"]', { timeout: 10000 });
   await rec.fast(false);
   await rec.wait(800);
   const toolbar = await rec.box(app.locator('.toolbar'));
   await rec.stage('spot', Math.round(toolbar.x), Math.round(toolbar.y), 900, Math.round(toolbar.height), 'Your most-used actions, promoted out of overflow');
-  await rec.caption('Stability', 'Hysteresis and pinning keep buttons from jumping around');
+  await rec.caption('Stability', 'Pin a button to keep it exactly where it is');
   await rec.wait(1600);
   await rec.stage('spotOff');
   const pin = app.locator('[data-tool="export.csv"] .tool-pin');
