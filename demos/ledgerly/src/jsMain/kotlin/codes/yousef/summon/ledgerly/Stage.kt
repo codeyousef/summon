@@ -144,43 +144,91 @@ private val lockSvg = TrustedSvg.fromAuthorCode(
 
 private fun px(v: Number) = "${v}px"
 
+/**
+ * The JS renderer matches unkeyed elements by their position in the whole tree, so opening a window
+ * would rebuild every overlay after it and replay its entrance animation. Keys keep them in place.
+ */
+private fun keyed(key: String) = Modifier().attribute("key", key)
+
 /** The 1920×1080 recording stage: framed windows, captions, title cards, cursor and overlays. */
 @Composable
 fun StageView() {
     StageStyles()
+    // One composable per overlay; each keys its root element (see [keyed]) so opening a window
+    // doesn't rebuild the title card and replay its fade-in mid-shot.
     Div("stage") {
-        Div("stage-scene") {
-            StageState.windows.value.forEach { win -> StageWindowView(win) }
-            StageState.panel.value?.let { NetworkPanel(it) }
-        }
-        StageState.spot.value?.let { (r, label) ->
-            Div("stage-spot", modifier = Modifier().left(px(r[0] - 8)).top(px(r[1] - 8)).width(px(r[2] + 16)).height(px(r[3] + 16)))
-            label?.let { Div("stage-badge", modifier = Modifier().left(px(r[0] - 8)).top(px(r[1] + r[3] + 22))) { T(it) } }
-        }
-        StageState.caption.value?.let { (kicker, text) ->
-            Div("stage-caption") { T(kicker, "stage-kicker"); T(text, "stage-caption-text") }
-        }
-        if (StageState.keys.value.isNotEmpty()) Div("stage-keys") { StageState.keys.value.forEach { T(it, "stage-key") } }
-        if (StageState.speed.value) Div("stage-speed") { T("2×") }
-        StageState.json.value?.let { JsonOverlay(it) }
-        StageState.title.value?.let { TitleCard(it) }
-        StageState.ripples.value.forEach { (_, x, y) -> Div("stage-ripple", modifier = Modifier().left(px(x)).top(px(y))) }
+        SceneLayer()
+        SpotLayer()
+        CaptionLayer()
+        KeysLayer()
+        SpeedLayer()
+        JsonLayer()
+        TitleLayer()
+        RippleLayer()
         StageCursor()
     }
 }
 
 @Composable
+private fun SceneLayer() {
+    Div("stage-scene", modifier = keyed("scene")) {
+        StageState.windows.value.forEach { win -> StageWindowView(win) }
+        StageState.panel.value?.let { NetworkPanel(it) }
+    }
+}
+
+@Composable
+private fun SpotLayer() {
+    StageState.spot.value?.let { (r, label) ->
+        Div("stage-spot", modifier = keyed("spot").left(px(r[0] - 8)).top(px(r[1] - 8)).width(px(r[2] + 16)).height(px(r[3] + 16)))
+        label?.let { Div("stage-badge", modifier = keyed("badge").left(px(r[0] - 8)).top(px(r[1] + r[3] + 22))) { T(it) } }
+    }
+}
+
+@Composable
+private fun CaptionLayer() {
+    StageState.caption.value?.let { (kicker, text) ->
+        Div("stage-caption", modifier = keyed("caption")) { T(kicker, "stage-kicker"); T(text, "stage-caption-text") }
+    }
+}
+
+@Composable
+private fun KeysLayer() {
+    if (StageState.keys.value.isNotEmpty()) Div("stage-keys", modifier = keyed("keys")) { StageState.keys.value.forEach { T(it, "stage-key") } }
+}
+
+@Composable
+private fun SpeedLayer() {
+    if (StageState.speed.value) Div("stage-speed", modifier = keyed("speed")) { T("2×") }
+}
+
+@Composable
+private fun JsonLayer() {
+    StageState.json.value?.let { JsonOverlay(it) }
+}
+
+@Composable
+private fun TitleLayer() {
+    StageState.title.value?.let { TitleCard(it) }
+}
+
+@Composable
+private fun RippleLayer() {
+    StageState.ripples.value.forEach { (id, x, y) -> Div("stage-ripple", modifier = keyed("ripple:$id").left(px(x)).top(px(y))) }
+}
+
+@Composable
 private fun StageCursor() {
     val (x, y) = StageState.cursor.value
-    Div("stage-cursor", modifier = Modifier().left(px(x)).top(px(y))) { SvgIcon(cursorSvg, size = "30px") }
+    Div("stage-cursor", modifier = keyed("cursor").left(px(x)).top(px(y))) { SvgIcon(cursorSvg, size = "30px") }
 }
 
 @Composable
 private fun StageWindowView(win: StageWindow) {
     win.label?.let { label ->
-        Div(if (win.visible) "stage-label" else "stage-label off", modifier = Modifier().left(px(win.x + 4)).top(px(win.y - 34))) { T(label) }
+        Div(if (win.visible) "stage-label" else "stage-label off", modifier = keyed("label:${win.id}").left(px(win.x + 4)).top(px(win.y - 34))) { T(label) }
     }
-    Div(if (win.visible) "stage-win" else "stage-win off", modifier = Modifier().left(px(win.x)).top(px(win.y)).width(px(win.w)).height(px(win.h))) {
+    Div(if (win.visible) "stage-win" else "stage-win off", modifier = keyed("win:${win.id}").left(px(win.x)).top(px(win.y)).width(px(win.w)).height(px(win.h))) {
         Div("stage-bar") {
             Div("stage-dots") { Tag("i", "stage-dot red"); Tag("i", "stage-dot amber"); Tag("i", "stage-dot green") }
             Div("stage-url") {
@@ -190,14 +238,14 @@ private fun StageWindowView(win: StageWindow) {
             Div(modifier = Modifier().width(52))
         }
         Iframe(src = win.src, title = win.name, width = px(win.w), height = px(win.h - 44),
-            modifier = Modifier().className("stage-frame"), name = win.name)
+            modifier = keyed("frame:${win.id}").className("stage-frame"), name = win.name)
     }
 }
 
 @Composable
 private fun TitleCard(t: Triple<String, String, String>) {
     val (kicker, title, sub) = t
-    Div("stage-title") {
+    Div("stage-title", modifier = keyed("title")) {
         if (kicker.isNotEmpty()) Div("stage-title-kicker") { Tag("i", "stage-title-mark"); T(kicker) }
         Div("stage-title-text") {
             // "Plain *highlighted*|second line": '|' breaks lines, '*' marks the gradient part.
@@ -217,14 +265,14 @@ private fun TitleCard(t: Triple<String, String, String>) {
 @Composable
 private fun NetworkPanel(r: List<Int>) {
     val rows = StageState.net.value
-    Div("stage-panel", modifier = Modifier().left(px(r[0])).top(px(r[1])).width(px(r[2])).height(px(r[3]))) {
+    Div("stage-panel", modifier = keyed("panel").left(px(r[0])).top(px(r[1])).width(px(r[2])).height(px(r[3]))) {
         Div("stage-panel-head") {
             T("Elements", "stage-tab"); T("Console", "stage-tab"); T("Network", "stage-tab on")
         }
         Div("stage-filter") { listOf("All", "Fetch/XHR", "JS", "CSS", "Img").forEach { T(it, if (it == "Fetch/XHR") "stage-chip on" else "stage-chip") } }
         if (rows.isEmpty()) Div("stage-empty") { Div("stage-zero") { T("0") }; T("Fetch/XHR requests while you work") }
-        rows.forEach { row ->
-            Div(if (row.path.contains("adaptive")) "stage-row compile" else "stage-row") {
+        rows.forEachIndexed { i, row ->
+            Div(if (row.path.contains("adaptive")) "stage-row compile" else "stage-row", modifier = keyed("row:$i")) {
                 T("${row.method} ${row.path}", "stage-row-path"); T(row.status.toString(), "stage-row-ok"); T("${row.ms} ms", "stage-row-ms")
             }
         }
@@ -237,7 +285,7 @@ private val prettyJson = Json { prettyPrint = true }
 @Composable
 private fun JsonOverlay(text: String) {
     val pretty = runCatching { prettyJson.encodeToString(JsonElement.serializer(), prettyJson.parseToJsonElement(text)) }.getOrDefault(text)
-    Div("stage-json") {
+    Div("stage-json", modifier = keyed("json")) {
         Div("stage-json-head") { T("Validated MacroSpec"); T("✓ registered actions · permissions checked", "stage-json-ok") }
         Div("stage-json-body") {
             pretty.lines().forEach { line ->
